@@ -1,0 +1,21 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Progress } from '../src'
+
+const meta = {
+  title: 'Feedback/Progress',
+  component: Progress,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Native progress. The default maximum is 100. Omit value while the total is unknown.',
+      },
+    },
+  },
+  args: { 'aria-label': 'Upload', value: 65 },
+} satisfies Meta<typeof Progress>
+export default meta
+type Story = StoryObj<typeof meta>
+export const Playground: Story = {}
+export const Indeterminate: Story = { args: { value: undefined } }

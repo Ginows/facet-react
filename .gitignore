@@ -1,0 +1,9 @@
+node_modules/
+dist/
+storybook-static/
+preview.html
+*.tgz
+*.log
+.DS_Store
+.vite/
+**/__screenshots__/

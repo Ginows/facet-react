@@ -1,0 +1,27 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Card } from '../src'
+
+const meta = {
+  title: 'Surfaces/Card',
+  component: Card,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'A matte surface for related content. Compose with native headings and your own layout.',
+      },
+    },
+  },
+  args: {
+    children: (
+      <>
+        <strong>Drafts</strong>
+        <p>Three studies ready to review.</p>
+      </>
+    ),
+  },
+} satisfies Meta<typeof Card>
+export default meta
+type Story = StoryObj<typeof meta>
+export const Playground: Story = {}

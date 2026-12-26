@@ -1,0 +1,126 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Start here/Brand colors and fonts" />
+
+# Brand colors and fonts
+
+Open **Start here → Playground → Branding** in Storybook, or choose **Brand** in the standalone playground. Select **Fjord** for an Open Sans example. Edit the colors, switch modes to edit the other palette, and choose **Theme code** for a copyable wrapper. Changes in the demo last until you reload.
+
+### One brand color
+
+Pass a partial `brand` to `Theme`. A supplied accent also colors both ends of the glass unless you provide separate tints. Use a deeper accent for light surfaces and a lighter one for dark surfaces.
+
+```tsx
+import { Theme, Button } from '@facet-kit/react'
+
+export function Example() {
+  return (
+    <Theme
+      mode="system"
+      brand={{
+        light: { accent: '#00655d' },
+        dark: { accent: '#6ee4c8' },
+      }}
+    >
+      <Button>Save changes</Button>
+    </Theme>
+  )
+}
+```
+
+### A complete theme with Open Sans
+
+Load your own font in the host app. This example uses a self-hosted variable font from Fontsource. No font request is made by the component library.
+
+```sh
+npm install @fontsource-variable/open-sans
+```
+
+Import the font once instead of Facet's optional font stylesheet. Put the following in a layout or wrapper. The brand is a plain serializable object, so it can also come from a Next.js server component.
+
+```tsx
+import '@fontsource-variable/open-sans'
+import '@facet-kit/react/styles.css'
+import { Theme, type Brand } from '@facet-kit/react'
+
+const fjord = {
+  fontFamily: '"Open Sans Variable", sans-serif',
+  light: {
+    accent: '#00655d',
+    tintStart: '#52dfcd',
+    tintEnd: '#81c1d9',
+    bg: '#e4f4ef',
+    surface: '#f9fffd',
+    text: '#0a3436',
+    muted: '#466564',
+    wash: '#d7efea',
+    outline: '#688981',
+    track: '#5c817e',
+  },
+  dark: {
+    accent: '#6ee4c8',
+    tintStart: '#37d7bb',
+    tintEnd: '#56c3ea',
+    bg: '#092125',
+    surface: '#112d30',
+    text: '#ebfffd',
+    muted: '#ace0d7',
+    wash: '#234447',
+    outline: '#7baaa3',
+    track: '#6d9792',
+  },
+} satisfies Brand
+
+export function AppTheme({ children }: { children: React.ReactNode }) {
+  return (
+    <Theme mode="system" brand={fjord}>
+      {children}
+    </Theme>
+  )
+}
+```
+
+Headings follow the body unless you set `headingFontFamily`, for example `'Georgia, serif'`. Use the exact family name declared by your font. An existing `@font-face` named Open Sans would use `'"Open Sans", sans-serif'`. With `next/font`, pass the generated font's `style.fontFamily` string. If you use a CSS variable, define it on the document root so portaled content can access it.
+
+### Token reference
+
+Each palette accepts CSS color strings. Set only the fields you need. A nested Theme merges its brand overrides into its parent's configuration. Choose `light`, `dark` or `system` independently for the mode. Components outside a Theme use light defaults.
+
+| Palette keys                     | What changes                                        |
+| -------------------------------- | --------------------------------------------------- |
+| `accent`                         | Selection, focus, switches, checkboxes and progress |
+| `tintStart`, `tintEnd`           | The two hues of the primary glass and avatars       |
+| `bg`, `surface`, `field`, `wash` | Page, cards and popups, fields, grouped controls    |
+| `text`, `muted`                  | Primary and secondary text                          |
+| `line`, `outline`, `track`       | Dividers, field borders and inactive tracks         |
+| `success`, `warning`, `danger`   | Status colors                                       |
+
+The React brand follows dialogs, menus, tooltips and toasts across portals. For CSS-only changes, load overrides after the library stylesheet and target both the root and relevant theme selectors. The app supplies the font files. Setting the accent through CSS requires explicit tint overrides to also change the glass.
+
+```css
+:root {
+  --facet-font: 'Open Sans Variable', sans-serif;
+  --facet-heading-font: Georgia, serif;
+  --facet-radius: 10px;
+  --facet-panel-radius: 16px;
+  --facet-height: 44px;
+  --facet-layer: 1000;
+}
+:root,
+[data-facet-theme='light'] {
+  --facet-accent: #00655d;
+  --facet-tint-start: #52dfcd;
+  --facet-tint-end: #81c1d9;
+}
+[data-facet-theme='dark'] {
+  --facet-accent: #6ee4c8;
+  --facet-tint-start: #37d7bb;
+  --facet-tint-end: #56c3ea;
+}
+```
+
+For system mode use the React brand above, or set the same overrides on `[data-facet-theme="system"]` with a dark media query. Test custom palettes against their actual backgrounds. Colors are never silently corrected. In particular check accent text on the selector, primary text over both tints and keyboard focus rings.
+
+## How the glass works
+
+The center stays clear. A narrow displacement field bends the backdrop at the edge of moving controls in browsers that support SVG backdrop filters. Maps are computed from control dimensions after mount and cached. The effect never reads the page's pixels. Text stays in the DOM. Other browsers keep CSS highlights, transparency and motion. The enhanced optics use data images, so a restrictive image policy may limit refraction. Reduced transparency, increased contrast and forced colors use solid alternatives. Reduced motion removes transitions and pointer shading.
