@@ -87,7 +87,7 @@ jobs:
           DIGEST: ${{ needs.package.outputs.digest }}
         run: |
           set -euo pipefail
-          file="release/ginows-facet-react-${VERSION}.tgz"
+          file="./release/ginows-facet-react-${VERSION}.tgz"
           test "sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)" = "$DIGEST"
           registry="https://registry.npmjs.org"
           spec="@ginows/facet-react@${VERSION}"

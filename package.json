@@ -1,7 +1,7 @@
 {
   "name": "@ginows/facet-react",
   "description": "Clear, tactile React components for product interfaces.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "license": "MIT",
   "type": "module",
   "files": [
