@@ -8,20 +8,20 @@ A small ESM library with TypeScript declarations, clear moving selectors and qui
 
 ## Try it in an app
 
-Use React and React DOM 18.3 or 19. The development and integration checks used React 19. Install the versioned GitHub release directly into a consuming project. No registry login is required.
+Use React and React DOM 18.3 or 19. The development and integration checks used React 19. Install the public npm package directly into a consuming project. No registry login is required.
 
 ```sh
-npm install https://github.com/Ginows/facet-react/releases/download/v0.2.0/facet-kit-react-0.2.0.tgz
+npm install @ginows/facet-react
 ```
 
-If you only have the source directory, run `npm ci` and `npm pack` there to create the tarball. For repeatable team builds, keep the archive at a stable relative path in your application or use a private registry you control.
+If you only have the source directory, run `npm ci` and `npm pack` there to create the tarball. The npm package includes the compiled files and TypeScript declarations.
 
 Import the CSS once in your entry point or Next.js App Router root layout.
 
 ```tsx
 // app/layout.tsx
-import '@facet-kit/react/font.css' // optional Plus Jakarta Sans, Latin subset
-import '@facet-kit/react/styles.css'
+import '@ginows/facet-react/font.css' // optional Plus Jakarta Sans, Latin subset
+import '@ginows/facet-react/styles.css'
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -38,7 +38,7 @@ Use a client component wherever you own state or handle events. The built module
 'use client'
 
 import { useState } from 'react'
-import { Button, Card, Input, SegmentedControl, Switch, Theme } from '@facet-kit/react'
+import { Button, Card, Input, SegmentedControl, Switch, Theme } from '@ginows/facet-react'
 
 export function AccessForm() {
   const [role, setRole] = useState('edit')

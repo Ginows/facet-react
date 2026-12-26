@@ -81,8 +81,8 @@ export function BrandControls({ brand, name, setBrand, setName, dark }: EditorPr
     (JSON.stringify(brand).includes('Open Sans')
       ? "import '@fontsource-variable/open-sans'\n"
       : '') +
-    (!brand.fontFamily ? "import '@facet-kit/react/font.css'\n" : '') +
-    "import '@facet-kit/react/styles.css'\nimport { Theme, type Brand } from '@facet-kit/react'\n\nconst brand = " +
+    (!brand.fontFamily ? "import '@ginows/facet-react/font.css'\n" : '') +
+    "import '@ginows/facet-react/styles.css'\nimport { Theme, type Brand } from '@ginows/facet-react'\n\nconst brand = " +
     JSON.stringify(brand, null, 2) +
     ' satisfies Brand\n\nexport function AppTheme({children}: {children: React.ReactNode}) {\n  return <Theme brand={brand} mode="system">{children}</Theme>\n}'
   function choose(preset: string) {

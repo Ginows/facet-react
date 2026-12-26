@@ -11,7 +11,7 @@ Open **Start here → Playground → Branding** in Storybook, or choose **Brand*
 Pass a partial `brand` to `Theme`. A supplied accent also colors both ends of the glass unless you provide separate tints. Use a deeper accent for light surfaces and a lighter one for dark surfaces.
 
 ```tsx
-import { Theme, Button } from '@facet-kit/react'
+import { Theme, Button } from '@ginows/facet-react'
 
 export function Example() {
   return (
@@ -40,8 +40,8 @@ Import the font once instead of Facet's optional font stylesheet. Put the follow
 
 ```tsx
 import '@fontsource-variable/open-sans'
-import '@facet-kit/react/styles.css'
-import { Theme, type Brand } from '@facet-kit/react'
+import '@ginows/facet-react/styles.css'
+import { Theme, type Brand } from '@ginows/facet-react'
 
 const fjord = {
   fontFamily: '"Open Sans Variable", sans-serif',

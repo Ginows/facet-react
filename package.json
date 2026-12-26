@@ -1,7 +1,7 @@
 {
-  "name": "@facet-kit/react",
+  "name": "@ginows/facet-react",
   "description": "Clear, tactile React components for product interfaces.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT",
   "type": "module",
   "files": [
@@ -75,5 +75,8 @@
   "homepage": "https://github.com/Ginows/facet-react#readme",
   "bugs": {
     "url": "https://github.com/Ginows/facet-react/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

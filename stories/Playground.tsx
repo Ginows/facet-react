@@ -1,3 +1,4 @@
+import { version } from '../package.json'
 import { BrandControls, presets } from './BrandControls'
 import { type Brand } from '../src'
 import { Palette } from 'lucide-react'
@@ -226,17 +227,14 @@ function Guide() {
         </Button>
       }
       title="Use Facet"
-      description="Install the GitHub release in a React project."
+      description="Install the npm package in a React project."
     >
       <div className="lab-stack">
-        <code>
-          npm i
-          https://github.com/Ginows/facet-react/releases/download/v0.2.0/facet-kit-react-0.2.0.tgz
-        </code>
+        <code>npm i @ginows/facet-react</code>
         <p>Import the styles once in your app entry point or Next.js root layout.</p>
         <code>
           {
-            "import '@facet-kit/react/font.css'\nimport '@facet-kit/react/styles.css'\nimport { Button } from '@facet-kit/react'"
+            "import '@ginows/facet-react/font.css'\nimport '@ginows/facet-react/styles.css'\nimport { Button } from '@ginows/facet-react'"
           }
         </code>
         <p>
@@ -441,7 +439,7 @@ export function Playground({
             </div>
           </main>
           <footer className="lab-line">
-            <span>Facet 0.2.0</span>
+            <span>Facet {version}</span>
             <span>Local preview · Invites are simulated</span>
           </footer>
         </div>

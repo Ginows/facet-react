@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Import @facet-kit/react/styles.css once. Add the optional @facet-kit/react/font.css for Plus Jakarta Sans. Theme applies light, dark or system colors to its children and carries the mode into dialogs. Adjust --facet-radius, --facet-font or --facet-accent in your app stylesheet.',
+          'Import @ginows/facet-react/styles.css once. Add the optional @ginows/facet-react/font.css for Plus Jakarta Sans. Theme applies light, dark or system colors to its children and carries the mode into dialogs. Adjust --facet-radius, --facet-font or --facet-accent in your app stylesheet.',
       },
     },
   },

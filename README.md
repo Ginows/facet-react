@@ -2,26 +2,26 @@
 
 A small ESM library with TypeScript declarations, clear moving selectors and quiet, matte surfaces. Compatible with the Next.js App Router. [Browse releases](https://github.com/Ginows/facet-react/releases) or build the Storybook examples locally.
 
-[Try the offline playground](https://github.com/Ginows/facet-react/releases/download/v0.2.0/Facet-Playground.html) · [Brand colors and fonts](#brand-colors-and-fonts) · [Component map](#component-map)
+[Try the offline playground](https://github.com/Ginows/facet-react/releases/latest/download/Facet-Playground.html) · [Brand colors and fonts](#brand-colors-and-fonts) · [Component map](#component-map)
 
 ![Facet playground with the Fjord palette and Open Sans](https://raw.githubusercontent.com/Ginows/facet-react/v0.2.0/docs/playground.png)
 
 ## Try it in an app
 
-Use React and React DOM 18.3 or 19. The development and integration checks used React 19. Install the versioned GitHub release directly into a consuming project. No registry login is required.
+Use React and React DOM 18.3 or 19. The development and integration checks used React 19. Install the public npm package directly into a consuming project. No registry login is required.
 
 ```sh
-npm install https://github.com/Ginows/facet-react/releases/download/v0.2.0/facet-kit-react-0.2.0.tgz
+npm install @ginows/facet-react
 ```
 
-If you only have the source directory, run `npm ci` and `npm pack` there to create the tarball. For repeatable team builds, keep the archive at a stable relative path in your application or use a private registry you control.
+If you only have the source directory, run `npm ci` and `npm pack` there to create the tarball. The npm package includes the compiled files and TypeScript declarations.
 
 Import the CSS once in your entry point or Next.js App Router root layout.
 
 ```tsx
 // app/layout.tsx
-import '@facet-kit/react/font.css' // optional Plus Jakarta Sans, Latin subset
-import '@facet-kit/react/styles.css'
+import '@ginows/facet-react/font.css' // optional Plus Jakarta Sans, Latin subset
+import '@ginows/facet-react/styles.css'
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <html lang="en"><body>{children}</body></html>
@@ -34,7 +34,7 @@ Use a client component wherever you own state or handle events. The built module
 'use client'
 
 import { useState } from 'react'
-import { Button, Card, Input, SegmentedControl, Switch, Theme } from '@facet-kit/react'
+import { Button, Card, Input, SegmentedControl, Switch, Theme } from '@ginows/facet-react'
 
 export function AccessForm() {
   const [role, setRole] = useState('edit')
@@ -83,7 +83,7 @@ Open **Start here → Playground → Branding** in Storybook, or choose **Brand*
 Pass a partial `brand` to `Theme`. A supplied accent also colors both ends of the glass unless you provide separate tints. Use a deeper accent for light surfaces and a lighter one for dark surfaces.
 
 ```tsx
-import { Theme, Button } from '@facet-kit/react'
+import { Theme, Button } from '@ginows/facet-react'
 
 export function Example() {
   return (
@@ -109,8 +109,8 @@ Import the font once instead of Facet's optional font stylesheet. Put the follow
 
 ```tsx
 import '@fontsource-variable/open-sans'
-import '@facet-kit/react/styles.css'
-import { Theme, type Brand } from '@facet-kit/react'
+import '@ginows/facet-react/styles.css'
+import { Theme, type Brand } from '@ginows/facet-react'
 
 const fjord = {
   fontFamily: '"Open Sans Variable", sans-serif',
@@ -205,3 +205,13 @@ Modern ESM applications only. The optional font ships with its SIL Open Font Lic
 ## License
 
 MIT. See [LICENSE](./LICENSE).
+
+## Release from GitHub
+
+1. Bump the version in the manifest and lockfile, for example with `npm version patch --no-git-tag-version`. The playground reads its version from package.json.
+2. Commit and push the changes. Publish a GitHub Release from that commit with the matching tag, for example `v0.2.1`. A tag or draft alone does not publish to npm.
+3. Check the **Publish to npm** run in Actions. The release runs the type checker, Chromium tests and Storybook build, then packs the tested files. A separate job publishes that archive using npm trusted publishing and verifies the registry integrity. The final job attaches the same archive and offline playground to the GitHub Release.
+
+Stable releases use the npm `latest` tag. Versions with a prerelease suffix such as `0.3.0-beta.1` must be marked **pre-release** on GitHub and use `next` on npm. Publish stable versions in increasing order.
+
+The npm trust relationship is specific to `Ginows/facet-react` and `publish.yml`. No npm secret is stored in the repository. Keep release permissions restricted to maintainers. If a job fails, inspect the logs before retrying. An existing version is accepted only when its registry checksum matches the artifact. For changed content, prepare a new version.
