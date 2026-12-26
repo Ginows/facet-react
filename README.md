@@ -1,8 +1,8 @@
 # Facet for React
 
-A small ESM library with TypeScript declarations, clear moving selectors and quiet, matte surfaces. Compatible with the Next.js App Router. [Browse releases](https://github.com/Ginows/facet-react/releases) or build the Storybook examples locally.
+A small ESM library with TypeScript declarations, clear moving selectors and quiet, matte surfaces. Compatible with the Next.js App Router. [Explore the live Storybook](https://ginows.github.io/facet-react/?path=/story/start-here-playground--showcase&panel=false) or [browse releases](https://github.com/Ginows/facet-react/releases).
 
-[Try the offline playground](https://github.com/Ginows/facet-react/releases/latest/download/Facet-Playground.html) · [Brand colors and fonts](#brand-colors-and-fonts) · [Component map](#component-map)
+[Customize a theme](https://ginows.github.io/facet-react/?path=/story/start-here-playground--branding&panel=false) · [Try the offline playground](https://github.com/Ginows/facet-react/releases/latest/download/Facet-Playground.html) · [Brand colors and fonts](#brand-colors-and-fonts) · [Component map](#component-map)
 
 ![Facet playground with the Fjord palette and Open Sans](https://raw.githubusercontent.com/Ginows/facet-react/v0.2.0/docs/playground.png)
 
@@ -210,7 +210,9 @@ MIT. See [LICENSE](./LICENSE).
 
 1. Bump the version in the manifest and lockfile, for example with `npm version patch --no-git-tag-version`. The playground reads its version from package.json.
 2. Commit and push the changes. Publish a GitHub Release from that commit with the matching tag, for example `v0.2.1`. A tag or draft alone does not publish to npm.
-3. Check the **Publish to npm** run in Actions. The release runs the type checker, Chromium tests and Storybook build, then packs the tested files. A separate job publishes that archive using npm trusted publishing and verifies the registry integrity. The final job attaches the same archive and offline playground to the GitHub Release.
+3. Check the **Publish to npm and GitHub Pages** run in Actions. The release runs the type checker, Chromium tests and Storybook build, then packs the tested files. A separate job publishes that archive using npm trusted publishing and verifies the registry integrity. After verification, GitHub attaches the archive and offline playground to the release and deploys that same Storybook build to [GitHub Pages](https://ginows.github.io/facet-react/). Each published release, including a prerelease, updates the shared site.
+
+To refresh the docs without publishing a package, choose **Actions → Publish to npm and GitHub Pages → Run workflow** on `main`. This checks and deploys the current main branch. Ordinary pushes do not update the site.
 
 Stable releases use the npm `latest` tag. Versions with a prerelease suffix such as `0.3.0-beta.1` must be marked **pre-release** on GitHub and use `next` on npm. Publish stable versions in increasing order.
 
