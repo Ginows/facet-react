@@ -16,25 +16,36 @@ function displacement(width: number, height: number, radius: number): MapData | 
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   const field = ctx.createImageData(width, height)
-  const r = Math.min(radius, width / 2, height / 2)
-  const rim = Math.min(r + 1, 8, height * 0.28)
-  for (let row = 0; row < height; row++) {
-    for (let col = 0; col < width; col++) {
-      const x = col + 0.5 - width / 2,
-        y = row + 0.5 - height / 2
-      const u = Math.abs(x) - width / 2 + r,
-        v = Math.abs(y) - height / 2 + r
-      const nx = Math.max(u, 0),
-        ny = Math.max(v, 0),
-        length = Math.hypot(nx, ny)
+  const r = Math.min(Math.max(1, radius), width / 2, height / 2)
+  const rim = Math.min(r, 12, height * 0.32)
+  // Snell's law for an air-to-glass interface. Only the curved shoulder bends
+  // light. Precompute the slope profile once, then mirror one quadrant.
+  const offsets = Array.from({ length: 257 }, (_, i) => {
+    const slope = 0.98 * (i / 256) ** 1.6
+    return 191 * Math.tan(Math.asin(slope) - Math.asin(slope / 1.49))
+  })
+  const paint = (x: number, y: number, dx: number, dy: number) => {
+    const i = 4 * (y * width + x)
+    field.data[i] = 128 + dx
+    field.data[i + 1] = 128 + dy
+    field.data[i + 3] = 255
+  }
+  for (let y = 0; y < height / 2; y++) {
+    for (let x = 0; x < width / 2; x++) {
+      const u = r - x - 0.5,
+        v = r - y - 0.5
+      const ax = Math.max(u, 0),
+        ay = Math.max(v, 0),
+        length = Math.sqrt(ax * ax + ay * ay)
       const depth = r - length - Math.min(0, Math.max(u, v))
       const t = Math.max(0, 1 - Math.max(depth, 0) / rim)
-      const slope = 0.96 * t * t
-      const shift = Math.sin(Math.asin(slope) - Math.asin(slope / 1.49))
-      const i = (row * width + col) * 4
-      field.data[i] = 128 - 171 * shift * Math.sign(x) * (length ? nx / length : Number(u >= v))
-      field.data[i + 1] = 128 - 171 * shift * Math.sign(y) * (length ? ny / length : Number(v > u))
-      field.data[i + 3] = 255
+      const distance = offsets[Math.round(256 * t)]
+      const dx = distance * (length ? ax / length : Number(u >= v))
+      const dy = distance * (length ? ay / length : Number(v > u))
+      paint(x, y, dx, dy)
+      paint(width - x - 1, y, -dx, dy)
+      paint(x, height - y - 1, dx, -dy)
+      paint(width - x - 1, height - y - 1, -dx, -dy)
     }
   }
   ctx.putImageData(field, 0, 0)
@@ -46,7 +57,7 @@ function displacement(width: number, height: number, radius: number): MapData | 
 
 /** A progressive enhancement. The base styles also work without SVG backdrop filters. */
 export function Optics({
-  strength = 12,
+  strength = 35,
   pointer = false,
 }: {
   strength?: number
@@ -63,11 +74,15 @@ export function Optics({
       '(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)',
     )
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
     const move = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse' || reduced.matches || simple.matches) return
-      const box = host.getBoundingClientRect()
-      layer.style.setProperty('--fc-x', e.clientX - box.left + 'px')
-      layer.style.setProperty('--fc-y', e.clientY - box.top + 'px')
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const box = host.getBoundingClientRect()
+        layer.style.setProperty('--fc-x', e.clientX - box.left + 'px')
+        layer.style.setProperty('--fc-y', e.clientY - box.top + 'px')
+      })
     }
     if (pointer) host.addEventListener('pointermove', move, { passive: true })
     const supports =
@@ -81,13 +96,15 @@ export function Optics({
         setMap(undefined)
         return
       }
-      const r = parseFloat(getComputedStyle(host).borderTopLeftRadius) || 8
-      setMap(displacement(width, height, r))
+      const corner = getComputedStyle(host).borderTopLeftRadius
+      const radius = parseFloat(corner) * (corner.endsWith('%') ? Math.min(width, height) / 100 : 1)
+      setMap(radius > 0 ? displacement(width, height, radius) : undefined)
     }
     const observer = supports ? new ResizeObserver(update) : undefined
     observer?.observe(layer)
     simple.addEventListener('change', update)
     return () => {
+      cancelAnimationFrame(frame)
       observer?.disconnect()
       simple.removeEventListener('change', update)
       if (pointer) host.removeEventListener('pointermove', move)
@@ -98,7 +115,7 @@ export function Optics({
       aria-hidden="true"
       ref={ref}
       className="fc-optics"
-      style={map ? { backdropFilter: 'url("#' + id + '") saturate(1.16)' } : undefined}
+      style={map ? { backdropFilter: 'url("#' + id + '") saturate(1.04)' } : undefined}
     >
       {map && (
         <svg width="0" height="0" focusable="false">

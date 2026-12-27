@@ -6,9 +6,27 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 Open **Start here → Playground → Branding** in Storybook, or choose **Brand** in the standalone playground. Select **Fjord** for an Open Sans example. Edit the colors, switch modes to edit the other palette, and choose **Theme code** for a copyable wrapper. Changes in the demo last until you reload.
 
+### Default and named palettes
+
+Lagoon is the default in 0.3.0. It pairs a deep teal accent with cyan and yellow-green reflections. To keep the earlier violet accent and neutral colors when upgrading from 0.2, pass `palettes.Iris`. The new glass and motion apply to every palette.
+
+```tsx
+import { Theme, palettes } from '@ginows/facet-react'
+
+export function BrandedApp({ children }: { children: React.ReactNode }) {
+  return (
+    <Theme mode="system" brand={palettes.Iris}>
+      {children}
+    </Theme>
+  )
+}
+```
+
+The other built-in palettes are `Lagoon`, `Cove`, `Sorbet` and `Saffron`. Try them in [Glass and color](https://ginows.github.io/facet-react/?path=/story/start-here-material--glass-and-color&panel=false). Fjord and Orchard are examples of custom brand objects in the playground. See the [design notes and measurements](https://github.com/Ginows/facet-react/blob/main/docs/material.md) for the comparison with 0.2.2.
+
 ### One brand color
 
-Pass a partial `brand` to `Theme`. A supplied accent also colors both ends of the glass unless you provide separate tints. Use a deeper accent for light surfaces and a lighter one for dark surfaces.
+Pass a partial `brand` to `Theme`. A supplied accent also colors both ends of the glass when the brand has no tint values. An inherited or spread preset already has explicit tints. Override those keys as well to change the reflections. Use a deeper accent for light surfaces and a lighter one for dark surfaces.
 
 ```tsx
 import { Theme, Button } from '@ginows/facet-react'
@@ -36,10 +54,10 @@ Load your own font in the host app. This example uses a self-hosted variable fon
 npm install @fontsource-variable/open-sans
 ```
 
-Import the font once instead of Facet's optional font stylesheet. Put the following in a layout or wrapper. The brand is a plain serializable object, so it can also come from a Next.js server component.
+Use the Fontsource import below in place of Facet’s optional font stylesheet. Put the following in a layout or wrapper. The brand is a plain serializable object, so it can also come from a Next.js server component.
 
 ```tsx
-import '@fontsource-variable/open-sans'
+import '@fontsource-variable/open-sans/wght.css'
 import '@ginows/facet-react/styles.css'
 import { Theme, type Brand } from '@ginows/facet-react'
 
@@ -121,6 +139,6 @@ The React brand follows dialogs, menus, tooltips and toasts across portals. For 
 
 For system mode use the React brand above, or set the same overrides on `[data-facet-theme="system"]` with a dark media query. Test custom palettes against their actual backgrounds. Colors are never silently corrected. In particular check accent text on the selector, primary text over both tints and keyboard focus rings.
 
-## How the glass works
+## When to use solid controls
 
-The center stays clear. A narrow displacement field bends the backdrop at the edge of moving controls in browsers that support SVG backdrop filters. Maps are computed from control dimensions after mount and cached. The effect never reads the page's pixels. Text stays in the DOM. Other browsers keep CSS highlights, transparency and motion. The enhanced optics use data images, so a restrictive image policy may limit refraction. Reduced transparency, increased contrast and forced colors use solid alternatives. Reduced motion removes transitions and pointer shading.
+The center of a glass control shows the surface behind it. The edge bends details on browsers with working SVG backdrop filters. Other browsers keep the CSS reflections, transparency and motion. For a photo, patterned background or any surface that makes the label hard to read, use `variant="solid"` on that individual control. Read the [material notes](https://github.com/Ginows/facet-react/blob/main/docs/material.md) for browser limits and the tested contrast values.

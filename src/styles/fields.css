@@ -1,0 +1,454 @@
+.fc-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  margin: 0;
+}
+.fc-label {
+  font-size: 14px;
+  font-weight: 650;
+}
+.fc-input-group,
+.fc-pin {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.fc-input-group {
+  color: var(--facet-text);
+  background: var(--facet-field);
+  border: 1px solid var(--facet-outline);
+  border-radius: var(--facet-radius);
+  font: 500 15px/1.5 var(--facet-font);
+  min-height: var(--facet-height);
+  transition: border-color var(--facet-quick);
+}
+.fc-input-group:focus-within {
+  border-color: var(--facet-accent);
+}
+.fc-input-group:has(.fc-input:focus-visible) {
+  outline: 2.5px solid var(--facet-accent);
+  outline-offset: 3px;
+}
+.fc-input-group:has(.fc-input[aria-invalid='true']) {
+  border-color: var(--facet-danger);
+}
+.fc-input-group .fc-input {
+  background: transparent;
+  outline: 0;
+  border: 0;
+  min-height: calc(var(--facet-height) - 2px);
+  flex: 1;
+}
+.fc-input-group .fc-input:focus-visible {
+  outline: none;
+}
+.fc-affix {
+  padding-inline: 10px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--facet-muted);
+  font-size: 14px;
+}
+.fc-affix:has(.fc-button) {
+  padding-inline: 4px;
+}
+.fc-affix + .fc-input {
+  padding-inline-start: 2px;
+}
+.fc-input:has(+ .fc-affix) {
+  padding-inline-end: 2px;
+}
+.fc-input-group :is(.fc-step-btn, .fc-button):focus-visible {
+  outline-offset: -1px;
+}
+.fc-step-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: calc(var(--facet-radius) - 3px);
+  margin: 2px;
+  touch-action: manipulation;
+  user-select: none;
+  transition: background-color var(--facet-quick);
+}
+.fc-step-btn:enabled:hover {
+  background: var(--facet-tap);
+}
+.fc-step-btn:enabled:active {
+  background: var(--facet-wash);
+}
+.fc-number .fc-input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  padding-inline: 0;
+}
+.fc-pin {
+  gap: clamp(4px, 1vw, 8px);
+  max-width: 100%;
+}
+.fc-pin .fc-input {
+  flex: 1;
+  min-width: 0;
+  max-width: 48px;
+  text-align: center;
+  padding: 0;
+  aspect-ratio: 0.94;
+  font-size: 19px;
+  font-weight: 670;
+  font-variant-numeric: tabular-nums;
+}
+.fc-pin .fc-input[data-filled]:not([aria-invalid='true']) {
+  border-block-end-color: var(--facet-accent);
+}
+.fc-pin .fc-input[data-filled][data-variant='outline']:not([aria-invalid='true']) {
+  background: var(--facet-surface);
+  border-color: var(--facet-accent);
+}
+.fc-upload-wrap {
+  font: 500 14px/1.5 var(--facet-font);
+  min-width: 0;
+}
+.fc-upload {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px 12px;
+  color: var(--facet-accent);
+  font-weight: 640;
+  background: var(--facet-field);
+  border: 1px dashed var(--facet-outline);
+  border-radius: var(--facet-radius);
+  text-align: center;
+  transition: background-color var(--facet-quick);
+}
+.fc-upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.fc-upload:not(:has(:disabled)):hover {
+  background: var(--facet-wash);
+}
+.fc-upload:has(:focus-visible) {
+  outline: 2px solid var(--facet-accent);
+  outline-offset: 3px;
+}
+.fc-upload:has([aria-invalid='true']) {
+  border-color: var(--facet-danger);
+}
+.fc-upload:has(:disabled) {
+  opacity: 0.5;
+}
+.fc-upload input:disabled {
+  cursor: not-allowed;
+}
+.fc-upload-status:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block-start: 10px;
+}
+.fc-upload-status ul {
+  flex: 1;
+  padding: 0;
+  list-style: none;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fc-color input[type='color'] {
+  height: 32px;
+  width: 32px;
+  margin-inline: 6px;
+  border: 0;
+  padding: 0;
+  background: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.fc-color ::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.fc-color ::-webkit-color-swatch {
+  border-radius: 6px;
+  border: 1px solid var(--facet-line);
+}
+.fc-color ::-moz-color-swatch {
+  border-radius: 6px;
+  border: 1px solid var(--facet-line);
+}
+.fc-color .fc-input {
+  font-variant-numeric: tabular-nums;
+  padding-inline-start: 6px;
+}
+.fc-rating {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.fc-rating button {
+  width: 35px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  color: var(--facet-outline);
+  border-radius: 8px;
+}
+.fc-rating svg {
+  transition:
+    fill var(--facet-quick),
+    color var(--facet-quick);
+}
+.fc-rating button:is([data-state='checked'], :has(~ [data-state='checked'])) svg {
+  fill: currentColor;
+  color: var(--facet-accent);
+}
+@media (hover: hover) {
+  .fc-rating:has(button:enabled:hover) button:is(:hover, :has(~ button:hover)) svg {
+    fill: currentColor;
+    color: var(--facet-accent);
+  }
+  .fc-rating button:enabled:hover ~ button svg {
+    fill: none;
+    color: var(--facet-outline);
+  }
+}
+.fc-transfer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 12px;
+}
+.fc-transfer-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+  box-sizing: border-box;
+  background: var(--facet-surface);
+  border: 1px solid var(--facet-line);
+  border-radius: var(--facet-panel-radius);
+  padding: 14px;
+  font-size: 14px;
+}
+.fc-transfer-options {
+  display: grid;
+  align-content: start;
+  flex-grow: 1;
+  max-height: 240px;
+  overflow: auto;
+  gap: 6px;
+  margin: -6px;
+  padding: 6px;
+}
+.fc-transfer-options .fc-choice {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.fc-list-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: start;
+  gap: 8px;
+  cursor: pointer;
+}
+.fc-list-select[data-placeholder] {
+  color: var(--facet-muted);
+}
+.fc-list-select > svg {
+  flex: none;
+}
+.fc-select-popup {
+  min-width: min(var(--radix-select-trigger-width), 100vw - 20px);
+}
+.fc-item-check {
+  margin-inline-start: auto;
+  display: inline-flex;
+  color: var(--facet-accent);
+}
+.fc-search-position {
+  z-index: calc(var(--facet-layer) + 2);
+  pointer-events: auto;
+}
+.fc-search-popup {
+  box-sizing: border-box;
+  min-width: min(var(--anchor-width), var(--available-width));
+  max-width: var(--available-width);
+  max-height: min(310px, var(--available-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--facet-surface);
+  border: 1px solid var(--facet-line);
+  box-shadow:
+    0 12px 45px #0f173f29,
+    0 1px 5px #0f173f14;
+  padding: 5px;
+  border-radius: 14px;
+  animation: fc-fade var(--facet-quick);
+}
+.fc-search-empty:not(:empty) {
+  color: var(--facet-muted);
+  padding: 12px;
+  font-size: 14px;
+}
+.fc-chips {
+  padding: 4px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.fc-chips .fc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  background: var(--facet-wash);
+  color: var(--facet-accent);
+  font-weight: 640;
+  font-size: 13px;
+  border-radius: 7px;
+  padding: 5px 10px;
+}
+.fc-chip:focus-visible {
+  outline: 2px solid var(--facet-accent);
+}
+.fc-chips .fc-input {
+  flex: 1 1 4em;
+  min-height: 32px;
+  padding: 2px 6px;
+}
+.fc-chips .fc-step-btn {
+  margin: 0;
+  margin-inline-start: auto;
+  width: 32px;
+  height: 32px;
+}
+.fc-input:is([type='date'], [type='time']) {
+  padding-block: 5px;
+}
+.fc-date input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+.fc-date .fc-date-trigger {
+  margin-inline: 4px;
+}
+.fc-popup.fc-datepicker {
+  padding: 12px;
+  width: min(330px, 100vw - 24px);
+}
+.fc-calendar {
+  max-width: 340px;
+  min-width: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+}
+.fc-calendar .rdp-month_grid {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+}
+.fc-calendar .rdp-month_caption {
+  min-height: 40px;
+  padding-inline: 40px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-weight: 720;
+  font-size: 15px;
+}
+.fc-calendar .rdp-nav {
+  position: absolute;
+  inset: 0 0 auto;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.fc-calendar .rdp-day {
+  padding: 1px;
+}
+.fc-calendar :is(.rdp-day_button, .rdp-button_previous, .rdp-button_next) {
+  font: inherit;
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--facet-radius) * 0.8);
+  pointer-events: auto;
+  transition: background-color var(--facet-quick);
+  min-height: 32px;
+}
+.fc-calendar .rdp-day_button {
+  width: 100%;
+  aspect-ratio: 1;
+}
+.fc-calendar :is(.rdp-button_previous, .rdp-button_next) {
+  width: 34px;
+  height: 34px;
+}
+.fc-calendar .rdp-chevron {
+  fill: currentColor;
+  width: 18px;
+  height: 18px;
+}
+.fc-calendar[dir='rtl'] .rdp-chevron {
+  transform: rotate(180deg);
+}
+.fc-calendar .rdp-weekday {
+  font-size: 12px;
+  height: 36px;
+  color: var(--facet-muted);
+  font-weight: 620;
+}
+.fc-calendar button:enabled:hover {
+  background-color: var(--facet-wash);
+}
+.fc-calendar .rdp-outside {
+  color: var(--facet-muted);
+}
+.fc-calendar .rdp-today button {
+  font-weight: 740;
+  box-shadow: inset 0 0 0 1px var(--facet-accent);
+}
+.fc-calendar .rdp-selected .rdp-day_button {
+  color: var(--facet-surface);
+  background: var(--facet-accent);
+  font-weight: 740;
+}
+.fc-calendar button:focus-visible {
+  outline: 2px solid var(--facet-accent);
+  outline-offset: 1px;
+  position: relative;
+  z-index: 1;
+}
+.fc-calendar :is([aria-disabled='true'], button:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .fc-rating button:is([data-state='checked'], :has(~ [data-state='checked'])) svg {
+    forced-color-adjust: none;
+    fill: Highlight;
+    stroke: ButtonText;
+  }
+  .fc-calendar .rdp-selected button {
+    border: 2px solid Highlight;
+  }
+  .fc-item[data-highlighted] {
+    outline: 1px solid Highlight;
+  }
+}

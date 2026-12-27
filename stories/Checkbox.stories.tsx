@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Checkbox } from '../src'
 
-import { expect, screen } from 'storybook/test'
+import { expect } from 'storybook/test'
 const meta = {
   title: 'Forms/Checkbox',
   component: Checkbox,
@@ -18,7 +18,10 @@ const meta = {
 } satisfies Meta<typeof Checkbox>
 export default meta
 type Story = StoryObj<typeof meta>
-export const Playground: Story = {
+export const Playground: Story = {}
+export const PlaygroundInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole('checkbox')
     input.focus()
@@ -30,3 +33,5 @@ export const Playground: Story = {
 }
 export const On: Story = { args: { defaultChecked: true } }
 export const Disabled: Story = { args: { disabled: true } }
+
+export const Compact: Story = { args: { size: 'sm', defaultChecked: true } }

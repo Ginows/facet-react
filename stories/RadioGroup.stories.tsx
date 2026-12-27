@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RadioGroup } from '../src'
 
-import { expect, screen } from 'storybook/test'
+import { expect } from 'storybook/test'
 const meta = {
   title: 'Forms/RadioGroup',
   component: RadioGroup,
@@ -25,7 +25,10 @@ const meta = {
 } satisfies Meta<typeof RadioGroup>
 export default meta
 type Story = StoryObj<typeof meta>
-export const Playground: Story = {
+export const Playground: Story = {}
+export const PlaygroundInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, userEvent }) => {
     const [a, b] = canvas.getAllByRole('radio')
     await userEvent.click(a)
@@ -43,3 +46,5 @@ export const ThreeOptions: Story = {
     ],
   },
 }
+
+export const Cards: Story = { args: { variant: 'cards', orientation: 'horizontal' } }

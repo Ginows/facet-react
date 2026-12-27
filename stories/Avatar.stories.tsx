@@ -19,3 +19,6 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Playground: Story = {}
 export const Large: Story = { args: { size: 'lg' } }
+
+export const Circle: Story = { args: { shape: 'circle' } }
+export const Square: Story = { args: { shape: 'square' } }

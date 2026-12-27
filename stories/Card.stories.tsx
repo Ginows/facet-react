@@ -25,3 +25,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Playground: Story = {}
+
+export const Outline: Story = { args: { variant: 'outline', padding: 16 } }
+export const Soft: Story = { args: { variant: 'soft' } }
+export const Plain: Story = { args: { variant: 'plain', padding: 0 } }

@@ -21,3 +21,6 @@ export const Playground: Story = {}
 export const Ready: Story = { args: { tone: 'success', children: 'Ready' } }
 export const Pending: Story = { args: { tone: 'warning', children: 'Review' } }
 export const Failed: Story = { args: { tone: 'danger', children: 'Failed' } }
+
+export const Outline: Story = { args: { variant: 'outline' } }
+export const Solid: Story = { args: { variant: 'solid', tone: 'accent' } }

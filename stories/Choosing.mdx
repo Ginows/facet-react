@@ -1,0 +1,58 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Start here/Choosing variants" />
+
+# Choosing variants
+
+Set `variant` on an individual component. Two controls can use different surfaces under the same `Theme`. Try the [interactive preview](?path=/story/start-here-variants--try-variants&panel=false), then open the component’s Docs page for props and working examples.
+
+```tsx
+import { Button, Card, Flex, Form, Input, Switch } from '@ginows/facet-react'
+
+export function Invite() {
+  return (
+    <Card variant="outline">
+      <Form action="/invitations" method="post">
+        <Input label="Email" name="email" type="email" variant="filled" required />
+        <Switch name="notify" label="Send a notification" variant="solid" defaultChecked />
+        <Flex justify="flex-end" wrap>
+          <Button type="reset" variant="ghost">
+            Reset
+          </Button>
+          <Button type="submit" variant="glass">
+            Invite
+          </Button>
+        </Flex>
+      </Form>
+    </Card>
+  )
+}
+```
+
+## Surfaces at a glance
+
+| Component                                                                                                   | `variant` options                                        | Use                                                                                                                                                                                   |
+| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Button, IconButton, FloatingActionButton                                                                    | `glass`, `solid`, `secondary`, `soft`, `ghost`, `danger` | Glass emphasizes a main action on a quiet background. Solid is opaque. Secondary adds a neutral edge. Soft tints the action. Ghost fits a toolbar. Danger flags a destructive action. |
+| Input, Textarea, Select, InputGroup, PasswordInput                                                          | `outline`, `filled`, `underline`                         | Outline separates fields in forms. Filled gives search a surface. Underline fits an inline edit.                                                                                      |
+| NumberInput, PinInput, TimePicker, DatePicker, ColorPicker, ListSelect, Combobox, MultiSelect, Autocomplete | `outline`, `filled`, `underline`                         | Match the fields around them while keeping the picker behavior.                                                                                                                       |
+| Switch, Toggle, ToggleGroup, Slider, RangeSlider, SegmentedControl                                          | `glass`, `solid`                                         | Pick the material of the thumb or selected item.                                                                                                                                      |
+| Badge, Tag, Alert                                                                                           | `soft`, `outline`, `solid`                               | Change emphasis while retaining the same status tone.                                                                                                                                 |
+| Card                                                                                                        | `raised`, `outline`, `soft`, `plain`                     | Use one level of emphasis per group. Set `padding` for edge-to-edge media.                                                                                                            |
+| Table, DataTable                                                                                            | `lines`, `striped`, `plain`                              | Row dividers, alternating fill or minimal styling.                                                                                                                                    |
+| RadioGroup                                                                                                  | `standard`, `cards`                                      | A compact list or larger choices with a full click target.                                                                                                                            |
+| Tabs                                                                                                        | `line`, `pill`                                           | Integrate a panel switch into a section or separate it with filled tabs.                                                                                                              |
+| Accordion                                                                                                   | `lines`, `cards`                                         | A continuous list or separated disclosures.                                                                                                                                           |
+
+`Button` defaults to `primary`, which is the original name for `glass`. Both render the same surface. `IconButton` defaults to `ghost` and `FloatingActionButton` to `solid`.
+
+## Other independent choices
+
+- **Size** · Buttons, fields, switches, checkboxes, radio groups, toggles, segmented controls, avatars and progress bars accept `sm`, `md` or `lg`. Action and field heights start at 34, 44 and 52 CSS pixels. A numeric `size` on `Input` and `Select` retains its native HTML meaning.
+- **Shape** · `Avatar` accepts `rounded`, `circle` or `square`.
+- **Tone** · `Badge`, `Tag`, `Alert` and `Progress` accept `neutral`, `accent`, `success`, `warning` and `danger`. Include meaningful text or icons to convey status.
+- **Density** · `Table` and `DataTable` accept `compact`, `comfortable` and `spacious`. Choose it independently of the row style.
+- **Orientation** · `RadioGroup`, `Tabs`, `ButtonGroup`, `Separator`, `Stepper` and `SplitPane` support horizontal and vertical layouts. `Switch` has `placement="start"` or `"end"`.
+- **Overlay width** · `Dialog` and side drawers accept `sm`, `md`, `lg` or `xl` and stay within the viewport. `Drawer` also has `side`.
+
+Choose these props at the point of use. For brand colors and fonts across an app or a subtree, use [Theme](?path=/docs/start-here-brand-colors-and-fonts--docs).

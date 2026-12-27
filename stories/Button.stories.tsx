@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Use one primary action per task. The default type is button. Set type to submit inside forms. Loading preserves the label and disables repeat clicks.',
+          'Use one primary action per task. The primary surface is glass. Choose solid for an opaque background, soft for a tinted action or secondary for a neutral border. The default type is button. Set type to submit inside forms. Loading preserves the label and disables repeat clicks.',
       },
     },
   },
@@ -38,3 +38,5 @@ export const GlassSurface: Story = {
     if (style.boxShadow.includes('inset')) throw new Error('Unexpected inner rim')
   },
 }
+export const Opaque: Story = { args: { variant: 'solid', children: 'Continue' } }
+export const Soft: Story = { args: { variant: 'soft', children: 'Preview' } }

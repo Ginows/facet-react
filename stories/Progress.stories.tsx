@@ -19,3 +19,6 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Playground: Story = {}
 export const Indeterminate: Story = { args: { value: undefined } }
+
+export const Complete: Story = { args: { size: 'lg', value: 100, tone: 'success' } }
+export const Slim: Story = { args: { size: 'sm', tone: 'warning' } }

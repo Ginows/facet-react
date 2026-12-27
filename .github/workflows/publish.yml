@@ -1,9 +1,14 @@
 name: Publish to npm and GitHub Pages
-run-name: ${{ github.event_name == 'release' && format('Release {0}', github.event.release.tag_name) || 'Redeploy Storybook only' }}
+run-name: ${{ github.event_name == 'release' && format('Release {0}', github.event.release.tag_name) || inputs.verify_only && 'Check release without publishing' || 'Redeploy Storybook only' }}
 on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      verify_only:
+        description: Test the build without updating Pages
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -50,16 +55,24 @@ jobs:
           JS
       - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
-      - run: npx --no-install playwright install --with-deps chromium
+      - run: npx --no-install playwright install --with-deps chromium firefox webkit
       - run: npm test
       - run: npm run build-storybook
+      - run: npm run preview:build
+      - run: npm run check:catalog
+      - name: Check material and offline file in Chromium, Firefox and WebKit
+        run: |
+          set -euo pipefail
+          for engine in chromium firefox webkit; do
+            node tests/material.mjs "$engine"
+            node tests/playground.mjs "$engine"
+          done
       - name: Save the tested Storybook for Pages
+        if: github.event_name == 'release' || !inputs.verify_only
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: storybook-static
           retention-days: 7
-      - run: npm run preview:build
-        if: github.event_name == 'release'
       - name: Pack the tested build and calculate integrity
         if: github.event_name == 'release'
         id: pack
@@ -153,7 +166,7 @@ jobs:
     # A docs-only dispatch deliberately skips npm. Releases wait for verified publication.
     if: >-
       !cancelled() && needs.package.result == 'success' &&
-      (github.event_name == 'workflow_dispatch' || needs.publish.result == 'success')
+      ((github.event_name == 'workflow_dispatch' && !inputs.verify_only) || needs.publish.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     concurrency:

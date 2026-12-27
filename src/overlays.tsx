@@ -1,11 +1,7 @@
 'use client'
-import { createContext, useContext } from 'react'
-import type {
-  CSSProperties,
-  ComponentPropsWithoutRef as Props,
-  ReactElement,
-  ReactNode,
-} from 'react'
+import { createContext, useContext, useCallback, useState, useRef } from 'react'
+import { usePortalTheme } from './theme.js'
+import type { ComponentPropsWithoutRef as Props, ReactElement, ReactNode } from 'react'
 import * as D from '@radix-ui/react-dialog'
 import * as M from '@radix-ui/react-dropdown-menu'
 import * as T from '@radix-ui/react-tooltip'
@@ -13,82 +9,7 @@ import * as N from '@radix-ui/react-toast'
 import { cx, Glyph } from './internal.js'
 import { IconButton } from './surfaces.js'
 
-type Mode = 'light' | 'dark' | 'system'
-export interface Palette {
-  /** Focus rings, selected text, switches and progress. */
-  accent?: string
-  /** Start and end hues for glass surfaces. Both default to your accent. */
-  tintStart?: string
-  tintEnd?: string
-  bg?: string
-  surface?: string
-  text?: string
-  muted?: string
-  field?: string
-  line?: string
-  outline?: string
-  track?: string
-  wash?: string
-  success?: string
-  warning?: string
-  danger?: string
-}
-
-export interface Brand {
-  light?: Palette
-  dark?: Palette
-  /** A CSS font stack. Load the font in the host app. */
-  fontFamily?: string
-  headingFontFamily?: string
-}
-
-const TokenContext = createContext<{ mode?: Mode; brand?: Brand }>({})
-function tokens(brand?: Brand) {
-  if (!brand) return
-  const vars: Record<string, string> = {}
-  if (brand.fontFamily) vars['--facet-font'] = brand.fontFamily
-  if (brand.headingFontFamily) vars['--facet-heading-font'] = brand.headingFontFamily
-  for (const mode of ['light', 'dark'] as const) {
-    const palette = brand[mode]
-    if (!palette) continue
-    for (const [key, value] of Object.entries(palette)) {
-      if (value)
-        vars['--fc-' + mode + '-' + key.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())] = value
-    }
-  }
-  return vars as CSSProperties
-}
-function usePortalTheme() {
-  const { mode, brand } = useContext(TokenContext)
-  return { 'data-facet-theme': mode, style: tokens(brand) }
-}
-export interface ThemeProps extends Props<'div'> {
-  mode?: Mode
-  brand?: Brand
-}
-export function Theme({ mode = 'system', brand, style, className, ...props }: ThemeProps) {
-  const parent = useContext(TokenContext).brand
-  const merged =
-    parent && brand
-      ? {
-          ...parent,
-          ...brand,
-          light: { ...parent.light, ...brand.light },
-          dark: { ...parent.dark, ...brand.dark },
-        }
-      : (brand ?? parent)
-  return (
-    <TokenContext.Provider value={{ mode, brand: merged }}>
-      <div
-        {...props}
-        style={{ ...tokens(merged), ...style }}
-        data-facet-theme={mode}
-        className={cx('fc-theme', className)}
-      />
-    </TokenContext.Provider>
-  )
-}
-interface Popup {
+export interface Popup {
   /** A single focusable element that accepts DOM props and a ref. */
   trigger: ReactElement
   className?: string
@@ -97,9 +18,12 @@ export interface DialogProps extends Omit<Props<typeof D.Root>, 'modal'>, Popup 
   title: ReactNode
   description?: ReactNode
   closeLabel?: string
+  /** Preferred width, clamped to the viewport. Applies to side drawers too. */
+  size?: 'sm' | 'md' | 'lg' | 'xl'
 }
 export function Dialog({
   title,
+  size = 'md',
   description,
   trigger,
   closeLabel = 'Close',
@@ -115,6 +39,7 @@ export function Dialog({
         <D.Overlay className="fc-shade" />
         <D.Content
           {...theme}
+          data-size={size}
           className={cx('fc-dialog', className)}
           {...(!description ? { 'aria-describedby': undefined } : {})}
         >
@@ -136,6 +61,7 @@ export interface MenuItem {
   label: ReactNode
   onSelect?: (event: Event) => void
   disabled?: boolean
+  shortcut?: ReactNode
   danger?: boolean
 }
 export interface DropdownMenuProps extends Omit<Props<typeof M.Root>, 'children'>, Popup {
@@ -161,7 +87,7 @@ export function DropdownMenu({
           sideOffset={6}
           collisionPadding={10}
         >
-          {items.map(({ label, onSelect, disabled, danger }, i) => (
+          {items.map(({ label, onSelect, disabled, danger, shortcut }, i) => (
             <M.Item
               key={i}
               className={cx('fc-item', danger && 'fc-error')}
@@ -169,6 +95,7 @@ export function DropdownMenu({
               disabled={disabled}
             >
               {label}
+              {shortcut && <span className="fc-shortcut">{shortcut}</span>}
             </M.Item>
           ))}
         </M.Content>
@@ -208,10 +135,51 @@ export function Tooltip({
     </T.Provider>
   )
 }
+export interface ToastMessage {
+  title: ReactNode
+  description?: ReactNode
+  duration?: number
+}
+type Notify = (message: string | ToastMessage) => () => void
+const NoticeContext = createContext<Notify | null>(null)
+export function useToast() {
+  const notify = useContext(NoticeContext)
+  if (!notify)
+    throw new Error('Wrap this part of your app in <ToastProvider> before calling useToast().')
+  return notify
+}
+
 export function ToastProvider({ children, ...props }: Props<typeof N.Provider>) {
+  const next = useRef(0)
+  const [messages, set] = useState<(ToastMessage & { id: number })[]>([])
+  const dismiss = useCallback(
+    (id: number) => set((current) => current.filter((item) => item.id !== id)),
+    [],
+  )
+  const notify: Notify = useCallback(
+    (message) => {
+      const id = ++next.current
+      const item = typeof message === 'string' ? { title: message } : message
+      set((current) => [...current.slice(-2), { ...item, id }])
+      return () => dismiss(id)
+    },
+    [dismiss],
+  )
   return (
     <N.Provider {...props}>
-      {children}
+      <NoticeContext.Provider value={notify}>{children}</NoticeContext.Provider>
+      {messages.map(({ id, title, description, duration }) => (
+        <Toast
+          key={id}
+          title={title}
+          duration={duration}
+          onOpenChange={(open) => {
+            if (!open) dismiss(id)
+          }}
+        >
+          {description}
+        </Toast>
+      ))}
       <N.Viewport className="fc-viewport" />
     </N.Provider>
   )

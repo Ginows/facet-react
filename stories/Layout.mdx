@@ -1,0 +1,106 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Start here/Layout and composition" />
+
+# Layout and composition
+
+Use the smallest layout primitive that describes the relationship between the children. The [Pressroom example](?path=/story/start-here-pressroom--studio&panel=false) combines an app shell, responsive gallery, editor dialog and sortable queue.
+
+## Fit the available space
+
+`Grid` uses CSS Grid. A minimum cell width gives you as many equal columns as the **container** can hold. A cell can shrink below that minimum on a narrow phone. Each direct child becomes a cell.
+
+```tsx
+import { Card, Grid, Stat } from '@ginows/facet-react'
+
+export function Overview() {
+  return (
+    <Grid min={200} gap={16}>
+      <Card>
+        <Stat label="Proofs" value="18" />
+      </Card>
+      <Card>
+        <Stat label="Editions" value="7" />
+      </Card>
+      <Card>
+        <Stat label="In queue" value="4" />
+      </Card>
+    </Grid>
+  )
+}
+```
+
+A fluid grid works inside a sidebar or a dialog. For fixed tracks, pass a number or responsive counts. `GridItem` is optional. Add it when an item needs to span tracks.
+
+## Change proportions at a breakpoint
+
+```tsx
+import { Card, Container, Grid, GridItem } from '@ginows/facet-react'
+
+export function Spread() {
+  return (
+    <Container maxWidth={1140}>
+      <Grid columns={{ base: 1, sm: 2, md: 3 }} gap={20}>
+        <GridItem span="full">
+          <h1>Library</h1>
+        </GridItem>
+        <GridItem span={{ base: 1, md: 2 }}>
+          <Card>Current proof</Card>
+        </GridItem>
+        <Card>Details</Card>
+      </Grid>
+    </Container>
+  )
+}
+```
+
+The breakpoints use **viewport** width. Omitted values carry forward from the last specified count. Use `base` for the initial value.
+
+| Key    | Active from |
+| ------ | ----------- |
+| `base` | Every width |
+| `sm`   | 40rem       |
+| `md`   | 56rem       |
+| `lg`   | 72rem       |
+| `xl`   | 88rem       |
+
+Numeric spans are clamped to the available explicit tracks. In fluid mode use one cell per child or `span="full"` for the entire row. `rows` sets the row span. Numbers for gaps, padding and widths mean CSS pixels. Strings such as `"1.25rem"` and `"min(40vw, 22rem)"` also work.
+
+## Compose a form
+
+`Form` manages spacing and supports native actions. An optional `onValues` callback receives `FormData` after native validation. In Next.js place event handlers in a client component. Use `data.getAll(name)` for controls submitting several values.
+
+```tsx
+'use client'
+
+import { Button, Flex, Form, Input, Select, Textarea } from '@ginows/facet-react'
+
+export function EditProof({ save }: { save: (data: FormData) => void }) {
+  return (
+    <Form onValues={save}>
+      <Input name="title" label="Title" required />
+      <Select name="paper" label="Paper">
+        <option>Matte</option>
+        <option>Gloss</option>
+      </Select>
+      <Textarea name="note" label="Printing notes" rows={3} />
+      <Flex wrap justify="flex-end">
+        <Button type="reset" variant="ghost">
+          Reset
+        </Button>
+        <Button type="submit">Save proof</Button>
+      </Flex>
+    </Form>
+  )
+}
+```
+
+## Other building blocks
+
+- `Flex` aligns a row. `Stack` stacks children with a consistent gap. Pass `wrap` for rows of actions at narrow widths.
+- `Container` centers a page and supplies gutters. `Box` can render an article, section, header or another landmark. `Surface` adds optional elevation.
+- `AppShell` adds a main landmark. Supply an `AppBar` as its header and an optional `Sidebar`. Below a shell width of 46rem the navigation moves above the main content. Preserve a clear reading order in the DOM.
+- `SplitPane` offers a keyboard-resizable divider. Give the group a meaningful height for a vertical split and a specific accessible name such as “Resize preview”.
+- `ScrollArea` confines overflowing content to a named, keyboard-focusable region. Tables already scroll horizontally inside their own wrapper.
+
+Use native elements for ordinary content. You can pass `className` and other documented DOM attributes to extend a component. Keep the application’s layout CSS separate from library internals.

@@ -14,9 +14,24 @@ const preview: Preview = {
       storySort: {
         order: [
           'Start here',
-          ['Playground', 'Installation', 'Brand colors and fonts', 'Foundations'],
+          [
+            'Playground',
+            'Pressroom',
+            'Variants',
+            'Material',
+            'Catalog',
+            'Installation',
+            'Choosing variants',
+            'Brand colors and fonts',
+            'Layout and composition',
+            'Motion and accessibility',
+            'Foundations',
+          ],
           'Actions',
           'Forms',
+          'Layout',
+          'Data display',
+          'Typography',
           'Navigation',
           'Surfaces',
           'Feedback',
@@ -34,7 +49,10 @@ const preview: Preview = {
       ) : (
         <Theme
           mode={ctx.globals.mode}
-          className={'sample ' + (ctx.viewMode === 'docs' ? 'inline' : '')}
+          className={
+            'sample ' +
+            ((ctx.viewMode === 'docs' ? 'inline' : '') + (ctx.parameters.wide ? ' wide' : ''))
+          }
         >
           <div>
             <Story />

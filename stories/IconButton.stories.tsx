@@ -19,3 +19,5 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Playground: Story = {}
 export const Quiet: Story = { args: { variant: 'ghost' } }
+
+export const Solid: Story = { args: { variant: 'solid', size: 'lg' } }

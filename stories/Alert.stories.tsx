@@ -19,3 +19,6 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Playground: Story = {}
 export const Problem: Story = { args: { tone: 'danger', children: 'Unable to save. Try again.' } }
+
+export const Outline: Story = { args: { variant: 'outline' } }
+export const Solid: Story = { args: { variant: 'solid' } }

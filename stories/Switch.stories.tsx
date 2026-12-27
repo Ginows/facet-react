@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Switch } from '../src'
 
-import { expect, screen } from 'storybook/test'
+import { expect } from 'storybook/test'
 const meta = {
   title: 'Forms/Switch',
   component: Switch,
@@ -18,7 +18,10 @@ const meta = {
 } satisfies Meta<typeof Switch>
 export default meta
 type Story = StoryObj<typeof meta>
-export const Playground: Story = {
+export const Playground: Story = {}
+export const PlaygroundInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole('switch')
     input.focus()
@@ -30,3 +33,6 @@ export const Playground: Story = {
 }
 export const On: Story = { args: { defaultChecked: true } }
 export const Disabled: Story = { args: { disabled: true } }
+
+export const Compact: Story = { args: { size: 'sm', placement: 'start', defaultChecked: true } }
+export const Solid: Story = { args: { size: 'lg', variant: 'solid', defaultChecked: true } }

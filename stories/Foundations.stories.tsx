@@ -1,4 +1,4 @@
-import { Theme, Card, Button, Switch } from '../src'
+import { Theme, Card, Button, Switch, palettes } from '../src'
 import { Settings } from './Playground'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 const meta = {
@@ -31,3 +31,8 @@ export const Light: Story = {}
 export const Dark: Story = { args: { mode: 'dark' } }
 export const Preferences: Story = { render: () => <Settings /> }
 export const OneColor: Story = { args: { brand: { light: { accent: '#00675e' } } } }
+export const Lagoon: Story = { args: { brand: palettes.Lagoon } }
+export const Iris: Story = { args: { brand: palettes.Iris } }
+export const Cove: Story = { args: { brand: palettes.Cove } }
+export const Sorbet: Story = { args: { brand: palettes.Sorbet } }
+export const Saffron: Story = { args: { brand: palettes.Saffron } }

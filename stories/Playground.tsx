@@ -1,3 +1,4 @@
+import { Explore } from './Explore'
 import { version } from '../package.json'
 import { BrandControls, presets } from './BrandControls'
 import { type Brand } from '../src'
@@ -55,7 +56,7 @@ const palette = [
 ]
 function Artwork() {
   const [density, change] = useState(57),
-    [color, paint] = useState(0),
+    [color, paint] = useState(2),
     [tilt, rotate] = useState(24)
   const art = useRef<SVGSVGElement>(null)
   function download() {
@@ -102,7 +103,7 @@ function Artwork() {
             <stop offset="1" stopColor={palette[color][2]} />
           </linearGradient>
         </defs>
-        <rect width="640" height="600" fill="#f3f5ff" />
+        <rect width="640" height="600" fill="#f0faf8" />
         <g
           fill="none"
           stroke="url(#fc-ink)"
@@ -290,12 +291,14 @@ function Settings() {
 export function Playground({
   initialMode = 'light',
   customize = false,
+  offline = false,
 }: {
   initialMode?: 'light' | 'dark'
   customize?: boolean
+  offline?: boolean
 }) {
-  const [brand, setBrand] = useState<Brand>(presets.Facet)
-  const [name, setName] = useState('Facet')
+  const [brand, setBrand] = useState<Brand>(presets.Lagoon)
+  const [name, setName] = useState('Lagoon')
   const [editing, edit] = useState(customize)
   const [dark, toggle] = useState(initialMode === 'dark'),
     [message, say] = useState(''),
@@ -438,6 +441,7 @@ export function Playground({
               </Card>
             </div>
           </main>
+          {!offline && <Explore />}
           <footer className="lab-line">
             <span>Facet {version}</span>
             <span>Local preview · Invites are simulated</span>

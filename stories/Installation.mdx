@@ -4,23 +4,19 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Install Facet
 
-A small ESM library with TypeScript declarations, clear moving selectors and quiet, matte surfaces. Compatible with the Next.js App Router. [Browse releases](https://github.com/Ginows/facet-react/releases) or build the Storybook examples locally.
-
 ## Try it in an app
 
-Use React and React DOM 18.3 or 19. The development and integration checks used React 19. Install the public npm package directly into a consuming project. No registry login is required.
+Install the ESM package in a React 18.3 or 19 app. Facet includes TypeScript declarations. The component source, Storybook and examples live in the [GitHub repository](https://github.com/Ginows/facet-react).
 
 ```sh
 npm install @ginows/facet-react
 ```
 
-If you only have the source directory, run `npm ci` and `npm pack` there to create the tarball. The npm package includes the compiled files and TypeScript declarations.
-
-Import the CSS once in your entry point or Next.js App Router root layout.
+Import the styles once. In Next.js use the App Router root layout. The optional font file is Plus Jakarta Sans, Latin subset. Skip that import to use the system font or your own typeface.
 
 ```tsx
 // app/layout.tsx
-import '@ginows/facet-react/font.css' // optional Plus Jakarta Sans, Latin subset
+import '@ginows/facet-react/font.css'
 import '@ginows/facet-react/styles.css'
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -32,45 +28,40 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
-Use a client component wherever you own state or handle events. The built modules retain their client directives. A server component can pass serializable values to those components.
+Use a client component wherever you handle events. The built modules keep their client directives. A server component can pass serializable values to them.
 
 ```tsx
 'use client'
 
 import { useState } from 'react'
-import { Button, Card, Input, SegmentedControl, Switch, Theme } from '@ginows/facet-react'
+import { Button, Card, Form, Input, SegmentedControl, Switch, Theme } from '@ginows/facet-react'
 
 export function AccessForm() {
-  const [role, setRole] = useState('edit')
-  const [saved, setSaved] = useState('')
+  const [preview, setPreview] = useState('')
   return (
     <Theme mode="system">
-      <Card>
-        <form
-          style={{ display: 'grid', gap: 16 }}
-          onSubmit={(event) => {
-            event.preventDefault()
-            const data = new FormData(event.currentTarget)
-            setSaved(String(data.get('email')) + ' · ' + role)
-          }}
-        >
+      <Card variant="outline">
+        <Form onValues={(data) => setPreview(data.get('email') + ' · ' + data.get('role'))}>
           <Input name="email" label="Email address" type="email" required />
           <SegmentedControl
             aria-label="Permission"
             name="role"
-            value={role}
-            onValueChange={setRole}
+            defaultValue="edit"
             options={[
               { value: 'edit', label: 'Can edit' },
               { value: 'view', label: 'Can view' },
             ]}
           />
           <Switch label="Notify by email" name="notify" defaultChecked />
-          <Button type="submit">Preview access</Button>
-          <output>{saved}</output>
-        </form>
+          <Button type="submit" variant="glass">
+            Preview access
+          </Button>
+          <output>{preview}</output>
+        </Form>
       </Card>
     </Theme>
   )
 }
 ```
+
+For a native form submission, supply `action` and `method` without `onValues`. Native inputs, switches and checkboxes use `onChange`. Selection controls use `value` and `onValueChange`. The [Pressroom source](https://github.com/Ginows/facet-react/blob/main/stories/Pressroom.tsx) shows an app that combines forms, a gallery, drawers and a sortable queue.

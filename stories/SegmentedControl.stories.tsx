@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SegmentedControl } from '../src'
 
-import { expect, screen } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 const meta = {
   title: 'Forms/SegmentedControl',
   component: SegmentedControl,
@@ -25,7 +25,10 @@ const meta = {
 } satisfies Meta<typeof SegmentedControl>
 export default meta
 type Story = StoryObj<typeof meta>
-export const Playground: Story = {
+export const Playground: Story = {}
+export const PlaygroundInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, userEvent }) => {
     const [a, b] = canvas.getAllByRole('radio')
     await userEvent.click(a)
@@ -43,12 +46,45 @@ export const ThreeOptions: Story = {
     ],
   },
 }
-export const InitiallyEmpty: Story = {
-  args: { defaultValue: undefined },
+export const InitiallyEmpty: Story = { args: { defaultValue: undefined } }
+export const InitiallyEmptyInteraction: Story = {
+  ...InitiallyEmpty,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, userEvent }) => {
     const [first, second] = canvas.getAllByRole('radio')
     await expect(first).not.toBeChecked()
     await userEvent.click(second)
     await expect(second).toBeChecked()
+  },
+}
+
+export const Solid: Story = { args: { variant: 'solid', size: 'sm' } }
+export const Large: Story = { args: { size: 'lg' } }
+export const CompactIcons: Story = {
+  args: {
+    size: 'sm',
+    options: [
+      { label: <span aria-hidden>▧</span>, 'aria-label': 'Grid', value: 'edit' },
+      { label: <span aria-hidden>☰</span>, 'aria-label': 'List', value: 'view' },
+    ],
+    style: { width: 88 },
+  },
+}
+export const CompactIconsInteraction: Story = {
+  ...CompactIcons,
+  tags: ['!dev', '!autodocs', '!manifest'],
+  play: async ({ canvas, userEvent }) => {
+    const next = canvas.getByRole('radio', { name: 'List' })
+    const reflection = next.parentElement!.querySelector('.fc-reflection')!
+    await expect(Number(getComputedStyle(reflection).zIndex)).toBeLessThan(
+      Number(getComputedStyle(next).zIndex),
+    )
+    await userEvent.click(next)
+    await expect(next).toBeChecked()
+    await Promise.all(reflection.getAnimations().map((anim) => anim.finished))
+    await waitFor(() => expect(reflection).not.toHaveAttribute('data-moving'))
+    await expect(Number(getComputedStyle(reflection).zIndex)).toBeLessThan(
+      Number(getComputedStyle(next).zIndex),
+    )
   },
 }

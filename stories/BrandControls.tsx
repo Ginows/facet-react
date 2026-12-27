@@ -1,13 +1,10 @@
 import { useState } from 'react'
-import { Button, Card, Select, Dialog, type Brand } from '../src'
+import { Button, Card, Select, Dialog, palettes, type Brand } from '../src'
 import { Code, RotateCcw } from 'lucide-react'
 import '@fontsource-variable/open-sans/wght.css'
 
 export const presets = {
-  Facet: {
-    light: { accent: '#5047bb', tintStart: '#6dd4f5', tintEnd: '#b898fd' },
-    dark: { accent: '#beb8ff', tintStart: '#50ccff', tintEnd: '#c094ff' },
-  },
+  ...palettes,
   Fjord: {
     fontFamily: '"Open Sans Variable", sans-serif',
     light: {
@@ -79,7 +76,7 @@ export function BrandControls({ brand, name, setBrand, setName, dark }: EditorPr
   const [copied, confirm] = useState(false)
   const config =
     (JSON.stringify(brand).includes('Open Sans')
-      ? "import '@fontsource-variable/open-sans'\n"
+      ? "import '@fontsource-variable/open-sans/wght.css'\n"
       : '') +
     (!brand.fontFamily ? "import '@ginows/facet-react/font.css'\n" : '') +
     "import '@ginows/facet-react/styles.css'\nimport { Theme, type Brand } from '@ginows/facet-react'\n\nconst brand = " +

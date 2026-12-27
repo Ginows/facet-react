@@ -6,10 +6,12 @@
     "resolveJsonModule": true,
     "jsx": "react-jsx",
     "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "skipLibCheck": true,
     "verbatimModuleSyntax": true,
     "types": ["node", "vite/client"],
     "noEmit": true
   },
-  "include": ["src", "stories", ".storybook", "vitest.config.ts"]
+  "include": ["src", "tests", "stories", ".storybook", "vitest.config.ts"]
 }

@@ -19,3 +19,6 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Playground: Story = {}
 export const WithLimit: Story = { args: { maxLength: 120, hint: 'Up to 120 characters.' } }
+
+export const Filled: Story = { args: { variant: 'filled', size: 'sm' } }
+export const Underline: Story = { args: { variant: 'underline', size: 'lg' } }

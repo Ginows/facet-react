@@ -24,6 +24,7 @@ export const Showcase: Story = {}
 export const Branding: Story = { args: { customize: true } }
 export const Night: Story = { globals: { mode: 'dark' } }
 export const Workflow: Story = {
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByText('Add task'))
     await userEvent.type(await screen.findByLabelText('Task'), 'Pack prints')
@@ -37,6 +38,7 @@ export const Workflow: Story = {
   },
 }
 export const BrandedDialog: Story = {
+  tags: ['!dev', '!autodocs', '!manifest'],
   args: { customize: true },
   play: async ({ canvas, userEvent }) => {
     await userEvent.selectOptions(canvas.getByLabelText('Palette'), 'Fjord')

@@ -27,7 +27,10 @@ const meta = {
 } satisfies Meta<typeof Dialog>
 export default meta
 type Story = StoryObj<typeof meta>
-export const Playground: Story = {
+export const Playground: Story = {}
+export const PlaygroundInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, userEvent }) => {
     const trigger = canvas.getByRole('button', { name: 'Share' })
     await userEvent.click(trigger)
@@ -36,3 +39,5 @@ export const Playground: Story = {
     await expect(trigger).toHaveFocus()
   },
 }
+
+export const Wide: Story = { args: { size: 'lg' } }

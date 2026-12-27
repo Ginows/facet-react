@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Start here/Motion and accessibility" />
+
+# Motion and accessibility
+
+Motion should answer a question. Which option did I select? Where did the panel come from? Did a press register? Try the [glass study](?path=/story/start-here-material--glass-and-color&panel=false) at normal speed and in slow motion.
+
+| Token           | Default | Use                                                             |
+| --------------- | ------- | --------------------------------------------------------------- |
+| `--facet-quick` | 125ms   | Hover, press, check marks and small popups                      |
+| `--facet-move`  | 210ms   | Disclosure, backdrop, label changes and drawer exit             |
+| `--facet-glide` | 320ms   | Switches, the sliding selection lens, progress and drawer entry |
+
+The button stays in its layout position. Pointer shading is local to the glass and only follows a mouse. Segmented controls move one lens between options. The selected label sits above the lens at rest, so its letters and icons stay legible.
+
+## Adapt the timing
+
+Set shared durations after the library stylesheet. Keep overrides inside the motion preference query. Use the root when dialogs and menus should inherit them too.
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --facet-quick: 100ms;
+    --facet-move: 180ms;
+    --facet-glide: 260ms;
+  }
+}
+```
+
+With reduced motion, state still changes immediately. Spinning, shimmer and pointer tracking stop. Increased contrast, reduced transparency and forced colors have alternate treatments. Browser support for these preferences varies.
+
+## Ship the interaction
+
+- Give controls a visible label when space allows. Use `aria-label` for icon buttons, sliders and controls with no visible name. An icon-only option can carry its own `aria-label`.
+- Choose `SegmentedControl` for a value and `Tabs` for content panels. A radio group has one selected value. A `ToggleGroup` can clear a selection or accept several with `multiple`.
+- Provide a single focusable trigger that forwards DOM attributes and its ref to a button or link. Let dialogs restore focus on close. Give each dialog a useful title.
+- Add a `ToastProvider` near the app root. Keep critical errors visible beside the relevant field. Toasts are temporary.
+- Give tables a caption and stable row keys. Use `rowKey` on `DataTable` and mark only sortable columns with `sortable`.
+- Pass `dir="rtl"` to `Theme` when building a right-to-left interface. Calendar values use local civil dates, formatted as `YYYY-MM-DD`. A locale affects display, and text labels can be supplied through the component API where available.
+
+## Test your app
+
+Inspect surfaces with your actual typeface, ink and artwork. Aim for at least 4.5:1 for ordinary text and 3:1 for the visual boundaries needed to identify controls. Glass inherits part of the background. Use a solid variant on a busy photo.
+
+Try a full task using Tab, Shift+Tab, the arrow keys, Enter, Space and Escape. Check focus after dismissing overlays, text wrapping at high zoom, large touch targets and a screen reader. Automated checks catch only part of the experience.
+
+See [WCAG contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) and [animation from interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html).

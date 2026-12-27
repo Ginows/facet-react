@@ -40,3 +40,6 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Playground: Story = {}
+
+export const Plain: Story = { args: { variant: 'plain', density: 'spacious' } }
+export const Striped: Story = { args: { variant: 'striped', density: 'compact' } }

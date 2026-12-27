@@ -1,0 +1,206 @@
+:where(
+  .fc-box,
+  .fc-flex,
+  .fc-grid,
+  .fc-grid-cell,
+  .fc-container,
+  .fc-scrollarea,
+  .fc-surface,
+  .fc-shell,
+  .fc-appbar,
+  .fc-aspect
+) {
+  box-sizing: border-box;
+  min-width: 0;
+}
+:where(.fc-surface, .fc-shell, .fc-appbar, .fc-type) {
+  color: var(--facet-text);
+  font: 500 15px/1.5 var(--facet-font);
+  letter-spacing: -0.02em;
+  color-scheme: var(--facet-scheme);
+}
+.fc-container {
+  width: 100%;
+  margin-inline: auto;
+}
+.fc-flex {
+  display: flex;
+}
+.fc-grid {
+  display: grid;
+  --fc-cols: var(--fc-cols-base);
+  grid-template-columns: repeat(var(--fc-cols), minmax(0, 1fr));
+}
+.fc-grid[data-fluid] {
+  --fc-cols: 1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--fc-cell)), 1fr));
+}
+.fc-grid > * {
+  min-width: 0;
+}
+.fc-grid > .fc-grid-cell {
+  --fc-span: var(--fc-span-base);
+  grid-column: span min(var(--fc-cols), var(--fc-span));
+}
+@media (min-width: 40rem) {
+  .fc-grid {
+    --fc-cols: var(--fc-cols-sm);
+  }
+  .fc-grid > .fc-grid-cell {
+    --fc-span: var(--fc-span-sm);
+  }
+}
+@media (min-width: 56rem) {
+  .fc-grid {
+    --fc-cols: var(--fc-cols-md);
+  }
+  .fc-grid > .fc-grid-cell {
+    --fc-span: var(--fc-span-md);
+  }
+}
+@media (min-width: 72rem) {
+  .fc-grid {
+    --fc-cols: var(--fc-cols-lg);
+  }
+  .fc-grid > .fc-grid-cell {
+    --fc-span: var(--fc-span-lg);
+  }
+}
+@media (min-width: 88rem) {
+  .fc-grid {
+    --fc-cols: var(--fc-cols-xl);
+  }
+  .fc-grid > .fc-grid-cell {
+    --fc-span: var(--fc-span-xl);
+  }
+}
+.fc-aspect {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.fc-aspect > :where(img, video, iframe) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+.fc-scrollarea {
+  max-width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--facet-track) transparent;
+  scrollbar-width: thin;
+}
+.fc-scrollarea[data-axis='horizontal'] {
+  overflow-y: hidden;
+}
+.fc-scrollarea[data-axis='vertical'] {
+  overflow-x: hidden;
+}
+.fc-scrollarea:focus-visible,
+.fc-focus:focus-visible {
+  outline: 2.5px solid var(--facet-accent);
+  outline-offset: 3px;
+}
+.fc-separator {
+  box-sizing: border-box;
+  flex: none;
+  border: 0;
+  background: var(--facet-line);
+}
+.fc-separator[data-axis='horizontal'] {
+  height: 1px;
+  width: 100%;
+}
+.fc-separator[data-axis='vertical'] {
+  min-height: 1em;
+  width: 1px;
+  align-self: stretch;
+}
+.fc-surface {
+  background: var(--facet-surface);
+  border-radius: var(--facet-panel-radius);
+}
+.fc-surface[data-elevation='flat'] {
+  box-shadow: inset 0 0 0 1px var(--facet-line);
+}
+.fc-surface[data-elevation='raised'] {
+  box-shadow: var(--facet-depth);
+}
+.fc-surface[data-elevation='floating'] {
+  box-shadow:
+    0 12px 45px #0f173f29,
+    0 1px 5px #0f173f14;
+}
+.fc-shell {
+  background: var(--facet-bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  container: fc-shell/inline-size;
+}
+.fc-shell-body {
+  display: flex;
+  flex: 1;
+}
+.fc-shell-body > main {
+  flex: 1;
+  min-width: 0;
+}
+.fc-shell-side {
+  width: var(--fc-side-width);
+  flex: none;
+  background: var(--facet-surface);
+  border-inline-end: 1px solid var(--facet-line);
+}
+.fc-appbar,
+.fc-appbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.fc-appbar {
+  background: var(--facet-surface);
+  border-bottom: 1px solid var(--facet-line);
+  padding: 12px clamp(16px, 3vw, 32px);
+}
+.fc-appbar[data-sticky] {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.fc-appbar-actions {
+  margin-inline-start: auto;
+  gap: 8px;
+}
+@container fc-shell (width < 46rem) {
+  .fc-shell-body {
+    flex-direction: column;
+  }
+  .fc-shell-side {
+    width: auto;
+    border-inline: 0;
+    border-bottom: 1px solid var(--facet-line);
+  }
+  .fc-shell-side .fc-sidebar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    align-items: center;
+  }
+  .fc-shell-side .fc-sidebar a {
+    white-space: nowrap;
+    flex: none;
+  }
+}
+@media (forced-colors: active) {
+  .fc-separator {
+    background: CanvasText;
+  }
+  .fc-surface {
+    border: 1px solid CanvasText;
+  }
+}

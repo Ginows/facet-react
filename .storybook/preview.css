@@ -15,3 +15,6 @@
   width: min(100%, 410px);
   min-width: 0;
 }
+.sample.wide > div {
+  width: min(100%, 1040px);
+}

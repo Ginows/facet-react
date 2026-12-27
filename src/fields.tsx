@@ -1,88 +1,87 @@
 'use client'
+import {
+  fieldAppearance,
+  type FieldAppearance,
+  type ControlSize,
+  type ControlVariant,
+  type FieldVariant,
+} from './variants.js'
 import { Optics } from './optics.js'
-import { forwardRef, useId } from 'react'
+import { forwardRef } from 'react'
 import type { ComponentPropsWithoutRef as Props, ReactNode } from 'react'
 import { cx, Glyph } from './internal.js'
-interface FieldProps {
-  label?: ReactNode
-  hint?: ReactNode
-  /** Overrides the hint and marks the input invalid. */
-  error?: ReactNode
+import { useField, type FieldMessage } from './field-control.js'
+export interface InputProps extends Omit<Props<'input'>, 'size'>, FieldMessage {
+  /** A number keeps the native character count attribute. */
+  size?: ControlSize | number
+  variant?: FieldVariant
 }
-type FieldControl = FieldProps & Pick<Props<'input'>, 'id' | 'aria-describedby' | 'aria-invalid'>
-function useField({
-  label,
-  hint,
-  error,
-  id,
-  'aria-describedby': description,
-  'aria-invalid': invalid,
-}: FieldControl) {
-  const generated = useId()
-  const key = id ?? generated
-  const note = error || hint
-  const inputProps = {
-    id: key,
-    'aria-invalid': error ? true : invalid,
-    'aria-describedby': cx(description, note ? key + '-note' : undefined) || undefined,
-  }
-  function wrap(control: ReactNode) {
-    return label || note ? (
-      <div className="fc-field">
-        {label && <label htmlFor={key}>{label}</label>}
-        {control}
-        {note && (
-          <span id={key + '-note'} className={cx('fc-note', !!error && 'fc-error')}>
-            {note}
-          </span>
-        )}
-      </div>
-    ) : (
-      control
-    )
-  }
-  return { inputProps, wrap }
-}
-export interface InputProps extends Props<'input'>, FieldProps {}
-export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { className, label, hint, error, ...rest },
-  ref,
-) {
-  const { wrap, inputProps } = useField({ label, hint, error, ...rest })
-  return wrap(<input {...rest} {...inputProps} className={cx('fc-input', className)} ref={ref} />)
-})
-export interface TextareaProps extends Props<'textarea'>, FieldProps {}
-export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
-  { className, label, hint, error, ...rest },
+export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(function Input(
+  { className, label, hint, error, size, variant, ...rest },
   ref,
 ) {
   const { wrap, inputProps } = useField({ label, hint, error, ...rest })
   return wrap(
-    <textarea rows={4} {...rest} {...inputProps} className={cx('fc-input', className)} ref={ref} />,
+    <input
+      {...rest}
+      {...inputProps}
+      {...fieldAppearance(variant, size)}
+      size={typeof size === 'number' ? size : undefined}
+      className={cx('fc-input', className)}
+      ref={ref}
+    />,
   )
 })
-export interface SelectProps extends Props<'select'>, FieldProps {}
-export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
-  { className, label, hint, error, ...rest },
+export interface TextareaProps extends Props<'textarea'>, FieldMessage, FieldAppearance {}
+export const Textarea = /* @__PURE__ */ forwardRef<HTMLTextAreaElement, TextareaProps>(
+  function Textarea({ className, label, hint, error, size, variant, ...rest }, ref) {
+    const { wrap, inputProps } = useField({ label, hint, error, ...rest })
+    return wrap(
+      <textarea
+        rows={4}
+        {...rest}
+        {...fieldAppearance(variant, size)}
+        {...inputProps}
+        className={cx('fc-input', className)}
+        ref={ref}
+      />,
+    )
+  },
+)
+export interface SelectProps extends Omit<Props<'select'>, 'size'>, FieldMessage {
+  /** A number keeps the native visible row count. */
+  size?: ControlSize | number
+  variant?: FieldVariant
+}
+export const Select = /* @__PURE__ */ forwardRef<HTMLSelectElement, SelectProps>(function Select(
+  { className, label, hint, error, size, variant, ...rest },
   ref,
 ) {
   const { wrap, inputProps } = useField({ label, hint, error, ...rest })
   return wrap(
     <div className="fc-select">
-      <select {...rest} {...inputProps} className={cx('fc-input', className)} ref={ref} />
-      {!rest.multiple && !rest.size && <Glyph path="m6 9 6 6 6-6" />}
+      <select
+        {...rest}
+        {...fieldAppearance(variant, size)}
+        size={typeof size === 'number' ? size : undefined}
+        {...inputProps}
+        className={cx('fc-input', className)}
+        ref={ref}
+      />
+      {!rest.multiple && typeof size !== 'number' && <Glyph path="m6 9 6 6 6-6" />}
     </div>,
   )
 })
 export interface CheckProps extends Omit<Props<'input'>, 'type' | 'size' | 'children'> {
   label?: ReactNode
+  size?: ControlSize
 }
-export const Checkbox = forwardRef<HTMLInputElement, CheckProps>(function Checkbox(
-  { label, className, ...rest },
+export const Checkbox = /* @__PURE__ */ forwardRef<HTMLInputElement, CheckProps>(function Checkbox(
+  { label, className, size = 'md', ...rest },
   ref,
 ) {
   return (
-    <label className="fc-choice">
+    <label className="fc-choice" data-size={size}>
       <input {...rest} type="checkbox" ref={ref} className={cx('fc-native', className)} />
       <span className="fc-check">
         <Glyph path="m5 12 4 4L19 6" />
@@ -91,12 +90,22 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckProps>(function Checkb
     </label>
   )
 })
-export const Switch = forwardRef<HTMLInputElement, CheckProps>(function Switch(
-  { label, className, ...rest },
+export interface SwitchProps extends CheckProps {
+  variant?: ControlVariant
+  /** Place the switch before the label in a tightly packed row. */
+  placement?: 'start' | 'end'
+}
+export const Switch = /* @__PURE__ */ forwardRef<HTMLInputElement, SwitchProps>(function Switch(
+  { label, className, size = 'md', variant = 'glass', placement = 'end', ...rest },
   ref,
 ) {
   return (
-    <label className="fc-choice fc-switch">
+    <label
+      className="fc-choice fc-switch"
+      data-size={size}
+      data-variant={variant}
+      data-placement={placement}
+    >
       <input
         {...rest}
         type="checkbox"
@@ -105,9 +114,7 @@ export const Switch = forwardRef<HTMLInputElement, CheckProps>(function Switch(
         className={cx('fc-native', className)}
       />
       <span aria-hidden className="fc-track">
-        <span>
-          <Optics strength={15} />
-        </span>
+        <span>{variant === 'glass' && <Optics strength={15} />}</span>
       </span>
       {label}
     </label>
