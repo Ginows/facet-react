@@ -15,6 +15,7 @@ const meta = {
     },
   },
   args: {
+    size: 'md',
     title: 'Quick actions',
     trigger: (
       <Button>

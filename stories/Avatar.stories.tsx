@@ -13,7 +13,7 @@ const meta = {
       },
     },
   },
-  args: { name: 'Jae Han', size: 'md' },
+  args: { shape: 'rounded', name: 'Jae Han', size: 'md' },
 } satisfies Meta<typeof Avatar>
 export default meta
 type Story = StoryObj<typeof meta>

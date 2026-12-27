@@ -13,7 +13,7 @@ const meta = {
       },
     },
   },
-  args: { count: 12, label: '12 new notes', children: <Avatar name="Mira Park" /> },
+  args: { tone: 'danger', count: 12, label: '12 new notes', children: <Avatar name="Mira Park" /> },
 } satisfies Meta<typeof Indicator>
 export default meta
 type Story = StoryObj<typeof meta>

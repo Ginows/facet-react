@@ -23,7 +23,7 @@ The segmented control has one traveling lens. Its reflection crosses the labels 
 
 Use `variant="solid"` on each control where the background is too detailed for readable glass. Where the operating system requests higher contrast or reduced transparency, the glass has a solid fallback. Reduced motion removes travel time and pointer shading.
 
-**Browser limits** · Chromium rendered the SVG backdrop displacement in our checks. WebKit rendered the transparent CSS material and light at the edge, with no measurable SVG bending. A browser can accept the CSS syntax without rendering displacement. Expect the same possibility in Firefox, embedded web views or environments that block `data:` image sources. Facet works without the optical enhancement.
+**Browser limits** · Chromium rendered the SVG backdrop displacement in our checks. Firefox and WebKit rendered the transparent CSS material and light at the edge, with no measurable SVG bending. A browser can accept the CSS syntax without rendering displacement. Expect the same possibility in embedded web views or environments that block `data:` image sources. Facet works without the optical enhancement.
 
 ## Measurements
 

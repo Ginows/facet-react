@@ -14,6 +14,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'glass',
     'aria-label': 'Price range',
     labels: ['Minimum', 'Maximum'],
     min: 0,

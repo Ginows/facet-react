@@ -14,6 +14,7 @@ const meta = {
     },
   },
   args: {
+    orientation: 'horizontal',
     'aria-label': 'History',
     children: (
       <>

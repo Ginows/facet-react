@@ -15,6 +15,8 @@ const meta = {
     },
   },
   args: {
+    orientation: 'horizontal',
+    variant: 'line',
     'aria-label': 'Workspace',
     defaultValue: 'files',
     items: [

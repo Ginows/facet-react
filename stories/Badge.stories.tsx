@@ -13,7 +13,7 @@ const meta = {
       },
     },
   },
-  args: { tone: 'accent', children: 'Draft' },
+  args: { variant: 'soft', tone: 'accent', children: 'Draft' },
 } satisfies Meta<typeof Badge>
 export default meta
 type Story = StoryObj<typeof meta>

@@ -13,7 +13,14 @@ const meta = {
       },
     },
   },
-  args: { label: 'Ink', name: 'ink', defaultValue: '#00655d', onValueChange: fn() },
+  args: {
+    variant: 'outline',
+    size: 'md',
+    label: 'Ink',
+    name: 'ink',
+    defaultValue: '#00655d',
+    onValueChange: fn(),
+  },
 } satisfies Meta<typeof ColorPicker>
 export default meta
 type Story = StoryObj<typeof meta>

@@ -14,7 +14,7 @@ const meta = {
       },
     },
   },
-  args: { label: 'Include a copy' },
+  args: { size: 'md', label: 'Include a copy' },
 } satisfies Meta<typeof Checkbox>
 export default meta
 type Story = StoryObj<typeof meta>

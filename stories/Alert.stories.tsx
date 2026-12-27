@@ -13,7 +13,7 @@ const meta = {
       },
     },
   },
-  args: { tone: 'success', children: 'Your changes are saved.' },
+  args: { variant: 'soft', tone: 'success', children: 'Your changes are saved.' },
 } satisfies Meta<typeof Alert>
 export default meta
 type Story = StoryObj<typeof meta>

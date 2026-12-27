@@ -14,7 +14,7 @@ const meta = {
       },
     },
   },
-  args: { children: 'Print design', tone: 'accent' },
+  args: { variant: 'soft', children: 'Print design', tone: 'accent' },
 } satisfies Meta<typeof Tag>
 export default meta
 type Story = StoryObj<typeof meta>

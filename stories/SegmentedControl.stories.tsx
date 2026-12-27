@@ -15,6 +15,8 @@ const meta = {
     },
   },
   args: {
+    variant: 'glass',
+    size: 'md',
     'aria-label': 'Access',
     defaultValue: 'edit',
     options: [

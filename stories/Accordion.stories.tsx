@@ -14,6 +14,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'lines',
     items: [
       {
         label: 'Which paper?',

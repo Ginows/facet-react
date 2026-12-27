@@ -14,7 +14,7 @@ const meta = {
       },
     },
   },
-  args: { label: 'Notify by email' },
+  args: { variant: 'glass', size: 'md', placement: 'end', label: 'Notify by email' },
 } satisfies Meta<typeof Switch>
 export default meta
 type Story = StoryObj<typeof meta>

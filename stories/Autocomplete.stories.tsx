@@ -13,7 +13,13 @@ const meta = {
       },
     },
   },
-  args: { label: 'Finish', name: 'finish', options: ['Matte', 'Gloss', 'Satin', 'Silk'] },
+  args: {
+    variant: 'outline',
+    size: 'md',
+    label: 'Finish',
+    name: 'finish',
+    options: ['Matte', 'Gloss', 'Satin', 'Silk'],
+  },
 } satisfies Meta<typeof Autocomplete>
 export default meta
 type Story = StoryObj<typeof meta>

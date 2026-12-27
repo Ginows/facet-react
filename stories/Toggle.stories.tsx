@@ -15,6 +15,8 @@ const meta = {
     },
   },
   args: {
+    variant: 'glass',
+    size: 'md',
     children: (
       <>
         <Star size={16} />

@@ -31,6 +31,8 @@ const meta = {
     },
   },
   args: {
+    variant: 'outline',
+    size: 'md',
     label: 'Email address',
     type: 'email',
     placeholder: 'you@example.com',

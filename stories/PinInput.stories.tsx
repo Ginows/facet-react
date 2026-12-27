@@ -13,7 +13,14 @@ const meta = {
       },
     },
   },
-  args: { label: 'Verification code', name: 'code', length: 6, onValueComplete: fn() },
+  args: {
+    variant: 'outline',
+    size: 'md',
+    label: 'Verification code',
+    name: 'code',
+    length: 6,
+    onValueComplete: fn(),
+  },
 } satisfies Meta<typeof PinInput>
 export default meta
 type Story = StoryObj<typeof meta>

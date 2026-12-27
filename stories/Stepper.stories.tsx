@@ -14,6 +14,7 @@ const meta = {
     },
   },
   args: {
+    orientation: 'horizontal',
     current: 1,
     steps: [{ label: 'Files', href: '#files' }, { label: 'Size' }, { label: 'Finish' }],
   },

@@ -13,7 +13,7 @@ const meta = {
       },
     },
   },
-  args: { children: 'The proofs are ready for a second look.' },
+  args: { size: 'md', tone: 'neutral', children: 'The proofs are ready for a second look.' },
 } satisfies Meta<typeof Text>
 export default meta
 type Story = StoryObj<typeof meta>

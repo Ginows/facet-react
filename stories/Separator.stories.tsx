@@ -13,7 +13,7 @@ const meta = {
       },
     },
   },
-  args: {},
+  args: { orientation: 'horizontal' },
 } satisfies Meta<typeof Separator>
 export default meta
 type Story = StoryObj<typeof meta>

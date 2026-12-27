@@ -14,6 +14,8 @@ const meta = {
     },
   },
   args: {
+    variant: 'glass',
+    size: 'md',
     'aria-label': 'Alignment',
     options: [
       { label: 'Left', value: 'left' },

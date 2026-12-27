@@ -14,6 +14,8 @@ const meta = {
     },
   },
   args: {
+    variant: 'outline',
+    size: 'md',
     label: 'Destination',
     name: 'city',
     placeholder: 'Search cities',

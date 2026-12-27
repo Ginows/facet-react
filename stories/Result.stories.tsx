@@ -13,7 +13,11 @@ const meta = {
       },
     },
   },
-  args: { title: 'Edition published', description: 'Everyone on the team can view it now.' },
+  args: {
+    tone: 'success',
+    title: 'Edition published',
+    description: 'Everyone on the team can view it now.',
+  },
 } satisfies Meta<typeof Result>
 export default meta
 type Story = StoryObj<typeof meta>

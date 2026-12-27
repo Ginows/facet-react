@@ -14,6 +14,8 @@ const meta = {
     },
   },
   args: {
+    variant: 'outline',
+    size: 'md',
     label: 'Markets',
     name: 'markets',
     placeholder: 'Add a city',

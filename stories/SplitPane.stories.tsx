@@ -15,6 +15,7 @@ const meta = {
     },
   },
   args: {
+    orientation: 'horizontal',
     'aria-label': 'Resize files',
     style: { height: 240 },
     first: <Box padding={16}>Files</Box>,

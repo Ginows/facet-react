@@ -29,7 +29,7 @@ const meta = {
       },
     },
   },
-  args: { label: 'Password', name: 'password' },
+  args: { variant: 'outline', size: 'md', label: 'Password', name: 'password' },
 } satisfies Meta<typeof PasswordInput>
 export default meta
 type Story = StoryObj<typeof meta>

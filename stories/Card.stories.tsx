@@ -14,6 +14,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'raised',
     children: (
       <>
         <strong>Drafts</strong>

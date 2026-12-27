@@ -22,6 +22,8 @@ const meta = {
     },
   },
   args: {
+    variant: 'lines',
+    density: 'comfortable',
     caption: 'Print editions',
     rows,
     rowKey: 'name',

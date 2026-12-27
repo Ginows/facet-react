@@ -14,6 +14,8 @@ const meta = {
     },
   },
   args: {
+    variant: 'outline',
+    size: 'md',
     label: 'Delivery',
     name: 'delivery',
     defaultValue: '2026-03-16',

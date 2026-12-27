@@ -14,7 +14,7 @@ const meta = {
       },
     },
   },
-  args: { 'aria-label': 'Volume', defaultValue: 60, step: 5, min: 0, max: 100 },
+  args: { variant: 'glass', 'aria-label': 'Volume', defaultValue: 60, step: 5, min: 0, max: 100 },
 } satisfies Meta<typeof Slider>
 export default meta
 type Story = StoryObj<typeof meta>

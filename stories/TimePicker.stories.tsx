@@ -14,6 +14,8 @@ const meta = {
     },
   },
   args: {
+    variant: 'outline',
+    size: 'md',
     label: 'Collection time',
     min: '08:00',
     max: '20:00',

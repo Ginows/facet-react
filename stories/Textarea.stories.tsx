@@ -13,7 +13,13 @@ const meta = {
       },
     },
   },
-  args: { label: 'Message', placeholder: 'Add a personal note', rows: 3 },
+  args: {
+    variant: 'outline',
+    size: 'md',
+    label: 'Message',
+    placeholder: 'Add a personal note',
+    rows: 3,
+  },
 } satisfies Meta<typeof Textarea>
 export default meta
 type Story = StoryObj<typeof meta>

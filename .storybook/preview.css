@@ -18,3 +18,69 @@
 .sample.wide > div {
   width: min(100%, 1040px);
 }
+
+/* Only authored guide tables. Storybook owns the automatically generated prop controls. */
+#storybook-docs .sbdocs-content > table:not(.docblock-argstable) {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #d5e4e6;
+  margin-block: 20px;
+}
+#storybook-docs .sbdocs-content > table:not(.docblock-argstable) :is(td, th) {
+  text-align: start;
+  vertical-align: top;
+  line-height: 1.65;
+  padding: 12px 16px;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+#storybook-docs .sbdocs-content > table:not(.docblock-argstable) th {
+  color: #13434a;
+  background: #e8f5f6;
+}
+#storybook-docs .sbdocs-content > table:not(.docblock-argstable) td {
+  border-top: 1px solid #d5e4e6;
+  background: #fff;
+}
+#storybook-docs .sbdocs-content > table:not(.docblock-argstable) td:first-child {
+  font-weight: 600;
+  color: #143740;
+}
+#storybook-docs .sbdocs-content > table:not(.docblock-argstable) code {
+  color: #00565d;
+  background: #eff8f8;
+  border-color: #d7edeb;
+  white-space: normal;
+}
+@media (max-width: 720px) {
+  #storybook-docs .sbdocs-wrapper {
+    padding: 28px 18px;
+  }
+  /* Keep the header accessible while each record reads vertically on a phone. */
+  #storybook-docs .sbdocs-content > table:not(.docblock-argstable) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #storybook-docs .sbdocs-content > table:not(.docblock-argstable) tbody tr {
+    display: grid;
+    padding: 13px 15px;
+    gap: 7px;
+    background: white;
+    border: 0;
+    border-top: 1px solid #d5e4e6;
+  }
+  #storybook-docs .sbdocs-content > table:not(.docblock-argstable) tbody tr:first-child {
+    border-top: 0;
+  }
+  #storybook-docs .sbdocs-content > table:not(.docblock-argstable) td {
+    border: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+}

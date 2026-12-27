@@ -13,7 +13,13 @@ const meta = {
       },
     },
   },
-  args: { 'aria-label': 'Create a project', placement: 'local', children: <Plus /> },
+  args: {
+    variant: 'solid',
+    size: 'lg',
+    'aria-label': 'Create a project',
+    placement: 'local',
+    children: <Plus />,
+  },
 } satisfies Meta<typeof FloatingActionButton>
 export default meta
 type Story = StoryObj<typeof meta>

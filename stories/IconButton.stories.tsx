@@ -13,7 +13,7 @@ const meta = {
       },
     },
   },
-  args: { 'aria-label': 'Add track', children: <Plus size={18} />, variant: 'primary' },
+  args: { size: 'md', 'aria-label': 'Add track', children: <Plus size={18} />, variant: 'primary' },
 } satisfies Meta<typeof IconButton>
 export default meta
 type Story = StoryObj<typeof meta>

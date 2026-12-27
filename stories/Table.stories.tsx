@@ -14,6 +14,8 @@ const meta = {
     },
   },
   args: {
+    variant: 'lines',
+    density: 'comfortable',
     children: (
       <>
         <caption>Files</caption>

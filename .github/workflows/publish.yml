@@ -60,6 +60,7 @@ jobs:
       - run: npm run build-storybook
       - run: npm run preview:build
       - run: npm run check:catalog
+      - run: node tests/variants.mjs
       - name: Check material and offline file in Chromium, Firefox and WebKit
         run: |
           set -euo pipefail

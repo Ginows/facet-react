@@ -34,6 +34,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
+On a fresh Next.js checkout, run [`next typegen`](https://nextjs.org/docs/app/api-reference/cli/next#next-typegen-options) before running `tsc --noEmit` on its own. This creates `next-env.d.ts` with the framework’s declarations for stylesheets. `next dev` and `next build` already do this.
+
 Use a client component wherever you handle events. The built modules keep their client directives. A server component can pass serializable values to them.
 
 ```tsx
@@ -143,8 +145,6 @@ Spans clamp to the available explicit tracks. Use `span="full"` to cross the gri
 | Typography   | Heading, Kbd, Link, Text                                                                                                                                                                                                                                                                             |
 
 The six supporting exports are `Theme`, `palettes`, `DialogClose`, `PopoverClose`, `ToastProvider` and `useToast`. Supply one focusable trigger that accepts a ref and DOM props. Give icon actions a meaningful accessible name. Use one toast provider per notification area.
-
-The [coverage matrix](https://github.com/Ginows/facet-react/blob/main/docs/coverage.md) maps the 95 components to tasks in Material UI, Ant Design and shadcn/ui. It includes the gaps and explains the scope.
 
 ## Brand colors and fonts
 
@@ -305,10 +305,11 @@ Open [the local Storybook](http://localhost:6006). Start with **Playground**, tr
 | `npm test`                  | Storybook browser tests in headless Chromium with interaction and automated accessibility checks |
 | `npm run test:material`     | Measure composited contrast and stripe detail in Chromium                                        |
 | `npm run palettes`          | Regenerate the color presets and CSS variables from OKLCH targets                                |
-| `npm run check:catalog`     | After building the package and Storybook, verify documentation, exports and coverage             |
+| `npm run check:catalog`     | After building the package and Storybook, verify component exports, guides and examples          |
 | `npm run build`             | Build ESM, declarations, CSS and optional font into dist                                         |
 | `npm run build-storybook`   | Build the static reference into storybook-static                                                 |
 | `npm run preview:build`     | Build the self-contained preview.html                                                            |
+| `node tests/variants.mjs`   | Check shared variant links and rendered guide tables in the built Storybook                      |
 | `node tests/playground.mjs` | Test the built offline file with the network disconnected                                        |
 | `npm pack`                  | Rebuild and create the installable tarball                                                       |
 

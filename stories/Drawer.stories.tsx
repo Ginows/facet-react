@@ -14,6 +14,8 @@ const meta = {
     },
   },
   args: {
+    size: 'md',
+    side: 'right',
     trigger: <Button>Filters</Button>,
     title: 'Filter editions',
     description: 'Choose which prints should appear.',

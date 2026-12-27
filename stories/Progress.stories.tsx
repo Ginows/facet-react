@@ -13,7 +13,7 @@ const meta = {
       },
     },
   },
-  args: { 'aria-label': 'Upload', value: 65 },
+  args: { size: 'md', tone: 'accent', 'aria-label': 'Upload', value: 65 },
 } satisfies Meta<typeof Progress>
 export default meta
 type Story = StoryObj<typeof meta>

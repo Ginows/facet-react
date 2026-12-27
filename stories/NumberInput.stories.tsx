@@ -13,7 +13,16 @@ const meta = {
       },
     },
   },
-  args: { label: 'Copies', name: 'copies', defaultValue: 2, min: 1, max: 4, onValueChange: fn() },
+  args: {
+    variant: 'outline',
+    size: 'md',
+    label: 'Copies',
+    name: 'copies',
+    defaultValue: 2,
+    min: 1,
+    max: 4,
+    onValueChange: fn(),
+  },
 } satisfies Meta<typeof NumberInput>
 export default meta
 type Story = StoryObj<typeof meta>

@@ -6,6 +6,7 @@ const meta = {
   title: 'Forms/RadioGroup',
   component: RadioGroup,
   tags: ['autodocs'],
+  argTypes: { orientation: { options: ['vertical', 'horizontal'], control: 'inline-radio' } },
   parameters: {
     docs: {
       description: {
@@ -15,6 +16,8 @@ const meta = {
     },
   },
   args: {
+    variant: 'standard',
+    size: 'md',
     'aria-label': 'Access',
     defaultValue: 'edit',
     options: [

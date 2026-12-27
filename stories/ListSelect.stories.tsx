@@ -14,6 +14,8 @@ const meta = {
     },
   },
   args: {
+    variant: 'outline',
+    size: 'md',
     label: 'Location',
     name: 'city',
     onValueChange: fn(),

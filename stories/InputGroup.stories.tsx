@@ -29,7 +29,13 @@ const meta = {
       },
     },
   },
-  args: { label: 'Project URL', start: 'studio.app/', defaultValue: 'lagoon' },
+  args: {
+    variant: 'outline',
+    size: 'md',
+    label: 'Project URL',
+    start: 'studio.app/',
+    defaultValue: 'lagoon',
+  },
 } satisfies Meta<typeof InputGroup>
 export default meta
 type Story = StoryObj<typeof meta>

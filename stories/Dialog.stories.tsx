@@ -15,6 +15,7 @@ const meta = {
     },
   },
   args: {
+    size: 'md',
     trigger: <Button>Share</Button>,
     title: 'Share this print',
     description: 'Anyone with the link can view.',

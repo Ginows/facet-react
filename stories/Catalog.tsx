@@ -16,22 +16,43 @@ import {
   Container,
   Grid,
 } from '../src'
-import coverage from '../docs/coverage.md?raw'
+import catalog from './catalog.json'
 
-const rows = coverage
-  .split('## Crosswalk')[1]
-  .split('\n')
-  .filter((line) => line.startsWith('| '))
-  .slice(2)
-  .map((line) =>
-    line
-      .split('|')
-      .slice(1, -1)
-      .map((cell) => cell.trim()),
-  )
-const components = rows.filter(([, name]) => name !== '—')
-const categories = Array.from(new Set(components.map(([group]) => group)))
-const sources = ['Material UI', 'Ant Design', 'shadcn/ui']
+const aliases: Record<string, string> = {
+  Alert: 'banner message',
+  Autocomplete: 'typeahead suggestions',
+  Badge: 'status pill',
+  BottomNavigation: 'tab bar',
+  Button: 'action submit',
+  Card: 'panel',
+  Collapsible: 'collapse disclosure',
+  Combobox: 'searchable select',
+  Command: 'palette shortcuts',
+  DataTable: 'sortable paginated grid',
+  Dialog: 'modal',
+  Drawer: 'sheet slide over',
+  DropdownMenu: 'actions popup',
+  FileUpload: 'file picker dropzone',
+  IconButton: 'action',
+  Input: 'text field',
+  MultiSelect: 'tags search',
+  NumberInput: 'quantity stepper',
+  PinInput: 'input otp one time password verification code',
+  Select: 'dropdown native',
+  Separator: 'divider',
+  Skeleton: 'loading placeholder',
+  Slider: 'range',
+  Spinner: 'loading',
+  SplitPane: 'resizable splitter',
+  Switch: 'toggle checkbox',
+  Tag: 'chip',
+  Toast: 'snackbar notification',
+}
+const normalize = (text: string) => text.toLowerCase().replace(/[\s-]/g, '')
+const categories = Object.keys(catalog)
+const components = Object.entries(catalog).flatMap(([group, names]) =>
+  names.map((name) => ({ group, name, terms: normalize(name + ' ' + (aliases[name] ?? '')) })),
+)
 
 export function Catalog({
   mode,
@@ -39,12 +60,9 @@ export function Catalog({
 }: Pick<ThemeProps, 'mode'> & { offline?: boolean }) {
   const [query, search] = useState('')
   const [area, select] = useState('')
+  const term = normalize(query)
   const active = components.filter(
-    ([group, ...names]) =>
-      (!area || group === area) &&
-      names.some((name) =>
-        name.toLowerCase().replace(/\s/g, '').includes(query.toLowerCase().replace(/\s/g, '')),
-      ),
+    ({ group, terms }) => (!area || group === area) && terms.includes(term),
   )
   return (
     <Theme mode={mode} style={{ paddingBlock: 38, minHeight: '100vh', boxSizing: 'border-box' }}>
@@ -55,7 +73,7 @@ export function Catalog({
               Component catalog
             </Heading>
             <Text as="p" tone="muted">
-              Search by Facet name or by an equivalent from Material UI, Ant Design or shadcn/ui.
+              Find a component by name or by what you want to do.
               {offline && ' Links open the online documentation.'}
             </Text>
           </Stack>
@@ -66,7 +84,7 @@ export function Catalog({
               start={<Search size={16} />}
               value={query}
               onChange={(event) => search(event.target.value)}
-              placeholder="Try Chip, Collapse or Input OTP"
+              placeholder="Try “modal”, “search” or “upload”"
             />
             <Select label="Section" value={area} onChange={(event) => select(event.target.value)}>
               <option value="">All sections</option>
@@ -85,7 +103,7 @@ export function Catalog({
             />
           )}
           {categories.map((group) => {
-            const entries = active.filter(([section]) => section === group)
+            const entries = active.filter((item) => item.group === group)
             if (!entries.length) return null
             return (
               <Card key={group}>
@@ -95,7 +113,7 @@ export function Catalog({
                     <Badge>{entries.length}</Badge>
                   </Flex>
                   <Grid min={175} gap={14}>
-                    {entries.map(([, name]) => {
+                    {entries.map(({ name }) => {
                       const id = (group + '-' + name).toLowerCase().replaceAll(' ', '-') + '--docs'
                       return (
                         <Link
@@ -125,36 +143,6 @@ export function Catalog({
               </Card>
             )
           })}
-          <Heading>Coverage by catalog</Heading>
-          <Grid min={210}>
-            {sources.map((source, i) => {
-              const total = rows.filter((row) => row[i + 2] !== '—')
-              const count = total.filter(([, name]) => name !== '—').length
-              return (
-                <Card key={source}>
-                  <Stack gap={6}>
-                    <strong>{source}</strong>
-                    <Text size="xl" weight={740}>
-                      {count} / {total.length}
-                    </Text>
-                    <Text size="sm" tone="muted">
-                      {((count / total.length) * 100).toFixed(1)}% of catalog entries in scope
-                    </Text>
-                  </Stack>
-                </Card>
-              )
-            })}
-          </Grid>
-          <Text as="p" size="sm" tone="muted">
-            One match per primary task in each catalog, with differences in scope and API.{' '}
-            <Link
-              href="https://github.com/Ginows/facet-react/blob/main/docs/coverage.md"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Review the matrix and gaps
-            </Link>
-          </Text>
         </Stack>
       </Container>
     </Theme>

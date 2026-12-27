@@ -28,6 +28,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
+On a fresh Next.js checkout, run [`next typegen`](https://nextjs.org/docs/app/api-reference/cli/next#next-typegen-options) before running `tsc --noEmit` on its own. This creates `next-env.d.ts` with the framework’s declarations for stylesheets. `next dev` and `next build` already do this.
+
 Use a client component wherever you handle events. The built modules keep their client directives. A server component can pass serializable values to them.
 
 ```tsx
