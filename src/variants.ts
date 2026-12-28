@@ -1,6 +1,7 @@
 /** Shared sizes align adjacent buttons, text fields and selectors. */
 export type ControlSize = 'sm' | 'md' | 'lg'
-export type ControlVariant = 'glass' | 'solid'
+export type SurfaceVariant = 'glass' | 'solid'
+export type ControlVariant = SurfaceVariant
 export type FieldVariant = 'outline' | 'filled' | 'underline'
 export type StatusVariant = 'soft' | 'outline' | 'solid'
 

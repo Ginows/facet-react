@@ -1,3 +1,4 @@
+import type { SurfaceVariant } from './variants.js'
 import type { ComponentPropsWithoutRef as Props, ReactNode } from 'react'
 import { cx, Glyph } from './internal.js'
 
@@ -7,14 +8,15 @@ export interface NavLink extends Omit<Props<'a'>, 'children'> {
   icon?: ReactNode
 }
 export interface NavProps extends Omit<Props<'nav'>, 'children'> {
+  variant?: SurfaceVariant
   'aria-label': string
   items: readonly NavLink[]
   /** Href of the active link. */
   current?: string
 }
-function Nav({ items, current, className, ...rest }: NavProps) {
+function Nav({ items, current, variant = 'solid', className, ...rest }: NavProps) {
   return (
-    <nav {...rest} className={cx('fc-links fc-type', className)}>
+    <nav {...rest} data-variant={variant} className={cx('fc-links fc-type', className)}>
       {items.map(({ label, href, icon, className, ...link }) => (
         <a
           key={href}

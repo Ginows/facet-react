@@ -1,3 +1,4 @@
+import type { SurfaceVariant } from './variants.js'
 import { forwardRef } from 'react'
 import type { ComponentPropsWithoutRef as Props, CSSProperties as CSS, ReactNode } from 'react'
 import { cx } from './internal.js'
@@ -221,17 +222,19 @@ export function Separator({
 }
 
 export interface SurfaceProps extends Block {
+  variant?: SurfaceVariant
   elevation?: 'flat' | 'raised' | 'floating'
   padding?: Space
 }
 export const Surface = /* @__PURE__ */ forwardRef<HTMLDivElement, SurfaceProps>(function Surface(
-  { elevation = 'flat', padding = 16, style, className, ...rest },
+  { variant = 'solid', elevation = 'flat', padding = 16, style, className, ...rest },
   ref,
 ) {
   return (
     <div
       {...rest}
       ref={ref}
+      data-variant={variant}
       data-elevation={elevation}
       className={cx('fc-surface', className)}
       style={{ padding, ...style }}
@@ -272,12 +275,25 @@ export function AppShell({
 }
 
 export interface AppBarProps extends Props<'header'> {
+  variant?: SurfaceVariant
   actions?: ReactNode
   sticky?: boolean
 }
-export function AppBar({ actions, children, sticky, className, ...rest }: AppBarProps) {
+export function AppBar({
+  actions,
+  children,
+  sticky,
+  variant = 'solid',
+  className,
+  ...rest
+}: AppBarProps) {
   return (
-    <header {...rest} data-sticky={sticky || undefined} className={cx('fc-appbar', className)}>
+    <header
+      {...rest}
+      data-variant={variant}
+      data-sticky={sticky || undefined}
+      className={cx('fc-appbar', className)}
+    >
       {children}
       {actions && <div className="fc-appbar-actions">{actions}</div>}
     </header>

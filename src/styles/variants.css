@@ -131,9 +131,7 @@
   width: 40px;
   height: 26px;
   --fc-travel: 18px;
-}
-.fc-switch[data-size='sm'] .fc-track:before {
-  inset: 5px;
+  --fc-track-inset: 8px;
 }
 .fc-switch[data-size='sm'] .fc-track > span {
   width: 22px;
@@ -144,6 +142,7 @@
   width: 60px;
   height: 38px;
   --fc-travel: 26px;
+  --fc-track-inset: 11px;
 }
 .fc-switch[data-size='lg'] .fc-track > span {
   width: 34px;

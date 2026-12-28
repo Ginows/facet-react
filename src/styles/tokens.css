@@ -6,7 +6,8 @@
   --facet-tint-start: var(--fc-light-tint-start, var(--fc-light-accent, #00c8de));
   --facet-tint-end: var(--fc-light-tint-end, var(--fc-light-accent, #b8eb66));
   --facet-text: var(--fc-light-text, #10252a);
-  --facet-muted: var(--fc-light-muted, #4a5d62);
+  --fc-muted-ink: var(--fc-light-muted, #4a5d62);
+  --facet-muted: var(--fc-muted-ink);
   --facet-bg: var(--fc-light-bg, #e8f5f8);
   --facet-surface: var(--fc-light-surface, #f9fdfe);
   --facet-line: var(--fc-light-line, #cfdee2);
@@ -19,7 +20,11 @@
   --facet-warning: var(--fc-light-warning, #784903);
   --facet-shade: 0 2px 4px #232b5b14, 0 5px 14px -7px #232b5b33;
   --facet-depth: 0 1px 2px #1e22520d, 0 12px 35px -10px #27326418;
-  --facet-thumb: linear-gradient(119deg, #ffffffa6, #ffffff4a 36%, #ffffff25 72%, #ffffff67);
+  --facet-thumb: linear-gradient(132deg, #ffffffad, #ffffff17 58%, #ffffff50);
+  --fc-rim-opacity: 0.95;
+  --fc-glass-light: #fff9;
+  --fc-panel-opacity: 85%;
+  --fc-panel-tint: 19%;
   --facet-tap: #142a3b09;
   --facet-scheme: light;
 }
@@ -28,7 +33,8 @@
   --facet-tint-start: var(--fc-dark-tint-start, var(--fc-dark-accent, #00bfd5));
   --facet-tint-end: var(--fc-dark-tint-end, var(--fc-dark-accent, #a9db55));
   --facet-text: var(--fc-dark-text, #edf5f7);
-  --facet-muted: var(--fc-dark-muted, #a9bec3);
+  --fc-muted-ink: var(--fc-dark-muted, #a9bec3);
+  --facet-muted: var(--fc-muted-ink);
   --facet-bg: var(--fc-dark-bg, #0c1517);
   --facet-surface: var(--fc-dark-surface, #122124);
   --facet-line: var(--fc-dark-line, #334043);
@@ -41,7 +47,11 @@
   --facet-warning: var(--fc-dark-warning, #ffda8b);
   --facet-shade: 0 3px 8px #03061c38;
   --facet-depth: 0 10px 25px #07091c28;
-  --facet-thumb: linear-gradient(119deg, #ffffff65, #ffffff17 38%, #ffffff09 76%, #ffffff42);
+  --facet-thumb: linear-gradient(132deg, #ffffff68, #ffffff10 58%, #ffffff34);
+  --fc-rim-opacity: 0.37;
+  --fc-glass-light: #fff3;
+  --fc-panel-opacity: 87%;
+  --fc-panel-tint: 13%;
   --facet-tap: #ffffff0b;
   --facet-scheme: dark;
 }
@@ -51,7 +61,8 @@
     --facet-tint-start: var(--fc-dark-tint-start, var(--fc-dark-accent, #00bfd5));
     --facet-tint-end: var(--fc-dark-tint-end, var(--fc-dark-accent, #a9db55));
     --facet-text: var(--fc-dark-text, #edf5f7);
-    --facet-muted: var(--fc-dark-muted, #a9bec3);
+    --fc-muted-ink: var(--fc-dark-muted, #a9bec3);
+    --facet-muted: var(--fc-muted-ink);
     --facet-bg: var(--fc-dark-bg, #0c1517);
     --facet-surface: var(--fc-dark-surface, #122124);
     --facet-line: var(--fc-dark-line, #334043);
@@ -64,7 +75,11 @@
     --facet-warning: var(--fc-dark-warning, #ffda8b);
     --facet-shade: 0 3px 8px #03061c38;
     --facet-depth: 0 10px 25px #07091c28;
-    --facet-thumb: linear-gradient(119deg, #ffffff65, #ffffff17 38%, #ffffff09 76%, #ffffff42);
+    --facet-thumb: linear-gradient(132deg, #ffffff68, #ffffff10 58%, #ffffff34);
+    --fc-rim-opacity: 0.37;
+    --fc-glass-light: #fff3;
+    --fc-panel-opacity: 87%;
+    --fc-panel-tint: 13%;
     --facet-tap: #ffffff0b;
     --facet-scheme: dark;
   }

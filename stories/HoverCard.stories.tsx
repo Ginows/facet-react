@@ -14,6 +14,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'glass',
     trigger: <Link href="#mira">Mira Park</Link>,
     children: (
       <Flex>
@@ -41,3 +42,5 @@ export const PlaygroundInteraction: Story = {
     await userEvent.unhover(anchor)
   },
 }
+
+export const Solid: Story = { args: { variant: 'solid' } }

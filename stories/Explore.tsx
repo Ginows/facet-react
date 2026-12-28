@@ -1,9 +1,17 @@
-import { BookOpen, GalleryHorizontal, LayoutGrid, SlidersHorizontal, Waves } from 'lucide-react'
+import {
+  BookOpen,
+  Heart,
+  GalleryHorizontal,
+  LayoutGrid,
+  SlidersHorizontal,
+  Waves,
+} from 'lucide-react'
 import './explore.css'
 
 export const sections = [
   { id: 'playground', label: 'Playground', story: 'showcase', icon: GalleryHorizontal },
   { id: 'pressroom', label: 'Pressroom', story: 'studio', icon: LayoutGrid },
+  { id: 'reactions', label: 'Reactions', story: 'cover-vote', icon: Heart },
   { id: 'variants', label: 'Variants', story: 'try-variants', icon: SlidersHorizontal },
   { id: 'material', label: 'Glass & color', story: 'glass-and-color', icon: Waves },
   { id: 'catalog', label: 'Catalog', story: 'all-components', icon: BookOpen },

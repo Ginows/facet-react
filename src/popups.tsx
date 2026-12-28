@@ -18,6 +18,7 @@ export interface PopoverProps extends Omit<Props<typeof P.Root>, 'children'>, Po
   children: ReactNode
 }
 export function Popover({
+  variant = 'glass',
   trigger,
   children,
   side = 'bottom',
@@ -33,6 +34,7 @@ export function Popover({
       <P.Portal>
         <P.Content
           {...theme}
+          data-variant={variant}
           className={cx('fc-popup fc-type', className)}
           side={side}
           align={align}
@@ -52,6 +54,7 @@ export interface HoverCardProps extends Omit<Props<typeof H.Root>, 'children'>, 
   children: ReactNode
 }
 export function HoverCard({
+  variant = 'glass',
   trigger,
   children,
   side = 'top',
@@ -67,6 +70,7 @@ export function HoverCard({
       <H.Portal>
         <H.Content
           {...theme}
+          data-variant={variant}
           className={cx('fc-type fc-popup', className)}
           side={side}
           align={align}
@@ -97,6 +101,7 @@ interface Decision extends Popup {
 }
 export interface AlertDialogProps extends Omit<Props<typeof A.Root>, 'children'>, Decision {}
 export function AlertDialog({
+  variant = 'solid',
   trigger,
   title,
   description,
@@ -113,7 +118,11 @@ export function AlertDialog({
       <A.Trigger asChild>{trigger}</A.Trigger>
       <A.Portal>
         <A.Overlay className="fc-shade" />
-        <A.Content {...theme} className={cx('fc-dialog fc-confirm', className)}>
+        <A.Content
+          {...theme}
+          data-variant={variant}
+          className={cx('fc-dialog fc-confirm', className)}
+        >
           <A.Title>{title}</A.Title>
           <A.Description>{description}</A.Description>
           <div className="fc-decisions">
@@ -134,6 +143,7 @@ export function AlertDialog({
 export interface PopconfirmProps
   extends Decision, Position, Omit<Props<typeof P.Root>, 'children' | 'modal'> {}
 export function Popconfirm({
+  variant = 'glass',
   title,
   description,
   side = 'top',
@@ -154,6 +164,7 @@ export function Popconfirm({
       <P.Portal>
         <P.Content
           {...theme}
+          data-variant={variant}
           aria-labelledby={id}
           aria-describedby={id + '-detail'}
           className={cx('fc-popup fc-confirm fc-type', className)}

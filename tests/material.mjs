@@ -36,26 +36,38 @@ try {
     await document.fonts.ready
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
   })
+  const panel = await page
+    .locator('.fc-surface[data-variant="glass"]')
+    .first()
+    .evaluate((el) => {
+      const style = getComputedStyle(el)
+      return { color: style.backgroundColor, gradient: style.backgroundImage }
+    })
+  assert.notEqual(panel.color, 'rgba(0, 0, 0, 0)', 'Missing reading surface')
+  assert.match(panel.gradient, /radial-gradient/, 'Missing panel reflections')
+  const button = await page.locator('[data-preset="Lagoon light"] .fc-button').first().boundingBox()
   // Read the foreground before hiding only the glyphs. Actual composited pixels
   // underneath the labels include tints, refraction, shadows and the host surface.
-  const metrics = await page.evaluate(() =>
-    [...document.querySelectorAll('[data-probe]')].map((node) => {
+  const metrics = await page.evaluate(() => {
+    // color-mix may serialize as color(srgb ...) or oklab(...), depending
+    // on the engine. Resolve all inks to the PNG's sRGB color space.
+    const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+    return [...document.querySelectorAll('[data-probe]')].map((node) => {
       const { x, y, width, height } = node.getBoundingClientRect()
+      ctx.fillStyle = getComputedStyle(node).color
+      ctx.fillRect(0, 0, 1, 1)
       return {
         x,
         y,
         width,
         height,
-        fg: getComputedStyle(node)
-          .color.match(/[\d.]+/g)
-          .slice(0, 3)
-          .map(Number),
+        fg: [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3),
         token: node.dataset.probe,
         source: node.closest('[data-preset]').dataset.preset,
         back: node.closest('[data-back]').dataset.back,
       }
-    }),
-  )
+    })
+  })
   await page.addStyleTag({ content: '[data-probe]{color:transparent!important}' })
   const png = (await page.screenshot({ fullPage: true })).toString('base64')
   // Compare only the stripe target. Syntax support alone does not mean
@@ -65,7 +77,7 @@ try {
     await page.screenshot({ clip: { x: 0, y: 0, width: 408, height: 92 } })
   ).toString('base64')
   const values = await page.evaluate(
-    async ({ png, metrics, unfiltered }) => {
+    async ({ png, metrics, unfiltered, button }) => {
       const img = new Image()
       img.src = 'data:image/png;base64,' + png
       await img.decode()
@@ -114,9 +126,22 @@ try {
           if (Math.abs(rgb[(y * img.width + x) * 4 + 1] - flat[(y * 408 + x) * 4 + 1]) > 32)
             changed++
         }
-      return { groups, failures, transmission, edge: changed / 3200 }
+      // A grey stop in the old conic rim left a dark line through the middle
+      // of both long edges. Probe both edges on a plain, light background.
+      let rim = 255
+      for (const y of [Math.ceil(button.y), Math.floor(button.y + button.height) - 1]) {
+        for (
+          let x = Math.ceil(button.x + button.width * 0.35);
+          x < button.x + button.width * 0.65;
+          x++
+        ) {
+          const index = (y * img.width + x) * 4
+          rim = Math.min(rim, rgb[index + 1])
+        }
+      }
+      return { groups, failures, transmission, rim, edge: changed / 3200 }
     },
-    { png, metrics, unfiltered },
+    { png, metrics, unfiltered, button },
   )
   console.table(values.groups)
   console.log('Center contrast retained on the stripe test', values.transmission)
@@ -124,7 +149,9 @@ try {
   if (engine === 'chromium') assert.ok(values.edge > 0.15, 'The glass lost its curved edge')
   assert.ok(values.transmission > 0.9)
   console.log('Sampled label and boundary rectangles', metrics.length)
-  assert.ok(metrics.length >= 1000, 'Expected at least 1,000 sampled rectangles')
+  console.log('Lowest green value at the middle of the wide rim', values.rim)
+  assert.ok(values.rim >= 224, 'Dark marks on the rim')
+  assert.ok(metrics.length >= 1344, 'Incomplete contrast matrix')
   assert.deepEqual(values.failures, [])
 } finally {
   await browser.close()

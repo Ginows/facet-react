@@ -203,25 +203,6 @@
   color: var(--facet-outline);
   border-radius: 8px;
 }
-.fc-rating svg {
-  transition:
-    fill var(--facet-quick),
-    color var(--facet-quick);
-}
-.fc-rating button:is([data-state='checked'], :has(~ [data-state='checked'])) svg {
-  fill: currentColor;
-  color: var(--facet-accent);
-}
-@media (hover: hover) {
-  .fc-rating:has(button:enabled:hover) button:is(:hover, :has(~ button:hover)) svg {
-    fill: currentColor;
-    color: var(--facet-accent);
-  }
-  .fc-rating button:enabled:hover ~ button svg {
-    fill: none;
-    color: var(--facet-outline);
-  }
-}
 .fc-transfer {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
@@ -440,11 +421,6 @@
   cursor: not-allowed;
 }
 @media (forced-colors: active) {
-  .fc-rating button:is([data-state='checked'], :has(~ [data-state='checked'])) svg {
-    forced-color-adjust: none;
-    fill: Highlight;
-    stroke: ButtonText;
-  }
   .fc-calendar .rdp-selected button {
     border: 2px solid Highlight;
   }

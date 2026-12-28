@@ -1,0 +1,157 @@
+/* Small shapes use a vector reflection. They do not sample the backdrop or
+   allocate a displacement map. All inks follow the nearest brand. */
+.fc-symbol {
+  flex: none;
+  vertical-align: middle;
+  color: var(--fc-tone);
+  --fc-color: var(--fc-tone);
+  --fc-deep: var(--fc-tone);
+  --fc-flare: color-mix(in oklab, var(--fc-tone) 38%, white);
+  --fc-bright: color-mix(in oklab, var(--fc-color) 50%, white);
+  pointer-events: none;
+  overflow: visible;
+}
+.fc-symbol[data-tone='accent'] {
+  --fc-color: color-mix(in oklab, var(--facet-tint-start) 80%, var(--facet-accent));
+  --fc-flare: var(--facet-tint-end);
+}
+@supports (color: oklch(from red l c h)) {
+  .fc-symbol:not([data-tone='accent']):not([data-tone='neutral']) {
+    --fc-color: oklch(from var(--fc-tone) 0.64 max(0.18, c) h);
+    --fc-flare: oklch(from var(--fc-tone) 0.86 0.16 calc(h + 24));
+  }
+}
+.fc-symbol[data-finish='outline'] {
+  color: var(--facet-muted);
+}
+:is(.fc-counted, .fc-reaction) {
+  --fc-hit: 44px;
+  --fc-inset: 10px;
+  font-size: 14px;
+  font-weight: 690;
+  font-variant-numeric: tabular-nums;
+}
+.fc-reaction {
+  min-inline-size: var(--fc-hit);
+  min-block-size: var(--fc-hit);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  border-radius: var(--facet-radius);
+  color: var(--facet-text);
+  transition: background-color var(--facet-quick);
+}
+:is(.fc-counted, .fc-reaction)[data-size='sm'] {
+  --fc-hit: 34px;
+  --fc-inset: 7.5px;
+  font-size: 13px;
+}
+:is(.fc-counted, .fc-reaction)[data-size='lg'] {
+  --fc-hit: 52px;
+  --fc-inset: 11.5px;
+  font-size: 16px;
+}
+.fc-counted {
+  display: inline-grid;
+  vertical-align: middle;
+  grid-template-columns: var(--fc-hit) auto;
+  align-items: center;
+}
+.fc-counted > button {
+  grid-area: 1 / 1 / 2 / 3;
+  justify-content: flex-start;
+  padding-inline-start: var(--fc-inset);
+  align-self: stretch;
+}
+.fc-counted > span {
+  grid-area: 1 / 2;
+  padding-inline-end: var(--fc-inset);
+  pointer-events: none;
+  z-index: 1;
+}
+.fc-counted > button:disabled + span {
+  opacity: 0.5;
+}
+@media (hover: hover) {
+  .fc-reaction:enabled:hover {
+    background-color: var(--facet-tap);
+  }
+  .fc-reaction:enabled:hover .fc-symbol {
+    color: var(--fc-tone);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fc-reaction .fc-symbol {
+    transition:
+      color var(--facet-quick),
+      transform var(--facet-glide) cubic-bezier(0.15, 1.9, 0.26, 1);
+  }
+  .fc-reaction:enabled:active .fc-symbol {
+    transform: scale(0.82);
+    transition: transform 55ms ease-out;
+  }
+  .fc-reaction[data-icon='upvote']:enabled:active .fc-symbol {
+    transform: translateY(3px) scale(0.91);
+  }
+  .fc-reaction[data-icon='downvote']:enabled:active .fc-symbol {
+    transform: translateY(-3px) scale(0.91);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .fc-symbol[data-finish='glass'] .fc-symbol-body {
+    stroke: currentColor;
+    fill: currentColor;
+  }
+  .fc-symbol-light {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .fc-symbol {
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+  .fc-reaction[aria-pressed='true'] .fc-symbol {
+    color: Highlight;
+  }
+  .fc-reaction:disabled .fc-symbol {
+    color: GrayText;
+  }
+}
+
+/* The radio group owns selection and form reset. Hover previews the score
+   without firing a change or re-rendering the vector artwork. */
+.fc-rating button {
+  --fc-filled: 0;
+}
+.fc-rating button:is([data-state='checked'], :has(~ [data-state='checked'])) {
+  --fc-filled: 1;
+}
+@media (hover: hover) {
+  .fc-rating:has(button:enabled:hover) button:is(:hover, :has(~ button:hover)) {
+    --fc-filled: 1;
+  }
+  .fc-rating button:enabled:hover ~ button {
+    --fc-filled: 0;
+  }
+}
+.fc-rating .fc-symbol-body {
+  fill-opacity: var(--fc-filled);
+  stroke: currentColor;
+  stroke-width: calc(2.2px - var(--fc-filled) * 0.74px);
+}
+.fc-rating .fc-symbol-light {
+  opacity: var(--fc-filled);
+}
+.fc-rating .fc-symbol {
+  color: color-mix(in oklab, var(--fc-tone) calc(var(--fc-filled) * 100%), var(--facet-outline));
+}
+@media (forced-colors: active) {
+  .fc-rating .fc-symbol {
+    color: ButtonText;
+  }
+  .fc-rating button:is([data-state='checked'], :has(~ [data-state='checked'])) .fc-symbol {
+    color: Highlight;
+  }
+}

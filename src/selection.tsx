@@ -75,7 +75,7 @@ function Reflection({ geometry }: { geometry: { width: string; transform: string
   }, [])
   return (
     <span ref={ref} className="fc-reflection" aria-hidden style={geometry}>
-      <Optics strength={23} />
+      <Optics profile="selection" />
     </span>
   )
 }
@@ -227,7 +227,7 @@ export const Slider = /* @__PURE__ */ forwardRef<HTMLSpanElement, SliderProps>(f
         <S.Range />
       </S.Track>
       <S.Thumb aria-label={name} aria-valuetext={valueText} className="fc-thumb">
-        {variant === 'glass' && <Optics strength={17} />}
+        {variant === 'glass' && <Optics profile="thumb" />}
       </S.Thumb>
     </S.Root>
   )
@@ -287,7 +287,7 @@ export const RangeSlider = /* @__PURE__ */ forwardRef<HTMLSpanElement, RangeSlid
             aria-valuetext={formatValue?.((value ?? local)[i])}
             className="fc-thumb"
           >
-            {variant === 'glass' && <Optics strength={17} />}
+            {variant === 'glass' && <Optics profile="thumb" />}
           </S.Thumb>
         ))}
       </S.Root>

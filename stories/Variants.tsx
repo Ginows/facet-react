@@ -44,9 +44,10 @@ const sizes = [
   { label: 'Medium', value: 'md' },
   { label: 'Large', value: 'lg' },
 ]
-const surfaces = ['raised', 'outline', 'soft', 'plain'] as const
+const surfaces = ['raised', 'glass', 'outline', 'soft', 'plain'] as const
 const fields = ['outline', 'filled', 'underline'] as const
 const names = {
+  glass: 'Glass',
   solid: 'Solid',
   raised: 'Raised',
   outline: 'Outline',

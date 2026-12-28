@@ -1,4 +1,5 @@
 'use client'
+import type { SurfaceVariant } from './variants.js'
 import * as C from '@radix-ui/react-context-menu'
 import * as M from '@radix-ui/react-menubar'
 import type { ComponentPropsWithoutRef as Props } from 'react'
@@ -9,13 +10,24 @@ import type { MenuItem, Popup } from './overlays.js'
 export interface ContextMenuProps extends Omit<Props<typeof C.Root>, 'children'>, Popup {
   items: readonly MenuItem[]
 }
-export function ContextMenu({ trigger, items, className, ...props }: ContextMenuProps) {
+export function ContextMenu({
+  trigger,
+  items,
+  variant = 'glass',
+  className,
+  ...props
+}: ContextMenuProps) {
   const theme = usePortalTheme()
   return (
     <C.Root {...props}>
       <C.Trigger asChild>{trigger}</C.Trigger>
       <C.Portal>
-        <C.Content {...theme} collisionPadding={10} className={cx('fc-menu', className)}>
+        <C.Content
+          {...theme}
+          data-variant={variant}
+          collisionPadding={10}
+          className={cx('fc-menu', className)}
+        >
           {items.map(({ label, disabled, danger, onSelect, shortcut }, i) => (
             <C.Item
               key={i}
@@ -34,6 +46,7 @@ export function ContextMenu({ trigger, items, className, ...props }: ContextMenu
 }
 
 export interface MenubarProps extends Omit<Props<typeof M.Root>, 'children' | 'asChild'> {
+  variant?: SurfaceVariant
   'aria-label': string
   menus: readonly {
     label: string
@@ -42,7 +55,7 @@ export interface MenubarProps extends Omit<Props<typeof M.Root>, 'children' | 'a
     disabled?: boolean
   }[]
 }
-export function Menubar({ menus, className, ...rest }: MenubarProps) {
+export function Menubar({ menus, variant = 'glass', className, ...rest }: MenubarProps) {
   const theme = usePortalTheme()
   return (
     <M.Root {...rest} className={cx('fc-type fc-menubar', className)}>
@@ -54,6 +67,7 @@ export function Menubar({ menus, className, ...rest }: MenubarProps) {
           <M.Portal>
             <M.Content
               {...theme}
+              data-variant={variant}
               className="fc-menu"
               align="start"
               sideOffset={6}

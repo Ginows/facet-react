@@ -14,6 +14,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'glass',
     trigger: <Button>View settings</Button>,
     'aria-label': 'View settings',
     children: (
@@ -42,3 +43,5 @@ export const PlaygroundInteraction: Story = {
     await waitFor(() => expect(trigger).toHaveFocus())
   },
 }
+
+export const Solid: Story = { args: { variant: 'solid' } }

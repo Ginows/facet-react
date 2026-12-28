@@ -15,6 +15,7 @@ const meta = {
   },
   args: {
     variant: 'outline',
+    popupVariant: 'glass',
     size: 'md',
     label: 'Markets',
     name: 'markets',

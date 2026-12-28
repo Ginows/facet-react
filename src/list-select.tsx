@@ -1,5 +1,5 @@
 'use client'
-import { fieldAppearance, type FieldAppearance } from './variants.js'
+import { fieldAppearance, type FieldAppearance, type SurfaceVariant } from './variants.js'
 import { forwardRef } from 'react'
 import type { ComponentPropsWithoutRef as Props, ReactNode } from 'react'
 import * as S from '@radix-ui/react-select'
@@ -15,6 +15,7 @@ export interface ListSelectProps
   className?: string
   'aria-label'?: string
   placeholder?: ReactNode
+  popupVariant?: SurfaceVariant
 }
 export const ListSelect = /* @__PURE__ */ forwardRef<HTMLButtonElement, ListSelectProps>(
   function ListSelect(
@@ -23,6 +24,7 @@ export const ListSelect = /* @__PURE__ */ forwardRef<HTMLButtonElement, ListSele
       options,
       size,
       variant,
+      popupVariant = 'glass',
       placeholder = 'Choose…',
       label,
       error,
@@ -64,6 +66,7 @@ export const ListSelect = /* @__PURE__ */ forwardRef<HTMLButtonElement, ListSele
             {...theme}
             aria-label={ariaLabel ?? (!label ? 'Options' : undefined)}
             aria-labelledby={label && !ariaLabel ? inputProps.id + '-label' : undefined}
+            data-variant={popupVariant}
             className="fc-menu fc-select-popup"
             position="popper"
             sideOffset={6}

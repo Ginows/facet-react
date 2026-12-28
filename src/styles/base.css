@@ -12,14 +12,6 @@
 
 :root,
 [data-facet-theme] {
-  --facet-edge: color-mix(in oklab, var(--facet-accent) 32%, transparent);
-  --facet-glass: linear-gradient(
-    112deg in oklab,
-    color-mix(in oklab, var(--facet-tint-start) 19%, transparent),
-    color-mix(in oklab, var(--facet-tint-start) 2%, transparent) 43%,
-    color-mix(in oklab, var(--facet-tint-end) 1%, transparent) 57%,
-    color-mix(in oklab, var(--facet-tint-end) 21%, transparent)
-  );
   --facet-clear: color-mix(in oklab, var(--facet-surface) 40%, transparent);
 }
 
@@ -309,6 +301,9 @@ textarea.fc-input {
   margin: 0;
   cursor: inherit;
 }
+.fc-native + :is(.fc-check, .fc-track) {
+  pointer-events: none;
+}
 .fc-check,
 .fc-radio > span:first-child {
   width: 21px;
@@ -378,9 +373,9 @@ textarea.fc-input {
 .fc-track:before {
   content: '';
   position: absolute;
-  inset: 6px 6px;
+  inset: var(--fc-track-inset, 9px) 5px;
   background: var(--facet-track);
-  border-radius: 6px;
+  border-radius: 999px;
   transition: background-color var(--facet-move);
 }
 .fc-track > span,
@@ -393,8 +388,8 @@ textarea.fc-input {
   border: 0;
   background: transparent;
   box-shadow:
-    0 1px 2px #19164230,
-    0 3px 7px #1e254624;
+    0 1px 2px #082c3930,
+    0 3px 6px -1px #00233233;
   transition:
     transform var(--facet-glide) var(--facet-ease),
     scale var(--facet-quick) var(--facet-ease);
@@ -763,136 +758,6 @@ textarea.fc-input {
     padding: 19px;
   }
 }
-/* Cast a little light below the single rim. Neither surface nor label is blurred. */
-.fc-button[data-variant='primary'] {
-  position: relative;
-  isolation: isolate;
-  box-shadow:
-    0 1px 2px -0.5px #0522366e,
-    0 4px 8px -3px #12253846,
-    0 8px 15px -9px var(--facet-edge);
-  background-image: var(--facet-glass);
-}
-
-.fc-optics {
-  --fc-prism-a: var(--facet-tint-start);
-  --fc-prism-b: var(--facet-tint-end);
-
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background:
-    radial-gradient(ellipse 41% 5px at 81% calc(100% + 1px), #fffffffa 7%, transparent 86%),
-    radial-gradient(ellipse 37% 5px at 17% -1px, #fff 5%, transparent 90%),
-    radial-gradient(ellipse 38% 50% at 12% 132%, var(--fc-prism-a) 58%, transparent 86%),
-    radial-gradient(ellipse 33% 42% at 85% -26%, var(--fc-prism-b) 50%, transparent),
-    radial-gradient(ellipse 42% 132% at -9% 132%, var(--fc-prism-a) 8%, transparent 79%),
-    radial-gradient(ellipse 37% 112% at 109% -19%, var(--fc-prism-b) 4%, transparent 78%),
-    radial-gradient(ellipse 11px 67% at -4px 72%, var(--fc-prism-a) 20%, transparent 90%),
-    radial-gradient(
-      ellipse 11px 67% at calc(100% + 4px) 28%,
-      var(--fc-prism-b) 20%,
-      transparent 90%
-    ),
-    linear-gradient(172deg, #ffffff36, transparent 30%, transparent 83%, #ffffff22);
-  box-shadow:
-    inset 0 1.5px 2px -0.5px #fff9,
-    inset 0 -2px 4px -2px #fff6,
-    inset 0 -1px 5px #071e3421;
-}
-.fc-optics svg {
-  position: absolute;
-  pointer-events: none;
-}
-.fc-optics:before {
-  position: absolute;
-  content: '';
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: conic-gradient(
-    from 0deg at 50% 50%,
-    #ffffff45,
-    #28405383 40deg,
-    #26465117 75deg,
-    #ffffffab 88deg,
-    #fffffffa 99deg,
-    #fff 112deg,
-    #fff9 156deg,
-    #1733473a 188deg,
-    #1d354087 232deg,
-    #26465116 259deg,
-    #ffffffbf 271deg,
-    #fff 287deg,
-    #fff9 322deg,
-    #ffffff45
-  );
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-}
-.fc-button > .fc-optics {
-  z-index: -1;
-}
-.fc-button[data-variant='primary']::before {
-  content: '';
-  pointer-events: none;
-  position: absolute;
-  inset: auto 0 -6px 0;
-  height: 7px;
-  z-index: -2;
-  transition: opacity var(--facet-quick);
-  background:
-    radial-gradient(
-      ellipse 41% 7px at 26% -1px,
-      color-mix(in oklab, var(--facet-tint-start) 43%, transparent),
-      transparent 90%
-    ),
-    radial-gradient(
-      ellipse 31% 5px at 76% 0%,
-      color-mix(in oklab, var(--facet-tint-end) 50%, transparent),
-      transparent 88%
-    );
-}
-.fc-button[data-variant='primary']:enabled:active::before {
-  opacity: 0;
-}
-.fc-reflection > .fc-optics {
-  --fc-prism-a: color-mix(in srgb, var(--facet-tint-start) 63%, transparent);
-  --fc-prism-b: #ffffffbd;
-}
-.fc-track > span > .fc-optics,
-.fc-thumb > .fc-optics {
-  background:
-    radial-gradient(ellipse 79% 4px at 25% 1px, #fffe, transparent),
-    radial-gradient(ellipse 85% 4px at 75% 100%, #fffc, transparent), var(--facet-thumb);
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .fc-button > .fc-optics:after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    opacity: 0;
-    transition: opacity var(--facet-move);
-    background: radial-gradient(
-      35px 20px at var(--fc-x, 50%) calc(var(--fc-y, 50%) + 6px),
-      #10192216,
-      transparent
-    );
-  }
-  .fc-button:enabled:hover > .fc-optics:after {
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
-  .fc-optics,
-  .fc-button[data-variant='primary']::before {
-    display: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .fc-spinner,
   .fc-toast,
@@ -918,55 +783,5 @@ textarea.fc-input {
   .fc-track > span,
   .fc-thumb {
     transition: none;
-  }
-}
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .fc-button[data-variant='primary'],
-  .fc-button[data-variant='secondary'],
-  .fc-track > span,
-  .fc-thumb,
-  .fc-lens {
-    background: var(--facet-surface);
-    border: 1px solid var(--facet-accent);
-  }
-  .fc-button[data-variant='primary'] {
-    background: var(--facet-accent);
-    color: var(--facet-surface);
-  }
-}
-@media (forced-colors: active) {
-  .fc-button,
-  .fc-track:before,
-  .fc-check,
-  .fc-rail,
-  .fc-thumb,
-  .fc-track > span,
-  .fc-lens,
-  .fc-dialog,
-  .fc-menu,
-  .fc-card,
-  .fc-toast,
-  .fc-item[data-highlighted] {
-    border: 1px solid ButtonText;
-  }
-  .fc-track > span,
-  .fc-thumb,
-  .fc-native:checked + .fc-track:before,
-  .fc-rail span,
-  .fc-radio[data-state='checked'] > span:first-child:after {
-    background: Highlight;
-    forced-color-adjust: none;
-  }
-  .fc-track > span,
-  .fc-thumb {
-    background: Canvas;
-    border: 2px solid ButtonText;
-  }
-  .fc-tabs > [role='tablist'] > [role='tab'][data-state='active'],
-  .fc-lens {
-    border-color: Highlight;
-  }
-  .fc-segment[data-state='checked'] {
-    text-decoration: underline;
   }
 }

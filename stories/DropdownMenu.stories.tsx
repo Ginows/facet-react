@@ -15,6 +15,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'glass',
     trigger: <Button>File actions</Button>,
     items: [
       { label: 'Duplicate' },
@@ -35,3 +36,5 @@ export const PlaygroundInteraction: Story = {
     await userEvent.keyboard('{Escape}')
   },
 }
+
+export const Solid: Story = { args: { variant: 'solid' } }

@@ -57,6 +57,30 @@ try {
   await button(/^Queue/).click()
   await page.getByRole('table', { name: '7 copies across 3 designs' }).waitFor()
 
+  await visit('Reactions', 'Pick a cover')
+  const upvote = button('Upvote In bloom')
+  assert.equal(await upvote.getAttribute('aria-pressed'), 'false')
+  // Clicking the displayed count must press the same native toggle.
+  const box = await upvote.boundingBox()
+  await page.mouse.click(box.x + box.width - 16, box.y + box.height / 2)
+  assert.equal(await upvote.getAttribute('aria-pressed'), 'true')
+  assert.equal(await button('Upvote Last ferry').getAttribute('aria-pressed'), 'false')
+  assert.equal(await upvote.locator('svg').getAttribute('data-finish'), 'glass')
+  await button('Change inks for In bloom').click()
+  const menu = page.getByRole('menu')
+  await menu.waitFor()
+  assert.equal(await menu.getAttribute('data-variant'), 'glass')
+  await menu.getByRole('menuitem', { name: 'Cherry' }).click()
+  await page.getByRole('radio', { name: 'Solid' }).click()
+  assert.equal(await upvote.locator('svg').getAttribute('data-finish'), 'solid')
+  await button('Dark mode').click()
+  await button('Change inks for Last ferry').click()
+  await menu.waitFor()
+  assert.equal(await menu.getAttribute('data-facet-theme'), 'dark')
+  assert.equal(await menu.getAttribute('data-variant'), 'solid')
+  await page.keyboard.press('Escape')
+  await menu.waitFor({ state: 'hidden' })
+
   await visit('Variants', 'Component variants')
   await page.getByRole('radio', { name: 'Solid' }).click()
   await page.getByLabel('Fields', { exact: true }).selectOption('underline')
@@ -70,7 +94,7 @@ try {
   await visit('Catalog', 'Component catalog')
   assert.equal(
     await page.locator('a[href^="https://ginows.github.io/facet-react/?path=/docs"]').count(),
-    95,
+    Object.values(JSON.parse(await readFile('stories/catalog.json', 'utf8'))).flat().length,
   )
   await visit('Playground', /Facet/)
   assert.equal(await palette.inputValue(), 'Iris')

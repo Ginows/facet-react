@@ -114,6 +114,8 @@ function tokens(mode) {
   const props = Object.entries(vars).map(([key, color]) => {
     const name = key.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())
     const value = key.startsWith('tint') ? `var(--fc-${mode}-accent,${color})` : color
+    if (name === 'muted')
+      return `--fc-muted-ink: var(--fc-${mode}-muted,${color}); --facet-muted: var(--fc-muted-ink);`
     return `--facet-${name}: var(--fc-${mode}-${name},${value});`
   })
   return (
@@ -121,7 +123,11 @@ function tokens(mode) {
     `
  --facet-shade: ${dark ? '0 3px 8px #03061c38' : '0 2px 4px #232b5b14, 0 5px 14px -7px #232b5b33'};
  --facet-depth:${dark ? '0 10px 25px #07091c28' : '0 1px 2px #1e22520d, 0 12px 35px -10px #27326418'};
- --facet-thumb: linear-gradient(119deg,${dark ? '#ffffff65,#ffffff17 38%,#ffffff09 76%,#ffffff42' : '#ffffffa6,#ffffff4a 36%,#ffffff25 72%,#ffffff67'});
+ --facet-thumb: linear-gradient(132deg, ${dark ? '#ffffff68,#ffffff10 58%,#ffffff34' : '#ffffffad,#ffffff17 58%,#ffffff50'});
+ --fc-rim-opacity: ${dark ? '.37' : '.95'};
+ --fc-glass-light: ${dark ? '#fff3' : '#fff9'};
+ --fc-panel-opacity: ${dark ? '87%' : '85%'};
+ --fc-panel-tint: ${dark ? '13%' : '19%'};
  --facet-tap: ${dark ? '#ffffff0b' : '#142a3b09'};
  --facet-scheme: ${mode};`
   )

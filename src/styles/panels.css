@@ -1,0 +1,180 @@
+/* A translucent reading surface. The two colored reflections sit outside
+   the text column. The base stays opaque where backdrop blur is unavailable. */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  .fc-backdrop[data-variant='blur'] {
+    background-image: var(--facet-glass);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  :is(
+    .fc-menu,
+    .fc-popup,
+    .fc-search-popup,
+    .fc-dialog,
+    .fc-toast,
+    .fc-tooltip,
+    .fc-appbar,
+    .fc-bottom-nav,
+    .fc-sidebar,
+    .fc-card,
+    .fc-surface
+  )[data-variant='glass'] {
+    --fc-panel-depth: var(--facet-depth);
+    --fc-paper: var(--facet-surface);
+    --facet-muted: color-mix(in oklab, var(--fc-muted-ink) 76%, var(--facet-text));
+    --fc-reflection-a: color-mix(
+      in oklab,
+      var(--facet-tint-start) var(--fc-panel-tint),
+      transparent
+    );
+    --fc-reflection-b: color-mix(in oklab, var(--facet-tint-end) var(--fc-panel-tint), transparent);
+    color: var(--facet-text);
+    background-color: var(--fc-paper);
+    background-image:
+      radial-gradient(ellipse 42% 6px at 17% 100%, var(--fc-reflection-a), transparent),
+      radial-gradient(ellipse 35% 5px at 87% 0, var(--fc-reflection-b), transparent),
+      radial-gradient(
+        ellipse 165px 158px at -8px calc(100% + 17px),
+        var(--fc-reflection-a),
+        transparent 82%
+      ),
+      radial-gradient(
+        ellipse 142px 132px at calc(100% + 10px) -11px,
+        var(--fc-reflection-b),
+        transparent 79%
+      ),
+      linear-gradient(
+        124deg,
+        color-mix(in oklab, var(--facet-surface) 40%, transparent),
+        transparent 45%
+      );
+    border-color: color-mix(in oklab, var(--facet-accent) 14%, var(--fc-glass-light));
+    box-shadow:
+      inset 0 1px 1.5px var(--fc-glass-light),
+      inset 0 -1px 1px var(--fc-glass-light),
+      0 0 0 1px color-mix(in oklab, var(--facet-accent) 12%, transparent),
+      var(--fc-panel-depth);
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+      --fc-paper: color-mix(in srgb, var(--facet-surface) var(--fc-panel-opacity), transparent);
+      -webkit-backdrop-filter: blur(15px) saturate(1.3);
+      backdrop-filter: blur(15px) saturate(1.3);
+    }
+  }
+  :is(
+    .fc-menu,
+    .fc-popup,
+    .fc-search-popup,
+    .fc-dialog,
+    .fc-toast,
+    .fc-tooltip,
+    .fc-surface[data-elevation='floating']
+  )[data-variant='glass'] {
+    --fc-panel-depth: 0 2px 6px -2px #062d3a26, 0 16px 36px -11px #06293642;
+  }
+  :is(
+    .fc-appbar,
+    .fc-bottom-nav,
+    .fc-sidebar,
+    .fc-surface[data-elevation='flat']
+  )[data-variant='glass'] {
+    --fc-panel-depth: 0 0 transparent;
+  }
+  :is(.fc-menu, .fc-search-popup, .fc-command)[data-variant='glass']
+    .fc-item:is([data-highlighted], [aria-selected='true']) {
+    background: linear-gradient(
+      106deg,
+      color-mix(in oklab, var(--facet-tint-start) 10%, var(--facet-wash)),
+      var(--facet-wash)
+    );
+    box-shadow: inset 0 1px 0 var(--fc-glass-light);
+  }
+  /* A small amount of light at the selected edge. No extra DOM, observers
+     or idle movement in navigation, steps, and progress indicators. */
+  :root,
+  [data-facet-theme] {
+    --fc-ink-edge: linear-gradient(
+      122deg in oklab,
+      color-mix(in oklab, var(--facet-accent) 76%, var(--facet-tint-start)),
+      var(--facet-accent) 40%,
+      var(--facet-accent) 68%,
+      color-mix(in oklab, var(--facet-accent) 81%, var(--facet-tint-end))
+    );
+    --fc-line-light: linear-gradient(
+      105deg in oklab,
+      color-mix(in oklab, var(--facet-accent) 72%, var(--facet-tint-start)),
+      var(--facet-accent) 56%,
+      color-mix(in oklab, var(--facet-accent) 69%, var(--facet-tint-end))
+    );
+  }
+  .fc-steps li[aria-current] .fc-step-index,
+  .fc-page[aria-current],
+  .fc-tabs[data-variant='pill'] > [role='tablist'] > [role='tab'][data-state='active'],
+  .fc-calendar .rdp-selected .rdp-day_button,
+  .fc-native:checked + .fc-check {
+    background-image: var(--fc-ink-edge);
+    box-shadow:
+      inset 0 1px 2px #fff3,
+      inset 0 -1px 1px #0001;
+  }
+  .fc-bottom-nav > a[aria-current]::before,
+  .fc-slider[data-variant='glass'] .fc-rail span {
+    background-image: var(--fc-line-light);
+  }
+  .fc-tabs[data-variant='line'] > [role='tablist'] > [role='tab'][data-state='active'] {
+    border-image: var(--fc-line-light) 1;
+  }
+  .fc-progress[data-variant='gradient'] {
+    --fc-progress-light: linear-gradient(
+      110deg in oklab,
+      var(--fc-tone),
+      color-mix(in oklab, var(--fc-tone) 68%, var(--facet-surface))
+    );
+  }
+  .fc-progress[data-variant='gradient'][data-tone='accent'] {
+    --fc-progress-light: linear-gradient(
+      105deg in oklab,
+      var(--facet-accent),
+      color-mix(in oklab, var(--facet-tint-start) 40%, var(--facet-accent)) 76%,
+      color-mix(in oklab, var(--facet-tint-end) 38%, var(--facet-accent))
+    );
+  }
+  .fc-progress[value]::-webkit-progress-value {
+    background-image: var(--fc-progress-light, none);
+  }
+  .fc-progress[value]::-moz-progress-bar {
+    background-image: var(--fc-progress-light, none);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .fc-backdrop[data-variant='blur'] {
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :is(
+    .fc-menu,
+    .fc-popup,
+    .fc-search-popup,
+    .fc-dialog,
+    .fc-toast,
+    .fc-tooltip,
+    .fc-appbar,
+    .fc-bottom-nav,
+    .fc-sidebar,
+    .fc-card,
+    .fc-surface
+  )[data-variant='glass'] {
+    background: var(--facet-surface);
+    color: var(--facet-text);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: var(--facet-outline);
+    box-shadow: inset 0 0 0 1px var(--facet-outline);
+  }
+  :is(.fc-menu, .fc-search-popup, .fc-command)[data-variant='glass']
+    .fc-item:is([data-highlighted], [aria-selected='true']) {
+    background: var(--facet-wash);
+    box-shadow: none;
+  }
+}

@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react'
+import { useState } from 'react'
 import { ArrowLeftRight, Moon, Sun, Timer, Grid2X2, Waves } from 'lucide-react'
 import { Theme, Button, Slider, palettes } from '../src'
 import { GlassSample, type GlassSampleProps } from './GlassSample'
@@ -6,13 +6,7 @@ import './material.css'
 type PaletteName = keyof typeof palettes
 const names = Object.keys(palettes) as PaletteName[]
 
-export function MaterialLab({
-  previous,
-  initial = 'Lagoon',
-}: {
-  previous?: (props: GlassSampleProps) => ReactNode
-  initial?: PaletteName
-}) {
+export function MaterialLab({ initial = 'Lagoon' }: { initial?: PaletteName }) {
   const [name, choose] = useState<PaletteName>(initial)
   const [dark, toggle] = useState(false)
   const [value, setValue] = useState('edit')
@@ -93,17 +87,16 @@ export function MaterialLab({
         <div className="mat-pair">
           <section>
             <div className="mat-label">
-              {previous ? 'Previous' : dark ? 'Dark' : 'Light'}{' '}
-              <span>{previous ? 'v0.2.2' : name}</span>
+              {dark ? 'Dark' : 'Light'} <span>{name}</span>
             </div>
-            {previous ? previous(sample) : <GlassSample {...sample} />}
+            <GlassSample {...sample} />
           </section>
           <section>
             <div className="mat-label">
-              {previous ? 'New glass' : dark ? 'Light' : 'Dark'}
-              <span>{previous ? name : ' ' + name}</span>
+              {dark ? 'Light' : 'Dark'}
+              <span>{name}</span>
             </div>
-            <GlassSample {...sample} mode={previous ? mode : dark ? 'light' : 'dark'} />
+            <GlassSample {...sample} mode={dark ? 'light' : 'dark'} />
           </section>
         </div>
         <div className="mat-drag">

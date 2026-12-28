@@ -14,6 +14,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'glass',
     trigger: <Button variant="secondary">Right-click this proof</Button>,
     items: [
       { label: 'Open', shortcut: '↵' },
@@ -34,3 +35,5 @@ export const PlaygroundInteraction: Story = {
     await userEvent.keyboard('{Escape}')
   },
 }
+
+export const Solid: Story = { args: { variant: 'solid' } }

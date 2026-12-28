@@ -17,6 +17,7 @@ const preview: Preview = {
           [
             'Playground',
             'Pressroom',
+            'Reactions',
             'Variants',
             'Material',
             'Catalog',

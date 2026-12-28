@@ -1,11 +1,12 @@
 'use client'
-import { fieldAppearance, type FieldAppearance } from './variants.js'
+import { fieldAppearance, type FieldAppearance, type ControlVariant } from './variants.js'
 import { useEffect, useRef, useState } from 'react'
 import type { ComponentPropsWithoutRef as Props, ReactNode } from 'react'
 import * as R from '@radix-ui/react-radio-group'
 import { useField, type FieldControl } from './field-control.js'
 import { cx, Glyph } from './internal.js'
-import { Button } from './surfaces.js'
+import { SymbolArt } from './glass-icon.js'
+import { Button, type Tone } from './surfaces.js'
 import { useFormValue, type Controlled } from './state.js'
 
 export interface FileUploadProps
@@ -163,6 +164,8 @@ export function ColorPicker({
 }
 
 export interface RatingProps extends Controlled<number> {
+  variant?: ControlVariant
+  tone?: Tone
   'aria-label': string
   name?: string
   max?: number
@@ -172,6 +175,8 @@ export interface RatingProps extends Controlled<number> {
   className?: string
 }
 export function Rating({
+  variant = 'glass',
+  tone,
   'aria-label': label,
   name,
   max = 5,
@@ -191,6 +196,7 @@ export function Rating({
       name={name}
       required={required}
       disabled={disabled}
+      data-variant={variant}
       className={cx('fc-rating', className)}
       value={value === undefined ? undefined : value ? String(value) : null}
       defaultValue={defaultValue ? String(defaultValue) : undefined}
@@ -203,18 +209,7 @@ export function Rating({
           aria-label={getLabel(i + 1)}
           className="fc-focus fc-reset"
         >
-          <svg
-            viewBox="0 0 24 24"
-            width="23"
-            height="23"
-            aria-hidden
-            fill="none"
-            stroke="currentColor"
-            strokeLinejoin="round"
-            strokeWidth="1.75"
-          >
-            <path d="M12 2.5l3 6.1 6.8 1-4.9 4.8 1.15 6.75L12 18l-6.05 3.15 1.15-6.75-4.9-4.8 6.8-1z" />
-          </svg>
+          <SymbolArt name="star" size={23} tone={tone} finish={variant} />
         </R.Item>
       ))}
     </R.Root>

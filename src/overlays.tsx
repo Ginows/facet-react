@@ -1,4 +1,5 @@
 'use client'
+import type { SurfaceVariant } from './variants.js'
 import { createContext, useContext, useCallback, useState, useRef } from 'react'
 import { usePortalTheme } from './theme.js'
 import type { ComponentPropsWithoutRef as Props, ReactElement, ReactNode } from 'react'
@@ -10,6 +11,7 @@ import { cx, Glyph } from './internal.js'
 import { IconButton } from './surfaces.js'
 
 export interface Popup {
+  variant?: SurfaceVariant
   /** A single focusable element that accepts DOM props and a ref. */
   trigger: ReactElement
   className?: string
@@ -22,6 +24,7 @@ export interface DialogProps extends Omit<Props<typeof D.Root>, 'modal'>, Popup 
   size?: 'sm' | 'md' | 'lg' | 'xl'
 }
 export function Dialog({
+  variant = 'solid',
   title,
   size = 'md',
   description,
@@ -40,6 +43,7 @@ export function Dialog({
         <D.Content
           {...theme}
           data-size={size}
+          data-variant={variant}
           className={cx('fc-dialog', className)}
           {...(!description ? { 'aria-describedby': undefined } : {})}
         >
@@ -69,6 +73,7 @@ export interface DropdownMenuProps extends Omit<Props<typeof M.Root>, 'children'
   align?: 'start' | 'center' | 'end'
 }
 export function DropdownMenu({
+  variant = 'glass',
   items,
   trigger,
   align = 'end',
@@ -82,6 +87,7 @@ export function DropdownMenu({
       <M.Portal>
         <M.Content
           {...theme}
+          data-variant={variant}
           className={cx('fc-menu', className)}
           align={align}
           sideOffset={6}
@@ -108,6 +114,7 @@ export interface TooltipProps extends Omit<Props<typeof T.Root>, 'children'>, Po
   side?: 'top' | 'bottom' | 'left' | 'right'
 }
 export function Tooltip({
+  variant = 'solid',
   trigger,
   children,
   className,
@@ -126,6 +133,7 @@ export function Tooltip({
             side={side}
             sideOffset={7}
             collisionPadding={8}
+            data-variant={variant}
             className={cx('fc-tooltip', className)}
           >
             {children}
@@ -136,6 +144,7 @@ export function Tooltip({
   )
 }
 export interface ToastMessage {
+  variant?: SurfaceVariant
   title: ReactNode
   description?: ReactNode
   duration?: number
@@ -168,9 +177,10 @@ export function ToastProvider({ children, ...props }: Props<typeof N.Provider>) 
   return (
     <N.Provider {...props}>
       <NoticeContext.Provider value={notify}>{children}</NoticeContext.Provider>
-      {messages.map(({ id, title, description, duration }) => (
+      {messages.map(({ id, title, variant, description, duration }) => (
         <Toast
           key={id}
+          variant={variant}
           title={title}
           duration={duration}
           onOpenChange={(open) => {
@@ -185,10 +195,12 @@ export function ToastProvider({ children, ...props }: Props<typeof N.Provider>) 
   )
 }
 export interface ToastProps extends Omit<Props<typeof N.Root>, 'asChild' | 'title'> {
+  variant?: SurfaceVariant
   title: ReactNode
   closeLabel?: string
 }
 export function Toast({
+  variant = 'glass',
   title,
   children,
   closeLabel = 'Dismiss',
@@ -201,6 +213,7 @@ export function Toast({
       {...theme}
       {...props}
       style={{ ...theme.style, ...props.style }}
+      data-variant={variant}
       className={cx('fc-toast', className)}
     >
       <div>

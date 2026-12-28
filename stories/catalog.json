@@ -4,6 +4,7 @@
     "ButtonGroup",
     "FloatingActionButton",
     "IconButton",
+    "ReactionButton",
     "Toggle",
     "ToggleGroup"
   ],
@@ -12,6 +13,7 @@
     "CodeBlock",
     "DataTable",
     "DescriptionList",
+    "GlassIcon",
     "Image",
     "ImageGrid",
     "Indicator",

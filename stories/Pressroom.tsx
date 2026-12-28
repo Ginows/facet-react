@@ -31,6 +31,7 @@ import {
   InputGroup,
   Kbd,
   NumberInput,
+  ReactionButton,
   SegmentedControl,
   Stack,
   Text,
@@ -385,14 +386,13 @@ function Studio({ dark, toggle }: { dark: boolean; toggle: () => void }) {
                             </button>
                           }
                         />
-                        <IconButton
+                        <ReactionButton
+                          icon="heart"
                           aria-label={'Save ' + print.title}
-                          aria-pressed={selected}
+                          pressed={selected}
                           className="press-heart"
-                          onClick={() => favorite(print.id)}
-                        >
-                          <Heart fill={selected ? 'currentColor' : 'none'} size={19} />
-                        </IconButton>
+                          onPressedChange={() => favorite(print.id)}
+                        />
                       </article>
                     )
                   })}

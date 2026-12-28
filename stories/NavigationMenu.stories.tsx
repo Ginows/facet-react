@@ -14,6 +14,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'glass',
     'aria-label': 'Studio',
     current: '#files',
     items: [
@@ -47,3 +48,5 @@ export const PlaygroundInteraction: Story = {
     await waitFor(() => expect(projects).toHaveFocus())
   },
 }
+
+export const Solid: Story = { args: { variant: 'solid' } }

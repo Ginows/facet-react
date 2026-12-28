@@ -14,6 +14,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'glass',
     'aria-label': 'Document actions',
     menus: [
       {
@@ -43,3 +44,5 @@ export const PlaygroundInteraction: Story = {
     await userEvent.keyboard('{Escape}')
   },
 }
+
+export const Solid: Story = { args: { variant: 'solid' } }

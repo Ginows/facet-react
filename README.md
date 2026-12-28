@@ -1,12 +1,12 @@
 # Facet for React
 
-95 React components for everyday apps, from a glass button to a filterable gallery and a sortable table. Use the pieces individually, compose responsive layouts, and bring your own brand colors and fonts.
+97 React components for everyday apps, from a glass button to a filterable gallery and a sortable table. Use the pieces individually, compose responsive layouts, and bring your own brand colors and fonts.
 
 [Try the playground](https://ginows.github.io/facet-react/?path=/story/start-here-playground--showcase&panel=false) · [Search all components](https://ginows.github.io/facet-react/?path=/story/start-here-catalog--all-components&panel=false) · [Try variants](https://ginows.github.io/facet-react/?path=/story/start-here-variants--try-variants&panel=false) · [Download the offline playground](https://github.com/Ginows/facet-react/releases/latest/download/Facet-Playground.html)
 
-[![Pressroom, a working example built with Facet. Six original screen prints in a responsive gallery.](https://raw.githubusercontent.com/Ginows/facet-react/v0.3.0/docs/playground.png)](https://ginows.github.io/facet-react/?path=/story/start-here-pressroom--studio&panel=false)
+[![Pressroom, a working example built with Facet. Six original screen prints in a responsive gallery.](https://raw.githubusercontent.com/Ginows/facet-react/v0.4.0/docs/playground.png)](https://ginows.github.io/facet-react/?path=/story/start-here-pressroom--studio&panel=false)
 
-[Open Pressroom](https://ginows.github.io/facet-react/?path=/story/start-here-pressroom--studio&panel=false) to remix the artwork, download an SVG and manage a print queue. [Compare glass on light and dark surfaces](https://ginows.github.io/facet-react/?path=/story/start-here-material--glass-and-color&panel=false) or [edit a brand](https://ginows.github.io/facet-react/?path=/story/start-here-playground--branding&panel=false).
+[Open Pressroom](https://ginows.github.io/facet-react/?path=/story/start-here-pressroom--studio&panel=false) to remix the artwork, download an SVG and manage a print queue. [Compare glass on light and dark surfaces](https://ginows.github.io/facet-react/?path=/story/start-here-material--glass-and-color&panel=false), [try the cover vote](https://ginows.github.io/facet-react/?path=/story/start-here-reactions--cover-vote&panel=false) or [edit a brand](https://ginows.github.io/facet-react/?path=/story/start-here-playground--branding&panel=false).
 
 **Upgrading from 0.2** · Lagoon is now the default. Use `<Theme brand={palettes.Iris}>` for the previous violet palette. The [brand guide](#brand-colors-and-fonts) shows how to configure fonts and accent colors.
 
@@ -106,8 +106,39 @@ export function Search() {
 - **Fields** support outline, filled and underline, with small, medium and large sizes. Native numeric sizes on inputs and selects still work.
 - **Selection controls** offer glass and solid materials. Tabs offer line or pill styling. Radio groups can use cards.
 - **Status** uses soft, outline or solid surfaces with an independent tone. Tables support lines, striped or plain rows and three densities.
+- **Floating content** uses `variant="glass"` or `variant="solid"`. Short menus, popovers and toasts start in glass. Dialogs, drawers and tooltips start solid. Try `<Card variant="glass">` for a caption above an image.
+- **Picker menus** take `popupVariant` independently of the field. For example, `<DatePicker label="Deadline" variant="filled" popupVariant="solid" />` keeps both the filled field and an opaque calendar.
 
 See the [variant reference](https://ginows.github.io/facet-react/?path=/docs/start-here-choosing-variants--docs) for the full list and [try the controls](https://ginows.github.io/facet-react/?path=/story/start-here-variants--try-variants&panel=false) to copy JSX.
+
+## Favorites and votes
+
+Use a normal [reaction button](https://ginows.github.io/facet-react/?path=/docs/actions-reactionbutton--docs) for an on/off action. It accepts a ref, keyboard input and native button props. Keep the action name stable. The optional count is the displayed total, exposed as a description. Your app controls the number and any persistence.
+
+```tsx
+'use client'
+
+import { useState } from 'react'
+import { Flex, ReactionButton } from '@ginows/facet-react'
+
+export function PrintActions() {
+  const [voted, setVoted] = useState(false)
+  return (
+    <Flex align="center">
+      <ReactionButton icon="heart" aria-label="Favorite" />
+      <ReactionButton
+        icon="upvote"
+        aria-label="Upvote"
+        pressed={voted}
+        onPressedChange={setVoted}
+        count={47 + Number(voted)}
+      />
+    </Flex>
+  )
+}
+```
+
+Use [GlassIcon](https://ginows.github.io/facet-react/?path=/docs/data-display-glassicon--docs) by itself for `heart`, `upvote`, `downvote`, `star`, `bookmark`, `spark`, `bolt` or `check`. It is decorative unless you give it an `aria-label`. Try `<GlassIcon name="star" size="1em" tone="accent" />` beside text.
 
 ## Layout
 
@@ -134,8 +165,8 @@ Spans clamp to the available explicit tracks. Use `span="full"` to cross the gri
 
 | Area         | Components                                                                                                                                                                                                                                                                                           |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actions      | Button, ButtonGroup, FloatingActionButton, IconButton, Toggle, ToggleGroup                                                                                                                                                                                                                           |
-| Data display | Carousel, CodeBlock, DataTable, DescriptionList, Image, ImageGrid, Indicator, List, ListItem, Stat, Tag, Timeline, Tree                                                                                                                                                                              |
+| Actions      | Button, ButtonGroup, FloatingActionButton, IconButton, ReactionButton, Toggle, ToggleGroup                                                                                                                                                                                                           |
+| Data display | Carousel, CodeBlock, DataTable, DescriptionList, GlassIcon, Image, ImageGrid, Indicator, List, ListItem, Stat, Tag, Timeline, Tree                                                                                                                                                                   |
 | Feedback     | Alert, Backdrop, EmptyState, Progress, Result, Skeleton, Spinner, Toast                                                                                                                                                                                                                              |
 | Forms        | Autocomplete, Calendar, Checkbox, ColorPicker, Combobox, DatePicker, Field, FileUpload, Form, Input, InputGroup, Label, ListSelect, MultiSelect, NumberInput, PasswordInput, PinInput, RadioGroup, RangeSlider, Rating, SegmentedControl, Select, Slider, Switch, Textarea, TimePicker, TransferList |
 | Layout       | AppBar, AppShell, AspectRatio, Box, Container, Flex, Grid, GridItem, ScrollArea, Separator, SplitPane, Stack, Surface                                                                                                                                                                                |
@@ -152,7 +183,7 @@ Open **Start here → Playground → Branding** in Storybook, or choose **Brand*
 
 ### Default and named palettes
 
-Lagoon is the default in 0.3.0. It pairs a deep teal accent with cyan and yellow-green reflections. To keep the earlier violet accent and neutral colors when upgrading from 0.2, pass `palettes.Iris`. The new glass and motion apply to every palette.
+Lagoon is the default. It pairs a deep teal accent with cyan and yellow-green reflections. To keep the earlier violet accent and neutral colors when upgrading from 0.2, pass `palettes.Iris`. The new glass and motion apply to every palette.
 
 ```tsx
 import { Theme, palettes } from '@ginows/facet-react'
@@ -166,7 +197,7 @@ export function BrandedApp({ children }: { children: React.ReactNode }) {
 }
 ```
 
-The other built-in palettes are `Lagoon`, `Cove`, `Sorbet` and `Saffron`. Try them in [Glass and color](https://ginows.github.io/facet-react/?path=/story/start-here-material--glass-and-color&panel=false). Fjord and Orchard are examples of custom brand objects in the playground. See the [design notes and measurements](https://github.com/Ginows/facet-react/blob/main/docs/material.md) for the comparison with 0.2.2.
+The other built-in palettes are `Lagoon`, `Cove`, `Sorbet` and `Saffron`. Try them in [Glass and color](https://ginows.github.io/facet-react/?path=/story/start-here-material--glass-and-color&panel=false). Fjord and Orchard are examples of custom brand objects in the playground. See the [design notes and measurements](https://github.com/Ginows/facet-react/blob/main/docs/material.md) for browser support, rendering details and contrast tests.
 
 ### One brand color
 
@@ -309,6 +340,7 @@ Open [the local Storybook](http://localhost:6006). Start with **Playground**, tr
 | `npm run build`             | Build ESM, declarations, CSS and optional font into dist                                         |
 | `npm run build-storybook`   | Build the static reference into storybook-static                                                 |
 | `npm run preview:build`     | Build the self-contained preview.html                                                            |
+| `node tests/glass.mjs`      | Check switch geometry, shared lens caching and accessibility preferences in Chromium             |
 | `node tests/variants.mjs`   | Check shared variant links and rendered guide tables in the built Storybook                      |
 | `node tests/playground.mjs` | Test the built offline file with the network disconnected                                        |
 | `npm pack`                  | Rebuild and create the installable tarball                                                       |
@@ -317,7 +349,7 @@ To add a component, introduce its typed API under src, export it from src/index.
 
 ## Scope
 
-Modern ESM applications only. The optional font ships with its SIL Open Font License. Facet uses Radix and Base UI for interactive controls, DayPicker for calendars, cmdk for the command menu and react-resizable-panels for split panes. Storybook, Lucide icons, Vitest and Playwright are development tools. Review the design in your target browsers and test with assistive technology before a production rollout.
+Facet targets modern ESM applications. The optional font ships with its SIL Open Font License. Facet uses Radix and Base UI for interactive controls, DayPicker for calendars, cmdk for the command menu and react-resizable-panels for split panes. Storybook, Lucide icons, Vitest and Playwright are development tools. Review the design in your target browsers and test with assistive technology before a production rollout.
 
 ## License
 
@@ -326,11 +358,11 @@ MIT. See [LICENSE](https://github.com/Ginows/facet-react/blob/main/LICENSE).
 ## Release from GitHub
 
 1. Bump the version in the manifest and lockfile, for example with `npm version patch --no-git-tag-version`. The playground reads its version from package.json.
-2. Commit and push the changes. Publish a GitHub Release from that commit with the matching tag, for example `v0.3.0`. A tag or draft alone does not publish to npm.
+2. Commit and push the changes. Publish a GitHub Release from that commit with the matching tag, for example `v0.4.0`. A tag or draft alone does not publish to npm.
 3. Check the **Publish to npm and GitHub Pages** run in Actions. The release checks types, Storybook interactions, the component catalog, rendered contrast and the offline playground. Material and offline tests run in Chromium, Firefox and WebKit. The workflow then packs the tested files. A separate job publishes that archive using npm trusted publishing and verifies the registry integrity. After verification, GitHub attaches the archive and offline playground to the release and deploys that same Storybook build to [GitHub Pages](https://ginows.github.io/facet-react/). Each published release, including a prerelease, updates the shared site.
 
 To check a build on GitHub without publishing or deploying, select **Test the build without updating Pages** in the manual workflow. To refresh the docs without publishing a package, choose **Actions → Publish to npm and GitHub Pages → Run workflow** on `main`. This checks and deploys the current main branch. Ordinary pushes do not update the site.
 
-Stable releases use the npm `latest` tag. Versions with a prerelease suffix such as `0.3.0-beta.1` must be marked **pre-release** on GitHub and use `next` on npm. Publish stable versions in increasing order.
+Stable releases use the npm `latest` tag. Versions with a prerelease suffix such as `0.4.0-beta.1` must be marked **pre-release** on GitHub and use `next` on npm. Publish stable versions in increasing order.
 
 The npm trust relationship is specific to `Ginows/facet-react` and `publish.yml`. No npm secret is stored in the repository. Keep release permissions restricted to maintainers. If a job fails, inspect the logs before retrying. An existing version is accepted only when its registry checksum matches the artifact. For changed content, prepare a new version.

@@ -3,6 +3,7 @@ import { Catalog } from './Catalog'
 import { Explore, sections } from './Explore'
 import { MaterialLab } from './MaterialLab'
 import { Playground } from './Playground'
+import { Reactions } from './Reactions'
 import { Pressroom } from './Pressroom'
 import { Variants } from './Variants'
 
@@ -27,6 +28,7 @@ export function Offline() {
   const views = {
     playground: <Playground offline />,
     pressroom: <Pressroom />,
+    reactions: <Reactions />,
     variants: <Variants />,
     material: <MaterialLab />,
     catalog: <Catalog offline />,

@@ -14,6 +14,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'glass',
     trigger: <Button variant="secondary">Archive</Button>,
     title: 'Archive this proof?',
     description: 'You can restore this proof from the archive.',
@@ -33,3 +34,5 @@ export const PlaygroundInteraction: Story = {
     await expect(args.onConfirm).toHaveBeenCalledTimes(1)
   },
 }
+
+export const Solid: Story = { args: { variant: 'solid' } }

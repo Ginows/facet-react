@@ -1,5 +1,5 @@
 'use client'
-import { fieldAppearance, type FieldAppearance } from './variants.js'
+import { fieldAppearance, type FieldAppearance, type SurfaceVariant } from './variants.js'
 import { useState, useMemo } from 'react'
 import { DayPicker, type DayPickerProps, type Matcher } from '@daypicker/react'
 import { useDirection } from '@radix-ui/react-direction'
@@ -111,6 +111,7 @@ export interface DatePickerProps extends CalendarRange, FieldControl, FieldAppea
   readOnly?: boolean
   className?: string
   calendarLabel?: string
+  popupVariant?: SurfaceVariant
 }
 /** Native typing, validity and form submission, with a matching calendar popup. */
 export function DatePicker({
@@ -126,6 +127,7 @@ export function DatePicker({
   readOnly,
   name,
   calendarLabel = 'Choose date',
+  popupVariant,
   className,
   size,
   variant,
@@ -153,6 +155,7 @@ export function DatePicker({
         readOnly={readOnly}
       />
       <Popover
+        variant={popupVariant}
         aria-label={calendarLabel}
         open={open && !disabled && !readOnly}
         onOpenChange={toggle}

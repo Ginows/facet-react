@@ -1,3 +1,4 @@
+import { onPrint } from './onPrint'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { AppBar, Button } from '../src'
 
@@ -15,6 +16,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'solid',
     children: <strong>Print studio</strong>,
     actions: (
       <>
@@ -29,3 +31,5 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Playground: Story = {}
+
+export const Glass: Story = { decorators: [onPrint(1, 'start')], args: { variant: 'glass' } }

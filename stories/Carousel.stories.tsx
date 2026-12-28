@@ -10,11 +10,12 @@ const meta = {
     docs: {
       description: {
         component:
-          'A manually advanced carousel with touch gestures, next and previous buttons, and position announcements. The first slide is index 0. Keep persistent state outside the slides.',
+          'A manually advanced carousel with touch gestures, next and previous buttons, and position announcements. The first slide is index 0. Keep persistent state outside the slides. Overlay controls on images with the glass or solid variant. Use inline for slides with text or buttons.',
       },
     },
   },
   args: {
+    variant: 'inline',
     'aria-label': 'Studio prints',
     items: prints.map((image) => <Image key={image.alt} {...image} ratio={1.6} />),
   },
@@ -32,3 +33,6 @@ export const PlaygroundInteraction: Story = {
   },
 }
 export const Loop: Story = { args: { loop: true } }
+
+export const Glass: Story = { args: { variant: 'glass', loop: true } }
+export const Solid: Story = { args: { variant: 'solid' } }

@@ -1,4 +1,6 @@
 'use client'
+import { Surface } from './layout.js'
+import type { SurfaceVariant } from './variants.js'
 import { useRef } from 'react'
 import type { ComponentPropsWithoutRef as Props, ReactNode } from 'react'
 import { useDirection } from '@radix-ui/react-direction'
@@ -11,6 +13,8 @@ export interface CarouselProps
   'aria-label': string
   /** Slides are indexed from zero. Only the visible slide is mounted. */
   items: readonly ReactNode[]
+  /** Inline controls sit below the slide. Glass and solid float over its bottom edge. */
+  variant?: 'inline' | SurfaceVariant
   loop?: boolean
   dir?: 'ltr' | 'rtl'
   previousLabel?: string
@@ -22,6 +26,7 @@ export function Carousel({
   defaultValue = 0,
   onValueChange,
   loop = false,
+  variant = 'inline',
   previousLabel = 'Previous slide',
   nextLabel = 'Next slide',
   dir,
@@ -38,11 +43,35 @@ export function Carousel({
     const next = index + delta
     if (loop || (next >= 0 && next < count)) select((next + count) % count)
   }
+  const controls = (
+    <>
+      <IconButton
+        aria-label={previousLabel}
+        disabled={!loop && index === 0}
+        size="sm"
+        onClick={() => step(-1)}
+      >
+        <Glyph path="M15 6l-6 6 6 6" />
+      </IconButton>
+      <span>
+        {index + 1} / {count}
+      </span>
+      <IconButton
+        aria-label={nextLabel}
+        disabled={!loop && index === count - 1}
+        size="sm"
+        onClick={() => step(1)}
+      >
+        <Glyph path="M9 6l6 6-6 6" />
+      </IconButton>
+    </>
+  )
   return (
     <section
       aria-roledescription="carousel"
       dir={direction}
       {...rest}
+      data-variant={variant}
       className={cx('fc-type fc-carousel', className)}
     >
       <div
@@ -75,29 +104,14 @@ export function Carousel({
           {items[index]}
         </div>
       </div>
-      {count > 1 && (
-        <div className="fc-car-controls">
-          <IconButton
-            aria-label={previousLabel}
-            disabled={!loop && index === 0}
-            size="sm"
-            onClick={() => step(-1)}
-          >
-            <Glyph path="M15 6l-6 6 6 6" />
-          </IconButton>
-          <span>
-            {index + 1} / {count}
-          </span>
-          <IconButton
-            aria-label={nextLabel}
-            disabled={!loop && index === count - 1}
-            size="sm"
-            onClick={() => step(1)}
-          >
-            <Glyph path="M9 6l6 6-6 6" />
-          </IconButton>
-        </div>
-      )}
+      {count > 1 &&
+        (variant === 'inline' ? (
+          <div className="fc-car-controls">{controls}</div>
+        ) : (
+          <Surface className="fc-car-controls" variant={variant} padding={5} elevation="raised">
+            {controls}
+          </Surface>
+        ))}
     </section>
   )
 }

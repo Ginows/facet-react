@@ -1,15 +1,23 @@
 'use client'
+import type { SurfaceVariant } from './variants.js'
 import type { ComponentPropsWithoutRef as Props, ReactNode } from 'react'
 import * as M from '@radix-ui/react-dropdown-menu'
 import { usePortalTheme } from './theme.js'
 import { cx, Glyph } from './internal.js'
 import type { NavLink } from './navigation.js'
 export interface NavigationMenuProps extends Omit<Props<'nav'>, 'children'> {
+  variant?: SurfaceVariant
   'aria-label': string
   current?: string
   items: readonly (NavLink | { label: string; icon?: ReactNode; links: readonly NavLink[] })[]
 }
-export function NavigationMenu({ items, current, className, ...props }: NavigationMenuProps) {
+export function NavigationMenu({
+  items,
+  current,
+  variant = 'glass',
+  className,
+  ...props
+}: NavigationMenuProps) {
   const theme = usePortalTheme()
   function link({ href, label, icon, className, ...anchor }: NavLink) {
     return (
@@ -41,6 +49,7 @@ export function NavigationMenu({ items, current, className, ...props }: Navigati
             <M.Portal>
               <M.Content
                 className="fc-menu"
+                data-variant={variant}
                 {...theme}
                 sideOffset={6}
                 collisionPadding={8}

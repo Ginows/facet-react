@@ -26,7 +26,7 @@ export const Toggle = /* @__PURE__ */ forwardRef<HTMLButtonElement, ToggleProps>
       ref={ref}
       {...rest}
     >
-      {variant === 'glass' && <Optics />}
+      {variant === 'glass' && <Optics profile="selection" />}
       {children}
     </T.Root>
   )
@@ -70,7 +70,7 @@ export const ToggleGroup = /* @__PURE__ */ forwardRef<HTMLDivElement, ToggleGrou
             aria-label={o['aria-label']}
             className="fc-button fc-toggle"
           >
-            {variant === 'glass' && <Optics />}
+            {variant === 'glass' && <Optics profile="selection" />}
             {o.label}
           </G.Item>
         ))}

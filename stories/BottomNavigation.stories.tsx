@@ -1,3 +1,4 @@
+import { onPrint } from './onPrint'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { BottomNavigation } from '../src'
 import { House, Library, Users } from 'lucide-react'
@@ -14,6 +15,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'solid',
     'aria-label': 'Studio',
     current: '#library',
     items: [
@@ -26,3 +28,5 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Playground: Story = {}
+
+export const Glass: Story = { decorators: [onPrint(5, 'end')], args: { variant: 'glass' } }

@@ -62,7 +62,7 @@ export function Spinner({ className, ...rest }: Props<'span'>) {
   )
 }
 export interface CardProps extends Props<'div'> {
-  variant?: 'raised' | 'outline' | 'soft' | 'plain'
+  variant?: 'raised' | 'outline' | 'soft' | 'plain' | 'glass'
   padding?: CSSProperties['padding']
 }
 export const Card = /* @__PURE__ */ forwardRef<HTMLDivElement, CardProps>(function Card(
@@ -140,11 +140,13 @@ export function Avatar({
   )
 }
 export interface ProgressProps extends Props<'progress'> {
+  variant?: 'gradient' | 'solid'
   'aria-label': string
   size?: ControlSize
   tone?: Tone
 }
 export function Progress({
+  variant = 'gradient',
   className,
   size = 'md',
   tone = 'accent',
@@ -153,6 +155,7 @@ export function Progress({
 }: ProgressProps) {
   return (
     <progress
+      data-variant={variant}
       max={max}
       data-tone={tone}
       data-size={size}

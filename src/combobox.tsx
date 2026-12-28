@@ -1,5 +1,5 @@
 'use client'
-import { fieldAppearance, type FieldAppearance } from './variants.js'
+import { fieldAppearance, type FieldAppearance, type SurfaceVariant } from './variants.js'
 import { forwardRef } from 'react'
 import type { ReactNode } from 'react'
 import { Combobox as C } from '@base-ui/react/combobox'
@@ -10,6 +10,7 @@ import { usePortalTheme } from './theme.js'
 import { useResetKey, type Controlled } from './state.js'
 
 interface SearchField extends FieldAppearance, FieldControl {
+  popupVariant?: SurfaceVariant
   placeholder?: string
   name?: string
   disabled?: boolean
@@ -33,12 +34,20 @@ export interface MultiSelectProps extends Options, Controlled<string[]> {
   removeLabel?: (label: string) => string
 }
 
-function Results({ choices, empty }: { choices: Map<string, SearchOption>; empty: ReactNode }) {
+function Results({
+  choices,
+  empty,
+  variant,
+}: {
+  variant: SurfaceVariant
+  choices: Map<string, SearchOption>
+  empty: ReactNode
+}) {
   const theme = usePortalTheme()
   return (
     <C.Portal>
       <C.Positioner {...theme} className="fc-search-position" sideOffset={6} collisionPadding={10}>
-        <C.Popup className="fc-type fc-search-popup">
+        <C.Popup data-variant={variant} className="fc-type fc-search-popup">
           <C.Empty className="fc-search-empty">{empty}</C.Empty>
           <C.List>
             {(key: string) => (
@@ -87,6 +96,7 @@ export const Combobox = /* @__PURE__ */ forwardRef<HTMLInputElement, ComboboxPro
       className,
       size,
       variant,
+      popupVariant = 'glass',
       'aria-label': ariaLabel,
       ...field
     },
@@ -123,7 +133,7 @@ export const Combobox = /* @__PURE__ */ forwardRef<HTMLInputElement, ComboboxPro
             <Glyph path="m6 9 6 6 6-6" />
           </C.Trigger>
         </C.InputGroup>
-        <Results choices={data.choices} empty={empty} />
+        <Results variant={popupVariant} choices={data.choices} empty={empty} />
       </C.Root>,
     )
   },
@@ -147,6 +157,7 @@ export const MultiSelect = /* @__PURE__ */ forwardRef<HTMLInputElement, MultiSel
       className,
       size,
       variant,
+      popupVariant = 'glass',
       'aria-label': ariaLabel,
       ...field
     },
@@ -203,7 +214,7 @@ export const MultiSelect = /* @__PURE__ */ forwardRef<HTMLInputElement, MultiSel
             <Glyph path="m6 9 6 6 6-6" />
           </C.Trigger>
         </C.Chips>
-        <Results choices={data.choices} empty={empty} />
+        <Results variant={popupVariant} choices={data.choices} empty={empty} />
       </C.Root>,
     )
   },
@@ -229,6 +240,7 @@ export const Autocomplete = /* @__PURE__ */ forwardRef<HTMLInputElement, Autocom
       className,
       size,
       variant,
+      popupVariant = 'glass',
       'aria-label': ariaLabel,
       ...field
     },
@@ -264,7 +276,7 @@ export const Autocomplete = /* @__PURE__ */ forwardRef<HTMLInputElement, Autocom
             sideOffset={6}
             collisionPadding={10}
           >
-            <A.Popup className="fc-type fc-search-popup">
+            <A.Popup data-variant={popupVariant} className="fc-type fc-search-popup">
               <A.Empty className="fc-search-empty">{empty}</A.Empty>
               <A.List>
                 {(item: string) => (

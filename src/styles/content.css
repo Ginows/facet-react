@@ -80,6 +80,21 @@
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
+.fc-carousel:is([data-variant='glass'], [data-variant='solid']) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fc-carousel:is([data-variant='glass'], [data-variant='solid']) > * {
+  grid-area: 1 / 1;
+}
+.fc-car-controls.fc-surface {
+  align-self: end;
+  justify-self: center;
+  z-index: 1;
+  margin: 12px;
+  max-width: calc(100% - 24px);
+  border-radius: calc(var(--facet-radius) + 4px);
+}
 .fc-car-controls:dir(rtl) svg {
   transform: scaleX(-1);
 }

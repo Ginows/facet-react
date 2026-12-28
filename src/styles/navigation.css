@@ -69,10 +69,6 @@
     0 1px 3px #12253865,
     0 3px 6px -2px #12253833;
 }
-.fc-toggle[data-state='on'] > .fc-optics {
-  --fc-prism-a: color-mix(in srgb, var(--facet-tint-start) 56%, transparent);
-  --fc-prism-b: #ffffff8a;
-}
 .fc-links,
 .fc-crumbs ol,
 .fc-crumbs li,

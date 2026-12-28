@@ -15,6 +15,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'solid',
     size: 'md',
     title: 'Quick actions',
     trigger: (
@@ -46,3 +47,5 @@ export const PlaygroundInteraction: Story = {
     await waitFor(() => expect(button).toHaveFocus())
   },
 }
+
+export const Glass: Story = { args: { variant: 'glass' } }

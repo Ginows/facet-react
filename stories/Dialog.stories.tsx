@@ -15,6 +15,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'solid',
     size: 'md',
     trigger: <Button>Share</Button>,
     title: 'Share this print',
@@ -42,3 +43,5 @@ export const PlaygroundInteraction: Story = {
 }
 
 export const Wide: Story = { args: { size: 'lg' } }
+
+export const Glass: Story = { args: { variant: 'glass' } }

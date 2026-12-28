@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { Theme, Button, SegmentedControl, Badge, palettes, Toggle } from '../src'
+import { Theme, Surface, Button, SegmentedControl, Badge, palettes, Toggle } from '../src'
 import { presets } from '../stories/BrandControls'
 import type { ReactNode } from 'react'
 const probe = (name: string, text: string) => <span data-probe={name}>{text}</span>
@@ -75,6 +75,19 @@ function Matrix() {
                 />
                 <div className="fc-input-group" data-variant="filled">
                   <Label color="muted">{probe('field', 'Search projects')}</Label>
+                </div>
+                <div style={{ background: surface === 'surface' ? '#000' : '#fff', padding: 18 }}>
+                  <Surface variant="glass" padding={12}>
+                    {['text', 'muted', 'accent', 'danger'].map((token) => (
+                      <div key={token} style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        {['Label', 'Menu', 'Next'].map((word) => (
+                          <Label key={word} color={token}>
+                            {probe('panel-' + token, word)}
+                          </Label>
+                        ))}
+                      </div>
+                    ))}
+                  </Surface>
                 </div>
                 <div style={{ display: 'flex', gap: 12 }}>
                   {['text', 'accent', 'muted', 'outline', 'track'].map((token) => (

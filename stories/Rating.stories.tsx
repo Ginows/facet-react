@@ -13,7 +13,13 @@ const meta = {
       },
     },
   },
-  args: { 'aria-label': 'Print quality', name: 'score', defaultValue: 3, onValueChange: fn() },
+  args: {
+    variant: 'glass',
+    'aria-label': 'Print quality',
+    name: 'score',
+    defaultValue: 3,
+    onValueChange: fn(),
+  },
 } satisfies Meta<typeof Rating>
 export default meta
 type Story = StoryObj<typeof meta>
@@ -28,3 +34,5 @@ export const PlaygroundInteraction: Story = {
     await expect(args.onValueChange).toHaveBeenLastCalledWith(3)
   },
 }
+
+export const Solid: Story = { args: { variant: 'solid' } }

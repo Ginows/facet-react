@@ -14,6 +14,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'solid',
     trigger: <Button variant="danger">Remove project</Button>,
     title: 'Remove this project?',
     description: 'Team access and all shared links will be removed.',
@@ -41,3 +42,5 @@ export const PlaygroundInteraction: Story = {
     await expect(args.onConfirm).toHaveBeenCalledTimes(1)
   },
 }
+
+export const Glass: Story = { args: { variant: 'glass' } }

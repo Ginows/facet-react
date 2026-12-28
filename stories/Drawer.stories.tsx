@@ -14,6 +14,7 @@ const meta = {
     },
   },
   args: {
+    variant: 'solid',
     size: 'md',
     side: 'right',
     trigger: <Button>Filters</Button>,
@@ -48,3 +49,5 @@ export const PlaygroundInteraction: Story = {
 export const Bottom: Story = { args: { side: 'bottom' } }
 
 export const CompactLeft: Story = { args: { side: 'left', size: 'sm' } }
+
+export const Glass: Story = { args: { variant: 'glass' } }

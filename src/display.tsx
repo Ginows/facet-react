@@ -275,9 +275,15 @@ export function Skeleton({
   )
 }
 
+export interface BackdropProps extends Omit<Props<'div'>, 'children'> {
+  /** Soften the detail behind a temporary layer, or just reduce its brightness. */
+  variant?: 'dim' | 'blur'
+}
 /** Visual dimmer only. Use Dialog for focus management or an interactive modal. */
-export function Backdrop({ className, ...rest }: Omit<Props<'div'>, 'children'>) {
-  return <div {...rest} aria-hidden className={cx('fc-backdrop', className)} />
+export function Backdrop({ variant = 'dim', className, ...rest }: BackdropProps) {
+  return (
+    <div {...rest} aria-hidden data-variant={variant} className={cx('fc-backdrop', className)} />
+  )
 }
 
 export interface EmptyStateProps extends Omit<Props<'div'>, 'title'> {

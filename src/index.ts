@@ -30,7 +30,10 @@ export * from './tree.js'
 export type {
   ControlSize,
   ControlVariant,
+  SurfaceVariant,
   FieldVariant,
   StatusVariant,
   FieldAppearance,
 } from './variants.js'
+export { GlassIcon, type GlassIconProps, type GlassIconName } from './glass-icon.js'
+export * from './reaction-button.js'

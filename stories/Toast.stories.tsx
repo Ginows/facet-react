@@ -17,7 +17,7 @@ const meta = {
       },
     },
   },
-  args: { title: 'Print saved', children: 'Added to your collection.' },
+  args: { variant: 'glass', title: 'Print saved', children: 'Added to your collection.' },
 } satisfies Meta<typeof Toast>
 export default meta
 type Story = StoryObj<typeof meta>
@@ -64,3 +64,5 @@ export const FromAnEventInteraction: Story = {
     await waitFor(() => expect(screen.queryByText('Edition saved')).toBeNull())
   },
 }
+
+export const Solid: Story = { args: { variant: 'solid' } }
