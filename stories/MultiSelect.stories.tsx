@@ -42,7 +42,14 @@ export const PlaygroundInteraction: Story = {
     await waitFor(() => expect(screen.getByRole('listbox', { name: 'Markets' })).toBeVisible())
     await userEvent.click(await screen.findByRole('option', { name: 'Osaka' }))
     await expect(args.onValueChange).toHaveBeenLastCalledWith(['CPH', 'OSA'])
+    // Choosing a filtered result closes the popup. Escape on a closed
+    // combobox clears the selection, so reopen it to test dismissal.
+    await waitFor(() => expect(input).toHaveAttribute('aria-expanded', 'false'))
+    await expect(canvas.getByLabelText('Remove Osaka')).toBeInTheDocument()
+    await userEvent.click(canvas.getByRole('button', { name: 'Show choices' }))
+    await waitFor(() => expect(input).toHaveAttribute('aria-expanded', 'true'))
     await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(input).toHaveAttribute('aria-expanded', 'false'))
     await userEvent.click(canvas.getByLabelText('Remove Copenhagen'))
     await expect(args.onValueChange).toHaveBeenLastCalledWith(['OSA'])
   },
