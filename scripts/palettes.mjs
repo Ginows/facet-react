@@ -123,7 +123,7 @@ function tokens(mode) {
     `
  --facet-shade: ${dark ? '0 3px 8px #03061c38' : '0 2px 4px #232b5b14, 0 5px 14px -7px #232b5b33'};
  --facet-depth:${dark ? '0 10px 25px #07091c28' : '0 1px 2px #1e22520d, 0 12px 35px -10px #27326418'};
- --facet-thumb: linear-gradient(132deg, ${dark ? '#ffffff68,#ffffff10 58%,#ffffff34' : '#ffffffad,#ffffff17 58%,#ffffff50'});
+ --facet-thumb: linear-gradient(130deg, #ffffffb8, #fff4 23%, #fff0 50%, #fff1 72%, #ffffff8f);
  --fc-rim-opacity: ${dark ? '.37' : '.95'};
  --fc-glass-light: ${dark ? '#fff3' : '#fff9'};
  --fc-panel-opacity: ${dark ? '87%' : '85%'};

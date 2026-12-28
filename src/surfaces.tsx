@@ -61,6 +61,26 @@ export function Spinner({ className, ...rest }: Props<'span'>) {
     <span role="status" aria-label="Loading" {...rest} className={cx('fc-spinner', className)} />
   )
 }
+export interface GlassBackgroundProps extends Props<'div'> {
+  /** CSS background shorthand, such as a gradient or url(...) center / cover. */
+  background: string
+}
+/** Give glass buttons a background they can refract directly on Safari and Firefox. */
+export const GlassBackground = /* @__PURE__ */ forwardRef<HTMLDivElement, GlassBackgroundProps>(
+  function GlassBackground({ background, children, className, style, ...rest }, ref) {
+    return (
+      <div
+        {...rest}
+        ref={ref}
+        className={cx('fc-glass-background', className)}
+        style={{ ...style, '--fc-art': background } as CSSProperties}
+      >
+        <span className="fc-art" aria-hidden="true" />
+        {children}
+      </div>
+    )
+  },
+)
 export interface CardProps extends Props<'div'> {
   variant?: 'raised' | 'outline' | 'soft' | 'plain' | 'glass'
   padding?: CSSProperties['padding']

@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Catalog } from './Catalog'
 const meta = {
-  title: 'Start here/Catalog',
+  title: 'Explore/Component catalog',
+  id: 'start-here-catalog',
   component: Catalog,
   parameters: { standalone: true },
   render: (_, { globals }) => <Catalog mode={globals.mode} />,

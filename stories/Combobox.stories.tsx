@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Combobox } from '../src'
-import { expect, screen, fn } from 'storybook/test'
+import { expect, waitFor, screen, fn } from 'storybook/test'
 const meta = {
   title: 'Forms/Combobox',
   component: Combobox,
@@ -38,6 +38,7 @@ export const PlaygroundInteraction: Story = {
   play: async ({ args, canvas, userEvent }) => {
     const field = canvas.getByRole('combobox', { name: 'Destination' })
     await userEvent.type(field, 'tok')
+    await waitFor(() => expect(screen.getByRole('listbox', { name: 'Destination' })).toBeVisible())
     await expect(await screen.findByRole('option', { name: 'Tokyo' })).toBeInTheDocument()
     await userEvent.keyboard('{ArrowDown}{Enter}')
     await expect(args.onValueChange).toHaveBeenCalledWith('TYO')

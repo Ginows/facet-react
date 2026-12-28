@@ -3,7 +3,8 @@ import { expect, waitFor } from 'storybook/test'
 import { Variants } from './Variants'
 
 const meta = {
-  title: 'Start here/Variants',
+  title: 'Explore/Variants',
+  id: 'start-here-variants',
   component: Variants,
   parameters: { standalone: true, controls: { disable: true } },
   render: (_, { globals }) => (

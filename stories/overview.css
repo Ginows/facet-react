@@ -1,0 +1,174 @@
+.facet-overview.fc-theme {
+  container-type: inline-size;
+  background: transparent;
+  max-width: 930px;
+  margin: 0 auto;
+}
+.facet-overview header {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+  gap: 5%;
+  margin-bottom: 38px;
+}
+.facet-overview .ov-version {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--facet-muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+.facet-overview h1,
+.facet-overview h2 {
+  margin: 0;
+  color: var(--facet-text);
+  font-family: var(--facet-heading-font, var(--facet-font));
+  font-weight: 800;
+  line-height: 1.13;
+}
+.facet-overview h1 {
+  font-size: clamp(36px, 5.75cqi, 56px);
+  letter-spacing: -0.067em;
+  margin: 12px 0;
+}
+.facet-overview h2 {
+  font-size: 25px;
+  letter-spacing: -0.045em;
+}
+.facet-overview p {
+  margin: 0 0 15px;
+  color: var(--facet-muted);
+  line-height: 1.62;
+  max-width: 72ch;
+}
+.facet-overview header p {
+  max-width: 38ch;
+  font-size: 16px;
+}
+.facet-overview a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--facet-accent);
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  font-size: 14px;
+  padding: 6px 0;
+  text-decoration: none;
+}
+.facet-overview a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.facet-overview a:focus-visible {
+  outline: 2px solid;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.facet-overview nav,
+.ov-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 23px;
+}
+.facet-overview .ov-art {
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  height: clamp(200px, 26cqi, 250px);
+}
+.facet-overview .ov-art .fc-button {
+  background: var(--facet-glass);
+  width: 152px;
+  min-height: 48px;
+  text-shadow:
+    0 0 4px var(--facet-surface),
+    0 0 12px var(--facet-surface);
+}
+.ov-art .fc-art::before {
+  opacity: 0.72;
+}
+.ov-art .fc-optics .fc-art::before {
+  opacity: 0.48;
+}
+.facet-overview .ov-row {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.facet-overview section + section {
+  margin-top: 32px;
+}
+.facet-overview .fc-code {
+  border-radius: 13px;
+}
+.facet-overview .ov-command {
+  background: color-mix(in srgb, var(--facet-surface) 66%, var(--facet-wash));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 6px 8px 6px 16px;
+  gap: 0 10px;
+}
+.facet-overview .ov-command pre {
+  padding: 8px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.018em;
+}
+.ov-command .fc-code-head {
+  order: 1;
+  padding: 0;
+  border: 0;
+  margin-inline-start: auto;
+}
+.ov-command .fc-note {
+  display: none;
+}
+.ov-sample {
+  display: grid;
+  justify-items: center;
+  background: var(--facet-bg);
+  padding: 24px;
+  border-radius: 13px 13px 0 0;
+  border: 1px solid var(--facet-line);
+  border-bottom: 0;
+}
+.ov-sample + .fc-code {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+.ov-sample .fc-switch {
+  width: min(270px, 100%);
+}
+.facet-overview nav.ov-foot {
+  margin-top: 24px;
+  gap: 4px 30px;
+}
+@container (max-width:650px) {
+  .facet-overview header {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 26px;
+  }
+  .facet-overview .ov-art {
+    height: 155px;
+  }
+  .facet-overview .ov-row {
+    margin-bottom: 8px;
+  }
+  .facet-overview section + section {
+    margin-top: 26px;
+  }
+  .facet-overview h2 {
+    font-size: 22px;
+  }
+  .facet-overview .fc-code pre {
+    font-size: 12px;
+  }
+  .ov-sample {
+    padding: 18px;
+  }
+}

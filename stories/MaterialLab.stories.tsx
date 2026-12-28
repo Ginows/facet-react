@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, waitFor } from 'storybook/test'
 import { MaterialLab } from './MaterialLab'
 const meta = {
-  title: 'Start here/Material',
+  title: 'Explore/Glass and color',
+  id: 'start-here-material',
   component: MaterialLab,
   parameters: { standalone: true, controls: { disable: true } },
 } satisfies Meta<typeof MaterialLab>
@@ -18,7 +19,7 @@ export const GlassAndColorInteraction: Story = {
     await expect(edit).not.toBeChecked()
     const optics = canvas
       .getAllByRole('button', { name: 'Copy link' })[0]
-      .querySelector('.fc-optics')!
+      .querySelector('.fc-light')!
     await waitFor(() =>
       expect(getComputedStyle(optics).backgroundImage).toContain('radial-gradient'),
     )

@@ -117,7 +117,7 @@
   color: var(--facet-muted);
   letter-spacing: -0.015em;
 }
-.mat-sample {
+.fc-theme.mat-sample {
   container-type: inline-size;
   background: transparent;
   display: grid;
@@ -162,30 +162,11 @@
   overflow: hidden;
   height: 137px;
 }
-.mat-curves {
-  position: absolute;
-  inset: 0 -29%;
-  pointer-events: none;
-  opacity: 0.54;
-}
-.mat-stage[data-lines='true'] .mat-curves {
-  background: repeating-linear-gradient(
-    52deg,
-    transparent 0px,
-    transparent 10px,
-    var(--facet-accent) 10px,
-    var(--facet-accent) 12px
-  );
-  opacity: 0.37;
-}
 .mat-stage .fc-button {
   width: min(83%, 300px);
   text-shadow:
     0 0 3px var(--facet-surface),
     0 0 5px var(--facet-surface);
-}
-.mat-sample[data-facet-theme='dark'] .mat-curves {
-  opacity: 0.33;
 }
 .mat-drag {
   margin: 13px auto 23px;
@@ -206,13 +187,11 @@
   margin: auto;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mat-sample[data-slow='true'] :is(.fc-lens, .fc-reflection, .fc-track > span) {
+  .mat-sample[data-slow='true'] :is(.fc-lens, .fc-reflection, .fc-track > span, .fc-switch-image) {
     transition-duration: 1.45s;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mat-curves {
-    transition: none;
+  .mat-sample[data-slow='true'] .fc-track:before {
+    transition-duration: 1.45s;
   }
 }
 @media (max-width: 720px) {

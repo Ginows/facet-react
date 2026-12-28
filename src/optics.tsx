@@ -1,27 +1,42 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { observeLens, type MapData } from './refraction.js'
+import { BackgroundImage } from './projection.js'
 
-// Large controls bend a patterned backdrop. Smaller lenses only need to
-// displace the short rail under them by a couple of pixels.
-const profiles = { action: 35, selection: 23, thumb: 6 }
+const strength = { action: 35, selection: 23 }
 
 export function Optics({
   profile = 'action',
   pointer = false,
+  children,
 }: {
-  profile?: keyof typeof profiles
+  profile?: keyof typeof strength | 'thumb'
   pointer?: boolean
+  /** A known, decorative layer can be displaced directly, including on iOS. */
+  children?: ReactNode
 }) {
   const ref = useRef<HTMLSpanElement>(null)
   const id = 'fc-glass-' + useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const [map, setMap] = useState<MapData>()
+  const [background, setBackground] = useState<HTMLElement>()
+  const local = Boolean(children)
+  const project = local || Boolean(background)
   useEffect(() => {
     const layer = ref.current,
       host = layer?.parentElement
     if (!layer || !host || typeof matchMedia !== 'function') return
-    const unsubscribe = observeLens(layer, setMap)
+    // Only direct children can borrow the artwork. A dialog, nested card
+    // or menu has its own surface even if it is rendered in this tree.
+    const parent = host.parentElement
+    const art =
+      !local &&
+      host.classList.contains('fc-button') &&
+      parent?.classList.contains('fc-glass-background')
+        ? parent
+        : undefined
+    setBackground(art)
+    const unsubscribe = observeLens(layer, setMap, local || Boolean(art))
     if (!pointer) return unsubscribe
     const skip = matchMedia(
       '(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)',
@@ -42,17 +57,18 @@ export function Optics({
       unsubscribe?.()
       host.removeEventListener('pointermove', move)
     }
-  }, [pointer])
+  }, [pointer, local, profile])
+  const filter = 'url("#' + id + '")'
   return (
     <span
       aria-hidden="true"
       ref={ref}
       className="fc-optics"
       data-profile={profile}
-      style={map ? { backdropFilter: 'url("#' + id + '") saturate(1.04)' } : undefined}
+      style={map && !project ? { backdropFilter: filter + ' saturate(1.04)' } : undefined}
     >
       {map && (
-        <svg width="0" height="0" focusable="false">
+        <svg width={project ? map.width : 0} height={project ? map.height : 0} focusable="false">
           <defs>
             <filter
               id={id}
@@ -61,7 +77,7 @@ export function Optics({
               width="100%"
               height="100%"
               colorInterpolationFilters="sRGB"
-              filterUnits="objectBoundingBox"
+              filterUnits={project ? 'userSpaceOnUse' : 'objectBoundingBox'}
             >
               <feImage
                 href={map.image}
@@ -75,14 +91,28 @@ export function Optics({
               <feDisplacementMap
                 in="SourceGraphic"
                 in2="bending"
-                scale={profiles[profile]}
+                scale={profile === 'thumb' ? map.height : strength[profile]}
                 xChannelSelector="R"
                 yChannelSelector="G"
               />
+              {profile === 'thumb' && (
+                <>
+                  {/* Smooth the silhouette after discrete pixel sampling. Only
+                      the tiny rail is filtered. Text and the glass stay sharp. */}
+                  <feGaussianBlur stdDeviation="0.85" edgeMode="duplicate" />
+                  <feComponentTransfer>
+                    <feFuncA type="linear" slope="1.73" intercept="-0.365" />
+                  </feComponentTransfer>
+                </>
+              )}
             </filter>
           </defs>
+          {project && (
+            <g filter={filter}>{background ? <BackgroundImage source={background} /> : children}</g>
+          )}
         </svg>
       )}
+      <span className="fc-light" />
     </span>
   )
 }

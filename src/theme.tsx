@@ -57,9 +57,10 @@ export interface ThemeProps extends Props<'div'> {
   mode?: Mode
   brand?: Brand
 }
-export function Theme({ mode = 'system', brand, style, dir, className, ...props }: ThemeProps) {
+export function Theme({ mode: requestedMode, brand, style, dir, className, ...props }: ThemeProps) {
   const direction = useDirection(dir)
-  const parent = useContext(TokenContext).brand
+  const { mode: parentMode, brand: parent } = useContext(TokenContext)
+  const mode = requestedMode ?? parentMode ?? 'system'
   const merged =
     parent && brand
       ? {

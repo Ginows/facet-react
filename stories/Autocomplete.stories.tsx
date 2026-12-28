@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Autocomplete } from '../src'
-import { expect, screen } from 'storybook/test'
+import { expect, waitFor, screen } from 'storybook/test'
 const meta = {
   title: 'Forms/Autocomplete',
   component: Autocomplete,
@@ -31,6 +31,7 @@ export const PlaygroundInteraction: Story = {
   play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: 'Finish' })
     await userEvent.type(input, 'sa')
+    await waitFor(() => expect(screen.getByRole('listbox', { name: 'Finish' })).toBeVisible())
     await userEvent.click(await screen.findByRole('option', { name: 'Satin' }))
     await expect(input).toHaveValue('Satin')
     await userEvent.clear(input)

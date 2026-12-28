@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Switch } from '../src'
+import { Stack, Switch } from '../src'
 
 import { expect } from 'storybook/test'
 const meta = {
@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A native checkbox. Use checked and onChange for a controlled value, or defaultChecked for a form. Supply a label or aria-label.',
+          'The thumb moves toward the end of the track when on. The filled track is magnified through the thumb. Use checked and onChange for a controlled switch or defaultChecked for a form. Give the switch a stable name with label or aria-label. Try two states together in [Postcard](?path=/story/examples-postcard--coastline&panel=false).',
       },
     },
   },
@@ -32,6 +32,27 @@ export const PlaygroundInteraction: Story = {
   },
 }
 export const On: Story = { args: { defaultChecked: true } }
+export const Preferences: Story = {
+  render: ({ variant, placement, size }) => (
+    <Stack gap={12}>
+      <Switch
+        variant={variant}
+        placement={placement}
+        size={size}
+        label="New messages"
+        name="messages"
+        defaultChecked
+      />
+      <Switch
+        variant={variant}
+        placement={placement}
+        size={size}
+        label="Weekly summary"
+        name="summary"
+      />
+    </Stack>
+  ),
+}
 export const Disabled: Story = { args: { disabled: true } }
 
 export const Compact: Story = { args: { size: 'sm', placement: 'start', defaultChecked: true } }

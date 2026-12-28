@@ -1,10 +1,10 @@
 # Facet for React
 
-97 React components for everyday apps, from a glass button to a filterable gallery and a sortable table. Use the pieces individually, compose responsive layouts, and bring your own brand colors and fonts.
+98 React components for everyday apps, from a glass button to a filterable gallery and a sortable table. Use the pieces individually, compose responsive layouts, and bring your own brand colors and fonts.
 
-[Try the playground](https://ginows.github.io/facet-react/?path=/story/start-here-playground--showcase&panel=false) · [Search all components](https://ginows.github.io/facet-react/?path=/story/start-here-catalog--all-components&panel=false) · [Try variants](https://ginows.github.io/facet-react/?path=/story/start-here-variants--try-variants&panel=false) · [Download the offline playground](https://github.com/Ginows/facet-react/releases/latest/download/Facet-Playground.html)
+[Read the guides](https://ginows.github.io/facet-react/) · [Try the playground](https://ginows.github.io/facet-react/?path=/story/start-here-playground--showcase&panel=false) · [Search all components](https://ginows.github.io/facet-react/?path=/story/start-here-catalog--all-components&panel=false) · [Try variants](https://ginows.github.io/facet-react/?path=/story/start-here-variants--try-variants&panel=false) · [Download the offline playground](https://github.com/Ginows/facet-react/releases/latest/download/Facet-Playground.html)
 
-[![Pressroom, a working example built with Facet. Six original screen prints in a responsive gallery.](https://raw.githubusercontent.com/Ginows/facet-react/v0.4.0/docs/playground.png)](https://ginows.github.io/facet-react/?path=/story/start-here-pressroom--studio&panel=false)
+[![Pressroom, a working example built with Facet. Six original screen prints in a responsive gallery.](https://raw.githubusercontent.com/Ginows/facet-react/v0.5.0/docs/playground.png)](https://ginows.github.io/facet-react/?path=/story/start-here-pressroom--studio&panel=false)
 
 [Open Pressroom](https://ginows.github.io/facet-react/?path=/story/start-here-pressroom--studio&panel=false) to remix the artwork, download an SVG and manage a print queue. [Compare glass on light and dark surfaces](https://ginows.github.io/facet-react/?path=/story/start-here-material--glass-and-color&panel=false), [try the cover vote](https://ginows.github.io/facet-react/?path=/story/start-here-reactions--cover-vote&panel=false) or [edit a brand](https://ginows.github.io/facet-react/?path=/story/start-here-playground--branding&panel=false).
 
@@ -172,14 +172,14 @@ Spans clamp to the available explicit tracks. Use `span="full"` to cross the gri
 | Layout       | AppBar, AppShell, AspectRatio, Box, Container, Flex, Grid, GridItem, ScrollArea, Separator, SplitPane, Stack, Surface                                                                                                                                                                                |
 | Navigation   | BottomNavigation, Breadcrumbs, Menubar, NavigationMenu, Pagination, Sidebar, Stepper, Tabs                                                                                                                                                                                                           |
 | Overlays     | AlertDialog, Command, ContextMenu, Dialog, Drawer, DropdownMenu, HoverCard, Popconfirm, Popover, Tooltip                                                                                                                                                                                             |
-| Surfaces     | Accordion, Avatar, Badge, Card, Collapsible, Table                                                                                                                                                                                                                                                   |
+| Surfaces     | Accordion, Avatar, Badge, Card, Collapsible, GlassBackground, Table                                                                                                                                                                                                                                  |
 | Typography   | Heading, Kbd, Link, Text                                                                                                                                                                                                                                                                             |
 
 The six supporting exports are `Theme`, `palettes`, `DialogClose`, `PopoverClose`, `ToastProvider` and `useToast`. Supply one focusable trigger that accepts a ref and DOM props. Give icon actions a meaningful accessible name. Use one toast provider per notification area.
 
 ## Brand colors and fonts
 
-Open **Start here → Playground → Branding** in Storybook, or choose **Brand** in the standalone playground. Select **Fjord** for an Open Sans example. Edit the colors, switch modes to edit the other palette, and choose **Theme code** for a copyable wrapper. Changes in the demo last until you reload.
+Open **Examples → Playground → Branding** in Storybook, or choose **Brand** in the standalone playground. Select **Fjord** for an Open Sans example. Edit the colors, switch modes to edit the other palette, and choose **Theme code** for a copyable wrapper. Changes in the demo last until you reload.
 
 ### Default and named palettes
 
@@ -277,7 +277,7 @@ Headings follow the body unless you set `headingFontFamily`, for example `'Georg
 
 ### Token reference
 
-Each palette accepts CSS color strings. Set only the fields you need. A nested Theme merges its brand overrides into its parent's configuration. Choose `light`, `dark` or `system` independently for the mode. Components outside a Theme use light defaults.
+Each palette accepts CSS color strings. Set only the fields you need. A nested `Theme` merges its brand with the parent and inherits the current mode. Pass `mode="light"`, `mode="dark"` or `mode="system"` to override it. Components outside a Theme use light defaults.
 
 | Palette keys                     | What changes                                        |
 | -------------------------------- | --------------------------------------------------- |
@@ -314,9 +314,26 @@ The React brand follows dialogs, menus, tooltips and toasts across portals. For 
 
 For system mode use the React brand above, or set the same overrides on `[data-facet-theme="system"]` with a dark media query. Test custom palettes against their actual backgrounds. Colors are never silently corrected. In particular check accent text on the selector, primary text over both tints and keyboard focus rings.
 
-## When to use solid controls
+## Glass over artwork
 
-The center of a glass control shows the surface behind it. The edge bends details on browsers with working SVG backdrop filters. Other browsers keep the CSS reflections, transparency and motion. For a photo, patterned background or any surface that makes the label hard to read, use `variant="solid"` on that individual control. Read the [material notes](https://github.com/Ginows/facet-react/blob/main/docs/material.md) for browser limits and the tested contrast values.
+Switches, sliders and range sliders magnify their tracks automatically. To bend an image or gradient on iPhone, put a glass button directly inside [GlassBackground](https://ginows.github.io/facet-react/?path=/docs/surfaces-glassbackground--docs). Try the [Postcard example](https://ginows.github.io/facet-react/?path=/story/examples-postcard--coastline&panel=false) to see both effects together.
+
+```tsx
+import { Button, GlassBackground } from '@ginows/facet-react'
+
+export function PrintCover() {
+  return (
+    <GlassBackground
+      background="repeating-linear-gradient(52deg, transparent 0 10px, #00a2b73d 10px 12px)"
+      style={{ padding: 48, borderRadius: 16 }}
+    >
+      <Button fullWidth>Open print</Button>
+    </GlassBackground>
+  )
+}
+```
+
+On other surfaces, browsers that support SVG backdrop filters can bend the page behind a button. Safari and Firefox retain the transparent center, rim and tint in that case. Use `variant="solid"` when a busy background competes with the label. The [material notes](https://github.com/Ginows/facet-react/blob/main/docs/material.md) cover browser limits and contrast measurements.
 
 ## Develop the library
 
@@ -328,7 +345,7 @@ npx playwright install chromium
 npm run storybook
 ```
 
-Open [the local Storybook](http://localhost:6006). Start with **Playground**, try the theme toolbar, then choose a component's **Docs** page for controls, code and variants. The playground keeps changes in memory. Invitations are simulated and artwork exports locally.
+In [the local Storybook](http://localhost:6006), open **Start here → Overview** for setup, **Explore** to find components and variants, or **Examples** to try a small app. Each component has a **Docs** page with props, code and examples. The playground keeps changes in memory. Invitations are simulated and artwork exports locally.
 
 | Command                     | Result                                                                                           |
 | --------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -341,6 +358,7 @@ Open [the local Storybook](http://localhost:6006). Start with **Playground**, tr
 | `npm run build-storybook`   | Build the static reference into storybook-static                                                 |
 | `npm run preview:build`     | Build the self-contained preview.html                                                            |
 | `node tests/glass.mjs`      | Check switch geometry, shared lens caching and accessibility preferences in Chromium             |
+| `node tests/refraction.mjs` | Measure rendered refraction and alignment. Pass `webkit` or `firefox` to change engines          |
 | `node tests/variants.mjs`   | Check shared variant links and rendered guide tables in the built Storybook                      |
 | `node tests/playground.mjs` | Test the built offline file with the network disconnected                                        |
 | `npm pack`                  | Rebuild and create the installable tarball                                                       |
@@ -358,11 +376,11 @@ MIT. See [LICENSE](https://github.com/Ginows/facet-react/blob/main/LICENSE).
 ## Release from GitHub
 
 1. Bump the version in the manifest and lockfile, for example with `npm version patch --no-git-tag-version`. The playground reads its version from package.json.
-2. Commit and push the changes. Publish a GitHub Release from that commit with the matching tag, for example `v0.4.0`. A tag or draft alone does not publish to npm.
+2. Commit and push the changes. Publish a GitHub Release from that commit with the matching tag, for example `v0.5.0`. A tag or draft alone does not publish to npm.
 3. Check the **Publish to npm and GitHub Pages** run in Actions. The release checks types, Storybook interactions, the component catalog, rendered contrast and the offline playground. Material and offline tests run in Chromium, Firefox and WebKit. The workflow then packs the tested files. A separate job publishes that archive using npm trusted publishing, checks the registry checksum and downloads the package with a fresh cache. Once the download matches the tested archive byte for byte, GitHub attaches the archive and offline playground to the release and deploys that same Storybook build to [GitHub Pages](https://ginows.github.io/facet-react/). Each published release, including a prerelease, updates the shared site.
 
 To check a build on GitHub without publishing or deploying, select **Test the build without updating Pages** in the manual workflow. To refresh the docs without publishing a package, choose **Actions → Publish to npm and GitHub Pages → Run workflow** on `main`. This checks and deploys the current main branch. Ordinary pushes do not update the site.
 
-Stable releases use the npm `latest` tag. Versions with a prerelease suffix such as `0.4.0-beta.1` must be marked **pre-release** on GitHub and use `next` on npm. Publish stable versions in increasing order.
+Stable releases use the npm `latest` tag. Versions with a prerelease suffix such as `0.5.0-beta.1` must be marked **pre-release** on GitHub and use `next` on npm. Publish stable versions in increasing order.
 
 The npm trust relationship is specific to `Ginows/facet-react` and `publish.yml`. No npm secret is stored in the repository. Keep release permissions restricted to maintainers. npm can list a version before the archive is available. If verification times out, check the registry and rerun the failed jobs when downloads work. The workflow skips publishing an existing version and still verifies its contents. For changed content, prepare a new version.

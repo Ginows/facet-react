@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Brand colors and fonts
 
-Open **Start here → Playground → Branding** in Storybook, or choose **Brand** in the standalone playground. Select **Fjord** for an Open Sans example. Edit the colors, switch modes to edit the other palette, and choose **Theme code** for a copyable wrapper. Changes in the demo last until you reload.
+Open **Examples → Playground → Branding** in Storybook, or choose **Brand** in the standalone playground. Select **Fjord** for an Open Sans example. Edit the colors, switch modes to edit the other palette, and choose **Theme code** for a copyable wrapper. Changes in the demo last until you reload.
 
 ### Default and named palettes
 
@@ -22,7 +22,7 @@ export function BrandedApp({ children }: { children: React.ReactNode }) {
 }
 ```
 
-The other built-in palettes are `Lagoon`, `Cove`, `Sorbet` and `Saffron`. Try them in [Glass and color](https://ginows.github.io/facet-react/?path=/story/start-here-material--glass-and-color&panel=false). Fjord and Orchard are examples of custom brand objects in the playground. See the [design notes and measurements](https://github.com/Ginows/facet-react/blob/main/docs/material.md) for browser support, rendering details and contrast tests.
+The other built-in palettes are `Lagoon`, `Cove`, `Sorbet` and `Saffron`. Try them in [Glass and color](?path=/story/start-here-material--glass-and-color&panel=false). Fjord and Orchard are examples of custom brand objects in the playground. See the [design notes and measurements](https://github.com/Ginows/facet-react/blob/main/docs/material.md) for browser support, rendering details and contrast tests.
 
 ### One brand color
 
@@ -102,7 +102,7 @@ Headings follow the body unless you set `headingFontFamily`, for example `'Georg
 
 ### Token reference
 
-Each palette accepts CSS color strings. Set only the fields you need. A nested Theme merges its brand overrides into its parent's configuration. Choose `light`, `dark` or `system` independently for the mode. Components outside a Theme use light defaults.
+Each palette accepts CSS color strings. Set only the fields you need. A nested `Theme` merges its brand with the parent and inherits the current mode. Pass `mode="light"`, `mode="dark"` or `mode="system"` to override it. Components outside a Theme use light defaults.
 
 | Palette keys                     | What changes                                        |
 | -------------------------------- | --------------------------------------------------- |
@@ -139,6 +139,8 @@ The React brand follows dialogs, menus, tooltips and toasts across portals. For 
 
 For system mode use the React brand above, or set the same overrides on `[data-facet-theme="system"]` with a dark media query. Test custom palettes against their actual backgrounds. Colors are never silently corrected. In particular check accent text on the selector, primary text over both tints and keyboard focus rings.
 
-## When to use solid controls
+## Glass over artwork
 
-The center of a glass control shows the surface behind it. The edge bends details on browsers with working SVG backdrop filters. Other browsers keep the CSS reflections, transparency and motion. For a photo, patterned background or any surface that makes the label hard to read, use `variant="solid"` on that individual control. Read the [material notes](https://github.com/Ginows/facet-react/blob/main/docs/material.md) for browser limits and the tested contrast values.
+Switches, sliders and range sliders magnify their tracks automatically. To bend an image or gradient on iPhone, put a glass button directly inside [GlassBackground](?path=/docs/surfaces-glassbackground--docs). Try the [Postcard example](?path=/story/examples-postcard--coastline&panel=false) to see both effects together.
+
+On other surfaces, browsers that support SVG backdrop filters can bend the page behind a button. Safari and Firefox retain the transparent center, rim and tint in that case. Use `variant="solid"` when a busy background competes with the label. The [material notes](https://github.com/Ginows/facet-react/blob/main/docs/material.md) cover browser limits and contrast measurements.

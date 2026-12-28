@@ -2,7 +2,8 @@ import { expect, screen, waitFor } from 'storybook/test'
 import { Playground } from './Playground'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 const meta = {
-  title: 'Start here/Playground',
+  title: 'Examples/Playground',
+  id: 'start-here-playground',
   component: Playground,
   parameters: { standalone: true },
   render: (args, { globals }) => (

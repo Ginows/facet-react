@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Start here/Glass and refraction" />
+
+# Glass and refraction
+
+A glass button keeps its label sharp while bending details at its edge. Try **Fine lines** in the [glass study](?path=/story/start-here-material--glass-and-color&panel=false) and move the artwork. Switches, sliders and range sliders magnify their own tracks automatically.
+
+In [Postcard](?path=/story/examples-postcard--coastline&panel=false), switch the tide lines on and off, change the palette and drag the sun. The same image supplies the print and the detail in the button rim.
+
+## A button over artwork
+
+Use [GlassBackground](?path=/docs/surfaces-glassbackground--docs) to supply an image or gradient once. Safari on iPhone, Firefox and Chromium can all bend that artwork. Put the button directly inside the background.
+
+```tsx
+import { Button, GlassBackground } from '@ginows/facet-react'
+
+export function PrintCover() {
+  return (
+    <GlassBackground
+      background="repeating-linear-gradient(52deg, transparent 0 10px, #00a2b73d 10px 12px)"
+      style={{ padding: 48, borderRadius: 16 }}
+    >
+      <Button fullWidth>Open print</Button>
+    </GlassBackground>
+  )
+}
+```
+
+The `background` prop accepts CSS background shorthand. For a photograph, try `background="url('/shore.webp') center / cover"`. An opaque card or a separate layout wrapper between the background and the button breaks the direct connection. A dialog opened from this area keeps its own surface.
+
+The same technique works with a glass `IconButton` or `Toggle`. A button over a regular layout keeps its clear center, rim and tint. In browsers with working SVG backdrop filters, it can also bend whatever is behind it. In our Safari and Firefox tests, arbitrary page content stayed straight.
+
+## Choose a readable finish
+
+- Keep detailed artwork near the edges. Try a solid button over a busy photo.
+- Choose `variant="solid"` on a switch, slider or menu to remove its glass. Use `popupVariant="solid"` on a picker to change only the floating list.
+- Check dark mode, keyboard focus and the selected state. Reduced transparency, increased contrast and forced colors switch the glass to a solid surface where the browser reports those preferences.
+
+## How it works
+
+The same SVG displacement map can act on a backdrop or on the artwork Facet supplies to the filter. Facet draws a small copy of the relevant part of a track or background. The process leaves application content and labels alone. It uses no screen capture, WebGL context or continuous render loop.
+
+A site policy that disallows `data:` images can block the displacement map. The control still works. See the [rendering notes](https://github.com/Ginows/facet-react/blob/main/docs/material.md) for measurements and browser details.

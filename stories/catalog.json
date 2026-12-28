@@ -100,6 +100,6 @@
     "Popover",
     "Tooltip"
   ],
-  "Surfaces": ["Accordion", "Avatar", "Badge", "Card", "Collapsible", "Table"],
+  "Surfaces": ["Accordion", "Avatar", "Badge", "Card", "Collapsible", "GlassBackground", "Table"],
   "Typography": ["Heading", "Kbd", "Link", "Text"]
 }

@@ -4,6 +4,19 @@ import * as library from '../dist/index.js'
 
 const { entries } = JSON.parse(await readFile('storybook-static/index.json', 'utf8'))
 const catalog = JSON.parse(await readFile('stories/catalog.json', 'utf8'))
+const publicEntries = Object.values(entries).filter((entry) => entry.tags.includes('dev'))
+const roots = [...new Set(publicEntries.map((entry) => entry.title.split('/')[0]))]
+assert.deepEqual(roots.slice(0, 3), ['Start here', 'Explore', 'Examples'], 'Sidebar sections')
+assert.deepEqual(
+  publicEntries.slice(0, 2).map((entry) => entry.title),
+  ['Start here/Overview', 'Start here/Installation'],
+  'First guides',
+)
+assert.ok(
+  publicEntries
+    .filter((entry) => entry.title.startsWith('Start here/'))
+    .every((entry) => entry.type === 'docs'),
+)
 const listed = new Set()
 for (const [area, names] of Object.entries(catalog)) {
   for (const name of names) {

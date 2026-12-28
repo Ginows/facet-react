@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { MultiSelect } from '../src'
-import { expect, screen, fn } from 'storybook/test'
+import { expect, waitFor, screen, fn } from 'storybook/test'
 const meta = {
   title: 'Forms/MultiSelect',
   component: MultiSelect,
@@ -39,6 +39,7 @@ export const PlaygroundInteraction: Story = {
   play: async ({ args, canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: 'Markets' })
     await userEvent.type(input, 'osa')
+    await waitFor(() => expect(screen.getByRole('listbox', { name: 'Markets' })).toBeVisible())
     await userEvent.click(await screen.findByRole('option', { name: 'Osaka' }))
     await expect(args.onValueChange).toHaveBeenLastCalledWith(['CPH', 'OSA'])
     await userEvent.keyboard('{Escape}')

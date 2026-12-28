@@ -23,6 +23,36 @@
     0 4px 8px -3px #072d3938, 0 8px 14px -9px var(--facet-edge);
 }
 
+.fc-glass-background {
+  position: relative;
+  isolation: isolate;
+}
+.fc-glass-background > .fc-art {
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+  inset: 0;
+  z-index: -1;
+}
+.fc-art,
+.fc-art::before,
+.fc-range-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fc-art {
+  background: var(--facet-surface);
+}
+.fc-art::before {
+  content: '';
+  background: var(--fc-art);
+}
+.fc-range-image {
+  background: var(--fc-line-light, var(--facet-accent));
+  border-radius: 5px;
+}
 .fc-button[data-variant='primary'] {
   position: relative;
   isolation: isolate;
@@ -35,7 +65,15 @@
 
   position: absolute;
   inset: 0;
+  /* WebKit can paint a filtered foreignObject past the SVG viewport. Clip
+     its host too, so background artwork never covers a sibling control. */
+  overflow: hidden;
   pointer-events: none;
+  border-radius: inherit;
+}
+.fc-light {
+  position: absolute;
+  inset: 0;
   border-radius: inherit;
   background:
     radial-gradient(ellipse 41% 5px at 81% calc(100% + 1px), #fffffffa 7%, transparent 86%),
@@ -55,11 +93,15 @@
     inset 0 1px 2px -0.5px var(--fc-glass-light),
     inset 0 -1px 1.5px -0.5px #ffffff66;
 }
-.fc-optics svg {
+.fc-optics > svg {
   position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  border-radius: inherit;
   pointer-events: none;
 }
-.fc-optics:before {
+.fc-light:before {
   position: absolute;
   content: '';
   inset: 0;
@@ -103,11 +145,8 @@
   --fc-prism-b: #ffffffa1;
 }
 
-/* A small thumb needs a short optical path so the colored rail stays legible. */
-.fc-native:not(:checked) + .fc-track {
-  --fc-rail-ink: var(--facet-track);
-}
-.fc-optics[data-profile='thumb'] {
+/* Keep the edge bright enough to read over both states of a narrow rail. */
+.fc-optics[data-profile='thumb'] .fc-light {
   --fc-ink: var(--fc-rail-ink, var(--facet-accent));
   --fc-rim: linear-gradient(
     119deg,
@@ -117,17 +156,15 @@
     #fffc 88%
   );
   background:
-    radial-gradient(ellipse 60% 19% at 33% 0%, #fffd, transparent),
-    radial-gradient(
-      ellipse 71% 28% at 60% 109%,
-      color-mix(in oklab, var(--facet-tint-start) 69%, white),
-      transparent
-    ),
-    var(--facet-thumb), color-mix(in oklab, var(--fc-ink) 9%, transparent);
+    var(--facet-thumb), radial-gradient(ellipse 75% 16% at 24% 0%, #fff, transparent 90%),
+    radial-gradient(ellipse 68% 23% at 64% 112%, var(--facet-tint-start), transparent 90%);
   box-shadow:
-    inset 0 1px 1px #fffa,
-    inset 0 -1px 2px color-mix(in oklab, var(--fc-ink) 22%, transparent),
-    inset 1px 0 5px #fff4;
+    inset 0 1px 2px #fffd,
+    inset 0 -1px 2px #fff7,
+    inset 0 0 6px #ffffff42;
+}
+.fc-native:not(:checked) + .fc-track .fc-switch-image {
+  stroke: color-mix(in oklab, var(--facet-track) 38%, var(--facet-surface));
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .fc-button > .fc-optics:after {
@@ -168,6 +205,12 @@
   }
 }
 @media (forced-colors: active) {
+  .fc-track::before {
+    box-shadow: none;
+  }
+  .fc-rail span {
+    top: -2px;
+  }
   .fc-button,
   .fc-track:before,
   .fc-check,

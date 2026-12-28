@@ -106,8 +106,8 @@ export function MaterialLab({ initial = 'Lagoon' }: { initial?: PaletteName }) {
           <Slider aria-label="Artwork position" value={offset} onValueChange={slide} />
         </div>
         <footer>
-          Look for the bend at the rim in Chrome or Edge. Other browsers can show a straight line
-          through the glass. The copy action is simulated.
+          Choose Fine lines and move the artwork. Look for the bend at the button rim and watch the
+          slider magnify its track. The copy action is simulated.
         </footer>
       </main>
     </Theme>

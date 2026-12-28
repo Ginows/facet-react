@@ -49,5 +49,5 @@ export function useField({
       control
     )
   }
-  return { inputProps, wrap }
+  return { inputProps, wrap, labelId: label ? key + '-label' : undefined }
 }

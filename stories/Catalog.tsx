@@ -33,6 +33,7 @@ const aliases: Record<string, string> = {
   Drawer: 'sheet slide over',
   DropdownMenu: 'actions popup',
   FileUpload: 'file picker dropzone',
+  GlassBackground: 'wallpaper refraction lens safari image liquid glass',
   GlassIcon: 'heart upvote downvote arrow bookmark star spark bolt check symbol',
   ReactionButton: 'heart favorite like upvote downvote vote bookmark star save spark bolt check',
   Rating: 'star score',
@@ -47,7 +48,7 @@ const aliases: Record<string, string> = {
   Slider: 'range',
   Spinner: 'loading',
   SplitPane: 'resizable splitter',
-  Switch: 'toggle checkbox',
+  Switch: 'toggle checkbox settings on off',
   Tag: 'chip',
   Toast: 'snackbar notification',
 }

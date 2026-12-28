@@ -2,6 +2,7 @@
 import { type ControlSize, type ControlVariant } from './variants.js'
 import { useDirection } from '@radix-ui/react-direction'
 import { Optics } from './optics.js'
+import { SliderImage } from './projection.js'
 import { forwardRef, useEffect, useRef, useState } from 'react'
 import type { ComponentPropsWithoutRef as Props, ReactNode } from 'react'
 import * as R from '@radix-ui/react-radio-group'
@@ -217,6 +218,7 @@ export const Slider = /* @__PURE__ */ forwardRef<HTMLSpanElement, SliderProps>(f
       {...props}
       ref={ref}
       className={cx('fc-slider', className)}
+      name={props.disabled ? undefined : props.name}
       data-variant={variant}
       value={value === undefined ? undefined : [value]}
       defaultValue={[defaultValue ?? props.min ?? 0]}
@@ -226,8 +228,17 @@ export const Slider = /* @__PURE__ */ forwardRef<HTMLSpanElement, SliderProps>(f
       <S.Track className="fc-rail">
         <S.Range />
       </S.Track>
-      <S.Thumb aria-label={name} aria-valuetext={valueText} className="fc-thumb">
-        {variant === 'glass' && <Optics profile="thumb" />}
+      <S.Thumb
+        aria-label={name}
+        aria-valuetext={valueText}
+        aria-disabled={props.disabled || undefined}
+        className="fc-thumb"
+      >
+        {variant === 'glass' && (
+          <Optics profile="thumb">
+            <SliderImage />
+          </Optics>
+        )}
       </S.Thumb>
     </S.Root>
   )
@@ -267,6 +278,7 @@ export const RangeSlider = /* @__PURE__ */ forwardRef<HTMLSpanElement, RangeSlid
       <S.Root
         {...rest}
         data-variant={variant}
+        name={rest.disabled ? undefined : rest.name}
         className={cx('fc-slider', className)}
         ref={ref}
         value={value}
@@ -284,10 +296,15 @@ export const RangeSlider = /* @__PURE__ */ forwardRef<HTMLSpanElement, RangeSlid
           <S.Thumb
             key={i}
             aria-label={label}
+            aria-disabled={rest.disabled || undefined}
             aria-valuetext={formatValue?.((value ?? local)[i])}
             className="fc-thumb"
           >
-            {variant === 'glass' && <Optics profile="thumb" />}
+            {variant === 'glass' && (
+              <Optics profile="thumb">
+                <SliderImage />
+              </Optics>
+            )}
           </S.Thumb>
         ))}
       </S.Root>

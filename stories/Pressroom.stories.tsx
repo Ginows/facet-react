@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, screen, waitFor, within } from 'storybook/test'
 import { Pressroom } from './Pressroom'
 const meta = {
-  title: 'Start here/Pressroom',
+  title: 'Examples/Pressroom',
+  id: 'start-here-pressroom',
   component: Pressroom,
   parameters: { standalone: true, controls: { disable: true } },
   render: (_, { globals }) => (

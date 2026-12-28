@@ -360,7 +360,18 @@ textarea.fc-input {
 .fc-switch {
   justify-content: space-between;
 }
+@media (pointer: coarse) {
+  .fc-choice.fc-switch[data-size] {
+    min-height: 44px;
+  }
+}
 .fc-track {
+  --fc-travel: 22px;
+  --fc-track-inset: 9px;
+  --fc-rail-ink: var(--facet-track);
+  --fc-switch-fill: color-mix(in oklab, var(--facet-track) 19%, var(--facet-surface));
+  --fc-switch-edge: var(--facet-outline);
+  --fc-shift: 0px;
   order: 1;
   display: grid;
   align-items: center;
@@ -373,10 +384,39 @@ textarea.fc-input {
 .fc-track:before {
   content: '';
   position: absolute;
-  inset: var(--fc-track-inset, 9px) 5px;
-  background: var(--facet-track);
+  inset: var(--fc-track-inset) 5px;
+  background-color: var(--fc-switch-fill);
+  box-shadow: inset 0 0 0 1px var(--fc-switch-edge);
   border-radius: 999px;
-  transition: background-color var(--facet-move);
+  transition:
+    background-color var(--facet-move),
+    box-shadow var(--facet-move),
+    transform var(--facet-glide) var(--facet-ease);
+}
+.fc-switch-image {
+  x: 5.5px;
+  y: calc(var(--fc-track-inset) - 1.5px);
+  width: calc(100% + var(--fc-travel) - 11px);
+  height: calc(100% - var(--fc-track-inset) * 2 + 3px);
+  fill: var(--fc-switch-fill);
+  stroke: var(--fc-switch-edge);
+  transform: translateX(calc(-1 * var(--fc-shift)));
+  transition:
+    fill var(--facet-move),
+    stroke var(--facet-move),
+    transform var(--facet-glide) var(--facet-ease);
+}
+.fc-track:dir(rtl) .fc-switch-image {
+  x: calc(5.5px - var(--fc-travel));
+}
+.fc-native:checked + .fc-track {
+  --fc-switch-fill: var(--facet-accent);
+  --fc-switch-edge: var(--facet-accent);
+  --fc-rail-ink: var(--facet-accent);
+  --fc-shift: var(--fc-travel);
+}
+.fc-native:checked + .fc-track:dir(rtl) {
+  --fc-shift: calc(-1 * var(--fc-travel));
 }
 .fc-track > span,
 .fc-thumb {
@@ -398,14 +438,12 @@ textarea.fc-input {
 .fc-thumb:not([data-disabled]):active {
   scale: 1.07 0.97;
 }
-.fc-native:checked + .fc-track:before {
-  background: var(--facet-accent);
-}
-.fc-native:checked + .fc-track > span {
-  transform: translateX(var(--fc-travel, 22px));
-}
-.fc-native:checked + .fc-track:dir(rtl) > span {
-  transform: translateX(calc(-1 * var(--fc-travel, 22px)));
+.fc-track > span {
+  transform: translateX(var(--fc-shift));
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--fc-rail-ink) 32%, transparent),
+    0 2px 4px #082c3930,
+    0 4px 8px -3px #00233245;
 }
 .fc-slider {
   position: relative;
@@ -421,13 +459,14 @@ textarea.fc-input {
   position: relative;
   flex: 1;
   background: var(--facet-track);
-  height: 5px;
+  height: 3px;
   border-radius: 5px;
 }
 .fc-rail span {
   background: var(--facet-accent);
   position: absolute;
-  height: 100%;
+  top: -1px;
+  height: 5px;
   border-radius: inherit;
 }
 .fc-thumb {
@@ -435,8 +474,18 @@ textarea.fc-input {
   height: 26px;
   cursor: grab;
 }
-.fc-thumb:active {
+.fc-thumb:not([data-disabled]):active {
   cursor: grabbing;
+}
+.fc-slider[data-disabled],
+.fc-thumb[data-disabled] {
+  cursor: not-allowed;
+  touch-action: auto;
+}
+@media (pointer: coarse) {
+  .fc-slider {
+    min-height: 44px;
+  }
 }
 
 .fc-segments {
@@ -780,6 +829,7 @@ textarea.fc-input {
   .fc-check svg,
   .fc-input,
   .fc-track:before,
+  .fc-switch-image,
   .fc-track > span,
   .fc-thumb {
     transition: none;

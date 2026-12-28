@@ -36,10 +36,14 @@ export interface MultiSelectProps extends Options, Controlled<string[]> {
 
 function Results({
   choices,
+  labelId,
+  ariaLabel,
   empty,
   variant,
 }: {
   variant: SurfaceVariant
+  labelId?: string
+  ariaLabel?: string
   choices: Map<string, SearchOption>
   empty: ReactNode
 }) {
@@ -49,7 +53,7 @@ function Results({
       <C.Positioner {...theme} className="fc-search-position" sideOffset={6} collisionPadding={10}>
         <C.Popup data-variant={variant} className="fc-type fc-search-popup">
           <C.Empty className="fc-search-empty">{empty}</C.Empty>
-          <C.List>
+          <C.List aria-labelledby={ariaLabel ? undefined : labelId} aria-label={ariaLabel}>
             {(key: string) => (
               <C.Item
                 key={key}
@@ -103,7 +107,7 @@ export const Combobox = /* @__PURE__ */ forwardRef<HTMLInputElement, ComboboxPro
     ref,
   ) {
     const reset = useResetKey(ref, value !== undefined)
-    const { wrap, inputProps } = useField(field)
+    const { wrap, inputProps, labelId } = useField(field)
     const data = catalog(options)
     return wrap(
       <C.Root<string>
@@ -133,7 +137,13 @@ export const Combobox = /* @__PURE__ */ forwardRef<HTMLInputElement, ComboboxPro
             <Glyph path="m6 9 6 6 6-6" />
           </C.Trigger>
         </C.InputGroup>
-        <Results variant={popupVariant} choices={data.choices} empty={empty} />
+        <Results
+          labelId={labelId}
+          ariaLabel={ariaLabel}
+          variant={popupVariant}
+          choices={data.choices}
+          empty={empty}
+        />
       </C.Root>,
     )
   },
@@ -164,7 +174,7 @@ export const MultiSelect = /* @__PURE__ */ forwardRef<HTMLInputElement, MultiSel
     ref,
   ) {
     const reset = useResetKey(ref, value !== undefined)
-    const { wrap, inputProps } = useField(field)
+    const { wrap, inputProps, labelId } = useField(field)
     const data = catalog(options)
     return wrap(
       <C.Root<string, true>
@@ -214,7 +224,13 @@ export const MultiSelect = /* @__PURE__ */ forwardRef<HTMLInputElement, MultiSel
             <Glyph path="m6 9 6 6 6-6" />
           </C.Trigger>
         </C.Chips>
-        <Results variant={popupVariant} choices={data.choices} empty={empty} />
+        <Results
+          labelId={labelId}
+          ariaLabel={ariaLabel}
+          variant={popupVariant}
+          choices={data.choices}
+          empty={empty}
+        />
       </C.Root>,
     )
   },
@@ -247,7 +263,7 @@ export const Autocomplete = /* @__PURE__ */ forwardRef<HTMLInputElement, Autocom
     ref,
   ) {
     const reset = useResetKey(ref, value !== undefined)
-    const { wrap, inputProps } = useField(field)
+    const { wrap, inputProps, labelId } = useField(field)
     const theme = usePortalTheme()
     return wrap(
       <A.Root<string>
@@ -278,7 +294,7 @@ export const Autocomplete = /* @__PURE__ */ forwardRef<HTMLInputElement, Autocom
           >
             <A.Popup data-variant={popupVariant} className="fc-type fc-search-popup">
               <A.Empty className="fc-search-empty">{empty}</A.Empty>
-              <A.List>
+              <A.List aria-labelledby={ariaLabel ? undefined : labelId} aria-label={ariaLabel}>
                 {(item: string) => (
                   <A.Item key={item} value={item} className="fc-item">
                     {item}

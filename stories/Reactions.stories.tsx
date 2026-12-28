@@ -3,7 +3,8 @@ import { expect, screen, waitFor } from 'storybook/test'
 import { Reactions } from './Reactions'
 
 const meta = {
-  title: 'Start here/Reactions',
+  title: 'Examples/Reactions',
+  id: 'start-here-reactions',
   component: Reactions,
   parameters: { standalone: true, controls: { disable: true } },
   render: (_, { globals }) => (
