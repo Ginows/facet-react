@@ -108,7 +108,7 @@ jobs:
         with:
           name: facet-release
           path: release
-      - name: Publish with npm trusted publishing and verify the registry
+      - name: Publish with npm trusted publishing and verify a fresh download
         env:
           VERSION: ${{ needs.package.outputs.version }}
           CHANNEL: ${{ needs.package.outputs.channel }}
@@ -125,16 +125,26 @@ jobs:
             200) echo "This version exists. Checking its integrity before continuing." ;;
             *) echo "Unexpected npm response $status"; exit 1 ;;
           esac
+          # npm can expose the version and checksum before the tarball is available.
+          # Use a separate cache so publishing cannot satisfy the download check.
+          download=$(mktemp -d)
           for attempt in {1..24}; do
             delay=$((attempt < 5 ? 2 ** attempt : 30))
             sleep "$delay"
-            actual=$(npm view "$spec" dist.integrity --fetch-retries=1 --prefer-online --registry="$registry" || true)
-            if [ "$actual" = "$DIGEST" ]; then
-              echo "Verified $spec against the build artifact." >> "$GITHUB_STEP_SUMMARY"
-              exit 0
+            actual=$(npm view "$spec" dist.integrity --fetch-retries=0 --fetch-timeout=15000 --prefer-online --registry="$registry" || true)
+            if [ -z "$actual" ]; then continue; fi
+            if [ "$actual" != "$DIGEST" ]; then
+              echo "Registry checksum differs from the tested build for $spec" >&2
+              exit 1
             fi
+            npm pack "$spec" --ignore-scripts --silent --registry="$registry" \
+              --cache "$download/cache" --pack-destination "$download" \
+              --fetch-retries=0 --fetch-timeout=15000 --prefer-online || continue
+            cmp "$file" "$download/$(basename "$file")"
+            echo "Downloaded $spec from npm and verified it against the build artifact." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           done
-          echo "Registry integrity verification failed for $spec"
+          echo "Timed out waiting for $spec to be downloadable from npm." >&2
           exit 1
 
   assets:
