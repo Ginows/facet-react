@@ -87,12 +87,6 @@
     0 0 4px var(--facet-surface),
     0 0 12px var(--facet-surface);
 }
-.ov-art .fc-art::before {
-  opacity: 0.72;
-}
-.ov-art .fc-optics .fc-art::before {
-  opacity: 0.48;
-}
 .facet-overview .ov-row {
   justify-content: space-between;
   margin-bottom: 12px;

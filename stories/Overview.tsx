@@ -9,7 +9,11 @@ import './overview.css'
 const count = Object.values(catalog).flat().length
 const names = Object.keys(palettes) as (keyof typeof palettes)[]
 
-const images = names.map((name) => `url("${printUrl(coast(name))}") center / cover`)
+// Keep the wash in the image. An opacity layer inside a foreignObject can
+// bypass the SVG filter in WebKit.
+const images = names.map(
+  (name) => `linear-gradient(#fff4, #fff4), url("${printUrl(coast(name))}") center / cover`,
+)
 
 function Guide({ id, children }: { id: string; children: string }) {
   return (
