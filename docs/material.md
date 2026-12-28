@@ -18,24 +18,29 @@ A single theme supplies the two reflected colors, accent, surface and text. A sw
 
 ### Clear controls
 
-[Optics](../src/optics.tsx) draws the lenses for buttons, toggles, selected segments, switches and sliders. Its action and selection profiles bend detail at the edge and leave a clear center. The thumb profile magnifies the narrow track through the middle and tapers back to its original width at the sides.
+[Optics](../src/optics.tsx) chooses how to render every interactive lens. Buttons, icon buttons, toggles, selected segments, switches and sliders supply the shape and the source. Browser decisions live in one place. The same [displacement calculation](../src/refraction.ts) drives SVG, WebGL and the shape of the fallback rim.
 
-On a [switch](https://ginows.github.io/facet-react/?path=/story/forms-switch--preferences), off uses a pale outlined track and on uses a filled accent. The glass thumb moves to the logical end when checked, including in right-to-left layouts. A native checkbox supplies the state to assistive technology. Keep the [switch label](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) stable. On a slider, the selected portion is thicker so its length is visible even in grayscale.
+| Source                                        | Chromium                  | WebKit               | Firefox              |
+| --------------------------------------------- | ------------------------- | -------------------- | -------------------- |
+| Ordinary page, including arbitrary animation  | SVG backdrop displacement | Live rim             | Live rim             |
+| Image or gradient supplied to a direct button | SVG projection            | SVG projection       | SVG projection       |
+| Video supplied to a direct button             | SVG backdrop displacement | WebGL when available | WebGL when available |
+| Switch track                                  | SVG projection            | CSS magnification    | SVG projection       |
+| Slider and range slider tracks                | SVG projection            | SVG projection       | SVG projection       |
 
-The [CSS material](../src/styles/material.css) concentrates tint at opposite corners. At the two inner stops of the button gradient only 2% and 1% of the respective tints remain. A thin linear reflection follows the outer perimeter. Dark angular stops in the older reflection crossed the top and bottom of wide controls. The replacement keeps shadows outside the face and leaves out the second inner outline. There is no blur across the button.
+The [button](../src/styles/material.css) has a rounded shoulder with a refractive index of 1.49. A thin reflection follows the perimeter. The middle stays clear so the label remains sharp. The selected segment slides behind the labels, including when you change direction halfway through a move.
 
-[Refraction](../src/refraction.ts) generates a pair of offsets for each point. For a button it uses a refractive index of 1.49 and a rounded edge. For a thumb it uses a convex profile sampled at three times the resolution of the small control. The SVG filter smooths the tiny track silhouette after sampling. A small offscreen 2D canvas encodes offsets for both profiles. It never reads pixels from the page.
+A [switch](https://ginows.github.io/facet-react/?path=/story/forms-switch--preferences) has a pale outlined track when off and a filled accent when on. The thumb moves to the logical end in both reading directions. A native checkbox supplies the state to assistive technology. Keep the [switch label](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) stable.
 
-Two sources can feed that filter.
+Switches and sliders magnify a decorative copy of their own rail. A convex map sampled at three times the control resolution bends the rail and an SVG filter smooths the edge. The slider bends less along the value axis so the fill endpoint stays close to the actual value. [Projection](../src/projection.tsx) follows the measured range, including inverted and overlapping thumbs.
 
-- On an ordinary layout, the browser supplies the live backdrop if it supports SVG displacement in `backdrop-filter`.
-- For a track or a supplied image, [projection](../src/projection.tsx) positions the matching decorative layer inside a clipped SVG. A switch moves that layer opposite its thumb. Sliders follow the measured range. [GlassBackground](https://ginows.github.io/facet-react/?path=/docs/start-here-glass-and-refraction--docs) supplies the same CSS image or gradient to the surface and its direct glass buttons. Text and controls stay outside the filter.
+On iPhone Safari the filtered switch rail could hold the old color until the thumb stopped. For that case alone, Optics clips a taller CSS rail inside the thumb. Its movement cancels the thumb's travel and its fill changes with the original rail. It needs no image decode, observer or frame loop.
 
-One resize observer per library instance measures the lenses. A bounded cache holds 32 combinations of width, height, corner radius and lens shape. Hidden lenses release their filter markup. Controls wider than 1,600 or taller than 160 CSS pixels keep the CSS treatment. Pointer shading updates only while the mouse moves, at most once per animation frame.
+One resize observer measures the lenses. A cache holds 32 maps by size, radius and profile. Facet decodes each map before use and gives the filter a new ID when the map changes. This avoids stale WebKit output. Hidden lenses release their filter markup. Controls wider than 1,600 or taller than 160 CSS pixels keep the CSS treatment. Pointer shading updates only while the mouse moves.
 
 ### Floating surfaces
 
-[Panels](../src/styles/panels.css) share a background, rim and shadow rules. The reading surface starts opaque. Where supported, a 15px backdrop blur softens the details behind the text. The base keeps 85% of the surface ink in light mode and 87% in dark mode. Reflections sit near the corners. Muted text moves a little toward the main text color on this surface.
+[Panels](../src/styles/panels.css) have a thin neutral edge and one broad highlight along the top. The highlight mixes both brand tints at 9% opacity. The brighter paired corner reflections are reserved for controls. The reading surface starts opaque. Where supported, a 15px backdrop blur softens the details behind the text. The base keeps 85% of the surface ink in light mode and 87% in dark mode. Muted text moves a little toward the main text color on this surface.
 
 Menus, pickers, popovers, hover cards, small confirmations and toasts use this finish by default. Larger overlays and toolbars opt in. Set `popupVariant` on `Autocomplete`, `Combobox`, `DatePicker`, `ListSelect` and `MultiSelect`. The native `Select` uses the system menu. On a carousel, `inline` leaves the slide completely visible while `glass` and `solid` float the controls over the bottom of the slide.
 
@@ -47,15 +52,21 @@ A backdrop filter can create a containing block for fixed descendants. Keep app-
 
 Keep the reaction's action name stable. The optional count is a separate accessible description, and the button's hit area spans the number. The component never increments or stores an application's totals. [The WAI button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) explains pressed state and keyboard behavior.
 
-## Browser behavior and the WebGL decision
+## Live backdrops and supplied media
 
-In our live backdrop test, Chromium displaced details near a glass edge. WebKit and Firefox retained the CSS reflections and transparent center. [WebKit tracks this limitation](https://bugs.webkit.org/show_bug.cgi?id=245510). A browser may accept the CSS syntax without applying displacement.
+Chromium displaced the live page in our stripe test. [WebKit](https://bugs.webkit.org/show_bug.cgi?id=245510) and [Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1972363) can accept the same CSS syntax without displacing pixels. For those engines, Optics uses the displacement magnitude as a mask for a tinted rim with native backdrop blur where available. The original page remains visible through the clear center. This fallback does not bend arbitrary HTML.
 
-The projected version bends a known source in all three engines. We also tested Safari on iPhone 17 simulators running iOS 26.5 and 27.3. Open [Postcard](https://ginows.github.io/facet-react/?path=/story/examples-postcard--coastline&panel=false) to move the sun, change the palette and see the tide lines bend inside the button. Use regular CSS backgrounds such as centered cover images and gradients. Keep the controls directly inside the background. Live video, independently animated layers and arbitrary foreground content are outside the projection. A policy that blocks data URLs for images can prevent the displacement map from loading. Test your own embedded browsers and security policy.
+For full refraction, give [GlassBackground](https://ginows.github.io/facet-react/?path=/docs/surfaces-glassbackground--docs) a CSS background or a decorative video and put a glass button, icon button or toggle directly inside. [Postcard](https://ginows.github.io/facet-react/?path=/story/examples-postcard--coastline&panel=false) shows CSS artwork. [Glass over video](https://ginows.github.io/facet-react/?path=/story/start-here-material--glass-over-video&panel=false) lets you pause the clip and compare a frame with and without a lens.
 
-A shader is a good fit when an app already owns the scene behind the glass. General React components have no such guarantee. For example, [liquidGL](https://github.com/naughtyduk/liquidGL) builds a snapshot of the background. [Chrome's HTML-in-canvas path](https://developer.chrome.com/docs/web-platform/html-in-canvas/webgl) uploads a prepared DOM subtree as a texture. Both approaches require a source for the pixels and coordination when that source changes. Facet keeps DOM content in the regular document flow and needs no GPU context, page capture, texture refresh or extra app provider. [Kube's refraction study](https://kube.io/blog/liquid-glass-css-svg/) illustrates the displacement technique.
+The [video renderer](../src/video.ts) loads only when a supplied video needs it. A single WebGL2 context per video uploads each presented frame and shares it between the lenses. The shader uses the SVG map's red and green offsets and leaves the center to the video. Facet uses centered cover sizing. Keep the source free of independent CSS transforms and filters. For a remote video, use `crossOrigin="anonymous"` with a server that permits it. Missing WebGL2, denied texture access and context loss fall back to the live rim. If a site blocks data URLs for images, the controls keep their CSS lighting.
 
-The selected segment moves a single lens. Its reflection passes over labels in transit and returns behind them at rest. Buttons stay in place on hover. The switch moves its thumb over a 10, 14 or 16px rail depending on size. Reduced motion removes travel time and pointer tracking. Where the browser reports increased contrast, reduced transparency or forced colors, controls and panels use solid surfaces and symbols lose their reflections.
+### Implementation references
+
+- [Aave Labs](https://aave.com/design/building-glass-for-the-web) demonstrates separate track and video sources, a gentler slider bend, readable selection labels and fresh SVG filter IDs.
+- [Liquid Glass for the Web](https://github.com/gentpan/liquidglass) documents cross-engine rendering, including decoding maps before use. [Liquid Glass JS](https://github.com/Amir-Abushanab/liquid-glass-js) also separates known sources from ordinary backdrops.
+- [Kube's refraction study](https://kube.io/blog/liquid-glass-css-svg/) explains how surface shape affects displacement. [liquidGL](https://github.com/naughtyduk/liquidGL) takes a different approach with page capture. Facet only uses pixels that the browser supplies or the app explicitly places in the background.
+
+Reduced motion removes travel time and pointer tracking. Where the browser reports increased contrast, reduced transparency or forced colors, controls and panels use solid surfaces and symbols lose their reflections.
 
 ## Color and verification
 
@@ -71,20 +82,24 @@ node tests/glass.mjs
 node tests/refraction.mjs chromium
 node tests/refraction.mjs webkit
 node tests/refraction.mjs firefox
+npm run build-storybook
+node tests/video.mjs chromium
+node tests/video.mjs webkit
+node tests/video.mjs firefox
 ```
 
 The [material test](../tests/material.mjs) hides the probe text and measures the pixels behind each label. It samples 1,344 rectangles across five built-in palettes and two custom brands, light and dark modes, and multiple backgrounds. Panel tests use both black and white backdrops. The thresholds are 4.5:1 for ordinary text and 3:1 for outline and track tokens. A separate check catches dark marks at the center of the two long button edges on Lagoon.
 
-| Measured on 0.5.0                                  | Chromium |  WebKit |
+| Measured locally                                   | Chromium |  WebKit |
 | -------------------------------------------------- | -------: | ------: |
 | Central stripe contrast retained in the button     |    99.5% |   98.6% |
-| Changed edge pixels on a live backdrop             |    32.7% |      0% |
+| Changed edge pixels on a live backdrop             |    32.7% |    8.1% |
 | Changed edge pixels with GlassBackground           |    28.7% |   26.0% |
 | Changed center pixels with GlassBackground         |       0% |      0% |
-| Changed pixels on a medium glass switch thumb      |    35.3% |   32.1% |
+| Changed pixels on a medium glass switch thumb      |    35.3% |   26.1% |
 | Lowest sampled Lagoon button label contrast, light |  11.21:1 | 11.18:1 |
 | Lowest sampled Lagoon button label contrast, dark  |   6.38:1 |  6.28:1 |
 
-The live backdrop test compares the green-channel range in a 52px center strip against a reference pattern. At the edge it counts channel differences greater than 32 out of 255 with only the filter turned off. The [projected image test](../tests/refraction.mjs) measures changes over 32 in the red channel using a diagonal stripe pattern on a 52px-high button and an accent track under a 28px switch thumb. The fixtures differ, so use each row to compare engines. These are sample measurements from Playwright on macOS, at one device pixel per CSS pixel. The test also checks clipping, resize alignment and keyboard operation. The [interaction checks](../tests/glass.mjs) verify geometry, map reuse after remounting, rating previews and changes to accessibility preferences.
+The live backdrop test compares the green-channel range in a 52px center strip against a reference pattern. At the edge it counts channel differences greater than 32 out of 255 with only the optical pass turned off. This measures a shaped rim on WebKit and displacement on Chromium. The [refraction test](../tests/refraction.mjs) measures changes over 32 in the red channel. It disables the SVG filter on a striped 52px-high button and disables magnification under a 28px switch thumb. During a toggle it also compares the color above the real rail with the center of the thumb at 20%, 50% and 80% of travel. The fixtures differ, so use each row to compare engines. These are sample measurements from Playwright on macOS, at one device pixel per CSS pixel. The test also checks clipping, resize alignment and keyboard operation. The [interaction checks](../tests/glass.mjs) verify geometry, map reuse after remounting, rating previews and changes to accessibility preferences.
 
 These measurements cover specific sizes, states and backgrounds. Check actual app content, typefaces and custom brands against [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).

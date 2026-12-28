@@ -1,14 +1,8 @@
 # Facet for React
 
-98 React components for everyday apps, from a glass button to a filterable gallery and a sortable table. Use the pieces individually, compose responsive layouts, and bring your own brand colors and fonts.
+Facet is a library of [98 React components](#component-map) for building forms, navigation, data tables and responsive layouts. Mix solid and glass finishes in the same layout. Set brand colors, fonts and light or dark mode with a shared theme.
 
 [Read the guides](https://ginows.github.io/facet-react/) · [Try the playground](https://ginows.github.io/facet-react/?path=/story/start-here-playground--showcase&panel=false) · [Search all components](https://ginows.github.io/facet-react/?path=/story/start-here-catalog--all-components&panel=false) · [Try variants](https://ginows.github.io/facet-react/?path=/story/start-here-variants--try-variants&panel=false) · [Download the offline playground](https://github.com/Ginows/facet-react/releases/latest/download/Facet-Playground.html)
-
-[![Pressroom, a working example built with Facet. Six original screen prints in a responsive gallery.](https://raw.githubusercontent.com/Ginows/facet-react/v0.5.0/docs/playground.png)](https://ginows.github.io/facet-react/?path=/story/start-here-pressroom--studio&panel=false)
-
-[Open Pressroom](https://ginows.github.io/facet-react/?path=/story/start-here-pressroom--studio&panel=false) to remix the artwork, download an SVG and manage a print queue. [Compare glass on light and dark surfaces](https://ginows.github.io/facet-react/?path=/story/start-here-material--glass-and-color&panel=false), [try the cover vote](https://ginows.github.io/facet-react/?path=/story/start-here-reactions--cover-vote&panel=false) or [edit a brand](https://ginows.github.io/facet-react/?path=/story/start-here-playground--branding&panel=false).
-
-**Upgrading from 0.2** · Lagoon is now the default. Use `<Theme brand={palettes.Iris}>` for the previous violet palette. The [brand guide](#brand-colors-and-fonts) shows how to configure fonts and accent colors.
 
 ## Try it in an app
 
@@ -72,7 +66,7 @@ export function AccessForm() {
 }
 ```
 
-For a native form submission, supply `action` and `method` without `onValues`. Native inputs, switches and checkboxes use `onChange`. Selection controls use `value` and `onValueChange`. The [Pressroom source](https://github.com/Ginows/facet-react/blob/main/stories/Pressroom.tsx) shows an app that combines forms, a gallery, drawers and a sortable queue.
+For a native form submission, supply `action` and `method` without `onValues`. Native inputs, switches and checkboxes use `onChange`. Selection controls use `value` and `onValueChange`.
 
 ## Choosing a variant
 
@@ -176,6 +170,10 @@ Spans clamp to the available explicit tracks. Use `span="full"` to cross the gri
 | Typography   | Heading, Kbd, Link, Text                                                                                                                                                                                                                                                                             |
 
 The six supporting exports are `Theme`, `palettes`, `DialogClose`, `PopoverClose`, `ToastProvider` and `useToast`. Supply one focusable trigger that accepts a ref and DOM props. Give icon actions a meaningful accessible name. Use one toast provider per notification area.
+
+## Examples
+
+[Pressroom](https://ginows.github.io/facet-react/?path=/story/start-here-pressroom--studio&panel=false) · [Postcard](https://ginows.github.io/facet-react/?path=/story/examples-postcard--coastline&panel=false) · [Cover vote](https://ginows.github.io/facet-react/?path=/story/start-here-reactions--cover-vote&panel=false) · [Glass and color](https://ginows.github.io/facet-react/?path=/story/start-here-material--glass-and-color&panel=false) · [Brand editor](https://ginows.github.io/facet-react/?path=/story/start-here-playground--branding&panel=false)
 
 ## Brand colors and fonts
 
@@ -333,7 +331,7 @@ export function PrintCover() {
 }
 ```
 
-On other surfaces, browsers that support SVG backdrop filters can bend the page behind a button. Safari and Firefox retain the transparent center, rim and tint in that case. Use `variant="solid"` when a busy background competes with the label. The [material notes](https://github.com/Ginows/facet-react/blob/main/docs/material.md) cover browser limits and contrast measurements.
+For [glass over video](https://ginows.github.io/facet-react/?path=/story/start-here-material--glass-over-video&panel=false), pass a decorative `<video>` as the `background` prop. Direct glass buttons can refract the playing footage. On an ordinary page, Chromium can bend the live backdrop. Safari and Firefox use a soft rim around a clear center. Use `variant="solid"` when a busy background competes with the label. The [material notes](https://github.com/Ginows/facet-react/blob/main/docs/material.md) cover browser limits and contrast measurements.
 
 ## Develop the library
 
@@ -358,7 +356,8 @@ In [the local Storybook](http://localhost:6006), open **Start here → Overview*
 | `npm run build-storybook`   | Build the static reference into storybook-static                                                 |
 | `npm run preview:build`     | Build the self-contained preview.html                                                            |
 | `node tests/glass.mjs`      | Check switch geometry, shared lens caching and accessibility preferences in Chromium             |
-| `node tests/refraction.mjs` | Measure rendered refraction and alignment. Pass `webkit` or `firefox` to change engines          |
+| `node tests/refraction.mjs` | Check refraction, switch motion and alignment. Pass `webkit` or `firefox` to change engines      |
+| `node tests/video.mjs`      | Check video in the built Storybook. Pass `webkit` or `firefox` to change engines                 |
 | `node tests/variants.mjs`   | Check shared variant links and rendered guide tables in the built Storybook                      |
 | `node tests/playground.mjs` | Test the built offline file with the network disconnected                                        |
 | `npm pack`                  | Rebuild and create the installable tarball                                                       |

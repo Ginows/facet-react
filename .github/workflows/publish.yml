@@ -68,6 +68,7 @@ jobs:
           for engine in chromium firefox webkit; do
             node tests/material.mjs "$engine"
             node tests/refraction.mjs "$engine"
+            node tests/video.mjs "$engine"
             node tests/playground.mjs "$engine"
           done
       - name: Save the tested Storybook for Pages

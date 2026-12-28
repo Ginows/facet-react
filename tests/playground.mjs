@@ -38,10 +38,10 @@ try {
   const palette = page.getByLabel('Palette', { exact: true })
   assert.equal(await palette.inputValue(), 'Lagoon')
   await palette.selectOption('Iris')
-  const lens = page.locator('.lab .fc-reflection').first()
+  const lens = page.locator('.lab .fc-lens').first()
   await page.getByRole('radio', { name: 'Can view' }).click()
   assert.equal(await lens.evaluate((e) => getComputedStyle(e).transitionDuration), '0s')
-  assert.equal(await lens.getAttribute('data-moving'), null)
+  assert.equal(await lens.evaluate((el) => el.getAnimations().length), 0)
 
   await visit('Pressroom', 'Print library')
   await button('New print').click()

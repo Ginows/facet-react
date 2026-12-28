@@ -187,10 +187,11 @@
   margin: auto;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mat-sample[data-slow='true'] :is(.fc-lens, .fc-reflection, .fc-track > span, .fc-switch-image) {
+  .mat-sample[data-slow='true'] :is(.fc-lens, .fc-track > span, .fc-switch-image) {
     transition-duration: 1.45s;
   }
-  .mat-sample[data-slow='true'] .fc-track:before {
+  .mat-sample[data-slow='true'] .fc-track:before,
+  .mat-sample[data-slow='true'] .fc-switch-fallback::before {
     transition-duration: 1.45s;
   }
 }

@@ -1,11 +1,26 @@
-export type MapData = { width: number; height: number; image: string }
+type Renderer = 'project' | 'backdrop' | 'rim' | 'video'
+export type MapData = {
+  width: number
+  height: number
+  image: HTMLImageElement
+  ready: Promise<boolean>
+  revision: number
+}
+let revision = 0
 let offsets: number[] | undefined
 const maps = new Map<string, MapData>()
 
 // Only encode offsets, never screen pixels. Both rendering paths reuse these maps.
 // Use a smooth shoulder all the way to zero so the lip has no internal seam.
-function displacement(w: number, h: number, radius: number, thumb: boolean): MapData | undefined {
-  const key = [w, h, radius, thumb].join(':')
+function displacement(
+  w: number,
+  h: number,
+  radius: number,
+  profile: string | undefined,
+  rimOnly: boolean,
+): MapData | undefined {
+  const thumb = profile === 'slider' || profile === 'switch'
+  const key = [w, h, radius, thumb ? profile : 'edge', rimOnly].join(':')
   const cached = maps.get(key)
   if (cached) {
     // Recency matters for repeating rows in long, resizable lists.
@@ -32,9 +47,11 @@ function displacement(w: number, h: number, radius: number, thumb: boolean): Map
   })
   const paint = (x: number, y: number, dx: number, dy: number) => {
     const i = 4 * (y * width + x)
-    field.data[i] = 128 + dx
-    field.data[i + 1] = 128 + dy
-    field.data[i + 3] = 255
+    field.data[i] = rimOnly ? 0 : 128 + dx
+    field.data[i + 1] = rimOnly ? 0 : 128 + dy
+    // When the compositor cannot displace a live backdrop, use the same
+    // optical shoulder as an alpha mask. The flat center stays untouched.
+    field.data[i + 3] = rimOnly ? 5 * Math.sqrt(dx * dx + dy * dy) : 255
   }
   for (let y = 0; y < height / 2; y++) {
     for (let x = 0; x < width / 2; x++) {
@@ -44,7 +61,9 @@ function displacement(w: number, h: number, radius: number, thumb: boolean): Map
         // rejoins the unfiltered line at the two sides without a seam.
         const u = 1 - (2 * x + 1) / width,
           v = 1 - (2 * y + 1) / height
-        dx = 64 * u * (1 - u ** 12)
+        // Preserve the fill endpoint on a slider. Most of the magnification
+        // belongs across the narrow rail, not along its value axis.
+        dx = (profile === 'slider' ? 20 : 64) * u * (1 - u ** 12)
         dy = 64 * v * (1 - u ** 6) * (1 - v ** 12)
       } else {
         const u = r - x - 0.5,
@@ -65,7 +84,15 @@ function displacement(w: number, h: number, radius: number, thumb: boolean): Map
     }
   }
   ctx.putImageData(field, 0, 0)
-  const map = { width: w, height: h, image: canvas.toDataURL() }
+  // Decode once before installing feImage. WebKit can cache an empty
+  // result when the filter runs before its displacement image is available.
+  const image = new Image()
+  image.src = canvas.toDataURL()
+  const ready = image.decode().then(
+    () => true,
+    () => false,
+  )
+  const map = { width: w, height: h, image, ready, revision: ++revision }
   if (maps.size >= 32) maps.delete(maps.keys().next().value!)
   maps.set(key, map)
   return map
@@ -97,14 +124,20 @@ export function observeSize(element: Element, listener: Resize) {
   }
 }
 
-export function observeLens(layer: HTMLElement, update: (map?: MapData) => void, project: boolean) {
+export function observeLens(
+  layer: HTMLElement,
+  update: (map?: MapData) => void,
+  renderer: Renderer,
+) {
   if (
     typeof ResizeObserver === 'undefined' ||
     typeof CSS === 'undefined' ||
-    !CSS.supports(project ? 'filter' : 'backdrop-filter', 'url("#glass")')
+    (renderer === 'project' && !CSS.supports('filter', 'url("#glass")'))
   )
     return
-  return observeSize(layer, (contentRect) => {
+  let pending: MapData | undefined
+  const stop = observeSize(layer, (contentRect) => {
+    pending = undefined
     const width = Math.round(contentRect.width)
     const height = Math.round(contentRect.height)
     if (!width || !height || width > 1600 || height > 160) {
@@ -113,6 +146,16 @@ export function observeLens(layer: HTMLElement, update: (map?: MapData) => void,
     }
     const corner = getComputedStyle(layer).borderTopLeftRadius
     const r = parseFloat(corner) * (corner.endsWith('%') ? Math.min(width, height) / 100 : 1)
-    update(r > 0 ? displacement(width, height, r, layer.dataset.profile === 'thumb') : undefined)
+    const map =
+      r > 0 ? displacement(width, height, r, layer.dataset.profile, renderer === 'rim') : undefined
+    if (!map) return update()
+    pending = map
+    void map.ready.then((ok) => {
+      if (pending === map) update(ok ? map : undefined)
+    })
   })
+  return () => {
+    pending = undefined
+    stop()
+  }
 }

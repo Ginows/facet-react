@@ -1,5 +1,5 @@
-/* A translucent reading surface. The two colored reflections sit outside
-   the text column. The base stays opaque where backdrop blur is unavailable. */
+/* Keep the bright paired corners on controls. Reading surfaces get a broad
+   wash of color along the top and stay opaque without backdrop blur. */
 @media (forced-colors: none) and (prefers-contrast: no-preference) {
   .fc-backdrop[data-variant='blur'] {
     background-image: var(--facet-glass);
@@ -22,37 +22,20 @@
     --fc-panel-depth: var(--facet-depth);
     --fc-paper: var(--facet-surface);
     --facet-muted: color-mix(in oklab, var(--fc-muted-ink) 76%, var(--facet-text));
-    --fc-reflection-a: color-mix(
-      in oklab,
-      var(--facet-tint-start) var(--fc-panel-tint),
-      transparent
-    );
-    --fc-reflection-b: color-mix(in oklab, var(--facet-tint-end) var(--fc-panel-tint), transparent);
+    --fc-panel-tint: color-mix(in oklab, var(--facet-tint-start), var(--facet-tint-end));
     color: var(--facet-text);
     background-color: var(--fc-paper);
     background-image:
-      radial-gradient(ellipse 42% 6px at 17% 100%, var(--fc-reflection-a), transparent),
-      radial-gradient(ellipse 35% 5px at 87% 0, var(--fc-reflection-b), transparent),
       radial-gradient(
-        ellipse 165px 158px at -8px calc(100% + 17px),
-        var(--fc-reflection-a),
-        transparent 82%
+        ellipse 120% 75% at 50% 0,
+        color-mix(in oklab, var(--fc-panel-tint) 9%, transparent),
+        transparent
       ),
-      radial-gradient(
-        ellipse 142px 132px at calc(100% + 10px) -11px,
-        var(--fc-reflection-b),
-        transparent 79%
-      ),
-      linear-gradient(
-        124deg,
-        color-mix(in oklab, var(--facet-surface) 40%, transparent),
-        transparent 45%
-      );
-    border-color: color-mix(in oklab, var(--facet-accent) 14%, var(--fc-glass-light));
+      linear-gradient(color-mix(in oklab, var(--facet-surface) 25%, transparent), transparent 55%);
+    border-color: color-mix(in oklab, var(--facet-line) 85%, transparent);
     box-shadow:
-      inset 0 1px 1.5px var(--fc-glass-light),
-      inset 0 -1px 1px var(--fc-glass-light),
-      0 0 0 1px color-mix(in oklab, var(--facet-accent) 12%, transparent),
+      inset 0 1px 0 var(--fc-glass-light),
+      0 0 0 1px color-mix(in oklab, var(--facet-line) 60%, transparent),
       var(--fc-panel-depth);
     @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
       --fc-paper: color-mix(in srgb, var(--facet-surface) var(--fc-panel-opacity), transparent);

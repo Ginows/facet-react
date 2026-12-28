@@ -115,13 +115,7 @@ export const Switch = /* @__PURE__ */ forwardRef<HTMLInputElement, SwitchProps>(
         className={cx('fc-native', className)}
       />
       <span aria-hidden className="fc-track">
-        <span>
-          {variant === 'glass' && (
-            <Optics profile="thumb">
-              <rect className="fc-switch-image" rx="50%" ry="50%" />
-            </Optics>
-          )}
-        </span>
+        <span>{variant === 'glass' && <Optics profile="switch" />}</span>
       </span>
       {label}
     </label>

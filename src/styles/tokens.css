@@ -24,7 +24,6 @@
   --fc-rim-opacity: 0.95;
   --fc-glass-light: #fff9;
   --fc-panel-opacity: 85%;
-  --fc-panel-tint: 19%;
   --facet-tap: #142a3b09;
   --facet-scheme: light;
 }
@@ -51,7 +50,6 @@
   --fc-rim-opacity: 0.37;
   --fc-glass-light: #fff3;
   --fc-panel-opacity: 87%;
-  --fc-panel-tint: 13%;
   --facet-tap: #ffffff0b;
   --facet-scheme: dark;
 }
@@ -79,7 +77,6 @@
     --fc-rim-opacity: 0.37;
     --fc-glass-light: #fff3;
     --fc-panel-opacity: 87%;
-    --fc-panel-tint: 13%;
     --facet-tap: #ffffff0b;
     --facet-scheme: dark;
   }

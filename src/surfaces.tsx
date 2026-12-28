@@ -1,7 +1,12 @@
 import { type ControlSize, type StatusVariant } from './variants.js'
 import { Optics } from './optics.js'
 import { forwardRef } from 'react'
-import type { ComponentPropsWithoutRef as Props, ReactNode, CSSProperties } from 'react'
+import type {
+  ComponentPropsWithoutRef as Props,
+  ReactElement,
+  ReactNode,
+  CSSProperties,
+} from 'react'
 import { cx } from './internal.js'
 
 export interface ButtonProps extends Props<'button'> {
@@ -62,20 +67,23 @@ export function Spinner({ className, ...rest }: Props<'span'>) {
   )
 }
 export interface GlassBackgroundProps extends Props<'div'> {
-  /** CSS background shorthand, such as a gradient or url(...) center / cover. */
-  background: string
+  /** CSS background shorthand or a decorative, centered cover video. */
+  background: string | ReactElement<Props<'video'>, 'video'>
 }
 /** Give glass buttons a background they can refract directly on Safari and Firefox. */
 export const GlassBackground = /* @__PURE__ */ forwardRef<HTMLDivElement, GlassBackgroundProps>(
   function GlassBackground({ background, children, className, style, ...rest }, ref) {
+    const art = typeof background === 'string'
     return (
       <div
         {...rest}
         ref={ref}
         className={cx('fc-glass-background', className)}
-        style={{ ...style, '--fc-art': background } as CSSProperties}
+        style={art ? ({ ...style, '--fc-art': background } as CSSProperties) : style}
       >
-        <span className="fc-art" aria-hidden="true" />
+        <span className="fc-art" aria-hidden="true">
+          {art ? null : background}
+        </span>
         {children}
       </div>
     )

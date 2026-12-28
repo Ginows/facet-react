@@ -2,8 +2,7 @@
 import { type ControlSize, type ControlVariant } from './variants.js'
 import { useDirection } from '@radix-ui/react-direction'
 import { Optics } from './optics.js'
-import { SliderImage } from './projection.js'
-import { forwardRef, useEffect, useRef, useState } from 'react'
+import { forwardRef, useState } from 'react'
 import type { ComponentPropsWithoutRef as Props, ReactNode } from 'react'
 import * as R from '@radix-ui/react-radio-group'
 import * as T from '@radix-ui/react-tabs'
@@ -58,29 +57,6 @@ export const RadioGroup = /* @__PURE__ */ forwardRef<HTMLDivElement, RadioGroupP
     )
   },
 )
-// Keep stationary icons and letters above the filter. Only the traveling
-// edge should bend the selection underneath, including on quick reversals.
-function Reflection({ geometry }: { geometry: { width: string; transform: string } }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  useEffect(() => {
-    const layer = ref.current!
-    const onTransition = (event: TransitionEvent) => {
-      if (event.target !== layer || event.propertyName !== 'transform') return
-      layer.toggleAttribute('data-moving', event.type === 'transitionrun')
-    }
-    const names = ['transitionrun', 'transitionend', 'transitioncancel'] as const
-    for (const name of names) layer.addEventListener(name, onTransition)
-    return () => {
-      for (const name of names) layer.removeEventListener(name, onTransition)
-    }
-  }, [])
-  return (
-    <span ref={ref} className="fc-reflection" aria-hidden style={geometry}>
-      <Optics profile="selection" />
-    </span>
-  )
-}
-
 export interface SegmentedControlProps extends GroupProps {
   variant?: ControlVariant
 }
@@ -130,10 +106,9 @@ export const SegmentedControl = /* @__PURE__ */ forwardRef<HTMLDivElement, Segme
           }}
         >
           {index >= 0 && (
-            <>
-              <span className="fc-lens" aria-hidden style={geometry} />
-              {variant === 'glass' && <Reflection geometry={geometry} />}
-            </>
+            <span className="fc-lens" aria-hidden style={geometry}>
+              {variant === 'glass' && <Optics profile="selection" />}
+            </span>
           )}
           {options.map((o) => (
             <R.Item
@@ -234,11 +209,7 @@ export const Slider = /* @__PURE__ */ forwardRef<HTMLSpanElement, SliderProps>(f
         aria-disabled={props.disabled || undefined}
         className="fc-thumb"
       >
-        {variant === 'glass' && (
-          <Optics profile="thumb">
-            <SliderImage />
-          </Optics>
-        )}
+        {variant === 'glass' && <Optics profile="slider" />}
       </S.Thumb>
     </S.Root>
   )
@@ -300,11 +271,7 @@ export const RangeSlider = /* @__PURE__ */ forwardRef<HTMLSpanElement, RangeSlid
             aria-valuetext={formatValue?.((value ?? local)[i])}
             className="fc-thumb"
           >
-            {variant === 'glass' && (
-              <Optics profile="thumb">
-                <SliderImage />
-              </Optics>
-            )}
+            {variant === 'glass' && <Optics profile="slider" />}
           </S.Thumb>
         ))}
       </S.Root>

@@ -14,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Give direct glass buttons a CSS background they can refract on Safari, Firefox and Chromium. Use an image, a gradient or a combination. Labels remain ordinary HTML. Keep the area behind words calm and check contrast in both themes.',
+          'Give direct glass buttons an image, gradient or decorative video to refract on Safari, Firefox and Chromium. Labels remain ordinary HTML. Keep the area behind words calm and check contrast in both themes.',
       },
     },
   },

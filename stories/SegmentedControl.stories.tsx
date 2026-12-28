@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SegmentedControl } from '../src'
 
-import { expect, waitFor } from 'storybook/test'
+import { expect } from 'storybook/test'
 const meta = {
   title: 'Forms/SegmentedControl',
   component: SegmentedControl,
@@ -77,14 +77,14 @@ export const CompactIconsInteraction: Story = {
   tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, userEvent }) => {
     const next = canvas.getByRole('radio', { name: 'List' })
-    const reflection = next.parentElement!.querySelector('.fc-reflection')!
+    const reflection = next.parentElement!.querySelector('.fc-lens')!
     await expect(Number(getComputedStyle(reflection).zIndex)).toBeLessThan(
       Number(getComputedStyle(next).zIndex),
     )
     await userEvent.click(next)
     await expect(next).toBeChecked()
     await Promise.all(reflection.getAnimations().map((anim) => anim.finished))
-    await waitFor(() => expect(reflection).not.toHaveAttribute('data-moving'))
+    await expect(reflection.querySelector('.fc-optics')).toBeInTheDocument()
     await expect(Number(getComputedStyle(reflection).zIndex)).toBeLessThan(
       Number(getComputedStyle(next).zIndex),
     )

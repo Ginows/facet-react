@@ -127,7 +127,6 @@ function tokens(mode) {
  --fc-rim-opacity: ${dark ? '.37' : '.95'};
  --fc-glass-light: ${dark ? '#fff3' : '#fff9'};
  --fc-panel-opacity: ${dark ? '87%' : '85%'};
- --fc-panel-tint: ${dark ? '13%' : '19%'};
  --facet-tap: ${dark ? '#ffffff0b' : '#142a3b09'};
  --facet-scheme: ${mode};`
   )

@@ -381,10 +381,10 @@ textarea.fc-input {
   position: relative;
   border-radius: 9px;
 }
-.fc-track:before {
+.fc-track:before,
+.fc-switch-fallback::before {
   content: '';
   position: absolute;
-  inset: var(--fc-track-inset) 5px;
   background-color: var(--fc-switch-fill);
   box-shadow: inset 0 0 0 1px var(--fc-switch-edge);
   border-radius: 999px;
@@ -392,6 +392,9 @@ textarea.fc-input {
     background-color var(--facet-move),
     box-shadow var(--facet-move),
     transform var(--facet-glide) var(--facet-ease);
+}
+.fc-track:before {
+  inset: var(--fc-track-inset) 5px;
 }
 .fc-switch-image {
   x: 5.5px;
@@ -408,6 +411,20 @@ textarea.fc-input {
 }
 .fc-track:dir(rtl) .fc-switch-image {
   x: calc(5.5px - var(--fc-travel));
+}
+/* WebKit can hold the filtered rail at its old color throughout a toggle.
+   Counter the thumb motion on a taller CSS rail inside the same lens. */
+.fc-switch-fallback {
+  position: absolute;
+  inset: 9% 0;
+  overflow: hidden;
+  border-radius: 45% / 24%;
+}
+.fc-switch-fallback::before {
+  inset-block: 0;
+  inset-inline-start: 2px;
+  width: calc(100% + var(--fc-travel) - 4px);
+  transform: translateX(calc(-1 * var(--fc-shift)));
 }
 .fc-native:checked + .fc-track {
   --fc-switch-fill: var(--facet-accent);
@@ -506,26 +523,19 @@ textarea.fc-input {
   position: relative;
   isolation: isolate;
 }
-.fc-lens,
-.fc-reflection {
+/* Move one lens behind the selectable labels, including during reversals. */
+.fc-lens {
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
   border-radius: var(--facet-radius);
   transition: transform var(--facet-glide) cubic-bezier(0.24, 0.72, 0.18, 1);
   pointer-events: none;
-}
-.fc-lens {
+  z-index: 0;
   background: color-mix(in oklab, var(--facet-surface) 9%, transparent);
   box-shadow:
     0 2px 3px -1px #0e283b78,
     0 3px 8px -3px #16234238;
-}
-.fc-reflection {
-  z-index: 0;
-}
-.fc-reflection[data-moving] {
-  z-index: 2;
 }
 .fc-segment {
   z-index: 1;
@@ -822,7 +832,6 @@ textarea.fc-input {
     transition: none;
   }
   .fc-lens,
-  .fc-reflection,
   .fc-button,
   .fc-segment,
   .fc-check,
@@ -830,6 +839,7 @@ textarea.fc-input {
   .fc-input,
   .fc-track:before,
   .fc-switch-image,
+  .fc-switch-fallback::before,
   .fc-track > span,
   .fc-thumb {
     transition: none;

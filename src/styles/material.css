@@ -45,7 +45,14 @@
 .fc-art {
   background: var(--facet-surface);
 }
-.fc-art::before {
+.fc-art > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.fc-art:empty::before {
   content: '';
   background: var(--fc-art);
 }
@@ -71,6 +78,17 @@
   pointer-events: none;
   border-radius: inherit;
 }
+/* The shared displacement field masks a live backdrop when an engine
+   accepts SVG backdrop filters but does not displace their pixels. */
+.fc-optics-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  mask-size: 100% 100%;
+  background: color-mix(in oklab, var(--fc-glass-light) 44%, transparent);
+  -webkit-backdrop-filter: blur(3px) saturate(1.3);
+  backdrop-filter: blur(3px) saturate(1.3);
+}
 .fc-light {
   position: absolute;
   inset: 0;
@@ -93,6 +111,7 @@
     inset 0 1px 2px -0.5px var(--fc-glass-light),
     inset 0 -1px 1.5px -0.5px #ffffff66;
 }
+.fc-optics > canvas,
 .fc-optics > svg {
   position: absolute;
   left: 0;
@@ -146,7 +165,7 @@
 }
 
 /* Keep the edge bright enough to read over both states of a narrow rail. */
-.fc-optics[data-profile='thumb'] .fc-light {
+.fc-optics:is([data-profile='slider'], [data-profile='switch']) .fc-light {
   --fc-ink: var(--fc-rail-ink, var(--facet-accent));
   --fc-rim: linear-gradient(
     119deg,
@@ -163,8 +182,8 @@
     inset 0 -1px 2px #fff7,
     inset 0 0 6px #ffffff42;
 }
-.fc-native:not(:checked) + .fc-track .fc-switch-image {
-  stroke: color-mix(in oklab, var(--facet-track) 38%, var(--facet-surface));
+.fc-native:not(:checked) + .fc-track :is(.fc-switch-image, .fc-switch-fallback) {
+  --fc-switch-edge: color-mix(in oklab, var(--facet-track) 38%, var(--facet-surface));
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .fc-button > .fc-optics:after {

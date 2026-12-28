@@ -72,7 +72,10 @@ try {
   const png = (await page.screenshot({ fullPage: true })).toString('base64')
   // Compare only the stripe target. Syntax support alone does not mean
   // an engine actually applies an SVG filter to the backdrop.
-  await page.addStyleTag({ content: '#probe .fc-optics{backdrop-filter:none!important}' })
+  await page.addStyleTag({
+    content:
+      '#probe .fc-optics{backdrop-filter:none!important} #probe .fc-optics-rim{display:none}',
+  })
   const unfiltered = (
     await page.screenshot({ clip: { x: 0, y: 0, width: 408, height: 92 } })
   ).toString('base64')
@@ -145,8 +148,8 @@ try {
   )
   console.table(values.groups)
   console.log('Center contrast retained on the stripe test', values.transmission)
-  console.log('Edge pixels displaced on the stripe test', values.edge)
-  if (engine === 'chromium') assert.ok(values.edge > 0.15, 'The glass lost its curved edge')
+  console.log('Edge pixels changed on the stripe test', values.edge)
+  assert.ok(values.edge > (engine === 'chromium' ? 0.15 : 0.025), 'The glass lost its curved edge')
   assert.ok(values.transmission > 0.9)
   console.log('Sampled label and boundary rectangles', metrics.length)
   console.log('Lowest green value at the middle of the wide rim', values.rim)

@@ -31,6 +31,34 @@ The `background` prop accepts CSS background shorthand. For a photograph, try `b
 
 The same technique works with a glass `IconButton` or `Toggle`. A button over a regular layout keeps its clear center, rim and tint. In browsers with working SVG backdrop filters, it can also bend whatever is behind it. In our Safari and Firefox tests, arbitrary page content stayed straight.
 
+## A button over video
+
+Pass a decorative video as the background. The video fills the surface with a centered crop. A direct glass button can refract its frames without a second player. Try [Glass over video](?path=/story/start-here-material--glass-over-video&panel=false) to pause, replay or slow down the loop and compare overlays.
+
+```tsx
+import { useRef } from 'react'
+import { Button, GlassBackground } from '@ginows/facet-react'
+
+export function VideoCover() {
+  const clip = useRef<HTMLVideoElement>(null)
+  function toggle() {
+    const player = clip.current!
+    if (player.paused) void player.play()
+    else player.pause()
+  }
+  return (
+    <GlassBackground
+      background={<video ref={clip} muted playsInline loop src="/coast.mp4" />}
+      style={{ display: 'grid', placeItems: 'center', aspectRatio: '16 / 9' }}
+    >
+      <Button onClick={toggle}>Play or pause</Button>
+    </GlassBackground>
+  )
+}
+```
+
+Keep playback controls outside the decorative video. For cross-origin clips, the server must permit access and the video needs `crossOrigin="anonymous"`. If the browser cannot use the frame as a texture, the button keeps a clear center and the footage remains visible.
+
 ## Choose a readable finish
 
 - Keep detailed artwork near the edges. Try a solid button over a busy photo.
@@ -40,6 +68,8 @@ The same technique works with a glass `IconButton` or `Toggle`. A button over a 
 
 ## How it works
 
-The same SVG displacement map can act on a backdrop or on the artwork Facet supplies to the filter. Facet draws a small copy of the relevant part of a track or background. The process leaves application content and labels alone. It uses no screen capture, WebGL context or continuous render loop.
+Every interactive lens uses the same optics. Switches and sliders bend their own track with SVG. WebKit switches use a curved CSS magnifier so the fill keeps changing during a toggle. Menus and panels use a broad highlight and soften the background behind their text.
+
+For buttons, Facet can apply the same displacement map to supplied artwork, a supported live backdrop or a video texture. The WebGL renderer loads only for supplied videos that need it. On an ordinary page in WebKit and Firefox, the same map shapes a soft rim around a clear center. Facet never captures the page.
 
 A site policy that disallows `data:` images can block the displacement map. The control still works. See the [rendering notes](https://github.com/Ginows/facet-react/blob/main/docs/material.md) for measurements and browser details.

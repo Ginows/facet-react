@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, waitFor } from 'storybook/test'
+import { GlassVideo } from './GlassVideo'
 import { MaterialLab } from './MaterialLab'
 const meta = {
   title: 'Explore/Glass and color',
@@ -10,6 +11,9 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const GlassAndColor: Story = {}
+export const GlassOverVideo: Story = {
+  render: (_, { globals }) => <GlassVideo mode={globals.mode} />,
+}
 export const GlassAndColorInteraction: Story = {
   ...GlassAndColor,
   tags: ['!dev', '!autodocs', '!manifest'],

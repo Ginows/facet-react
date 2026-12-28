@@ -22,7 +22,15 @@ try {
   await page.setContent('<!doctype html><meta charset="utf-8"><div id="sample"></div>')
   await page.addStyleTag({ path: 'dist/styles.css' })
   await page.addScriptTag({ content: outputFiles[0].text })
-  await page.waitForFunction(() => document.querySelectorAll('.fc-optics g[filter]').length === 7)
+  const track = page.locator('.fc-track')
+  const webkitSwitch = engine === 'webkit'
+  await track.locator(webkitSwitch ? '.fc-switch-fallback' : 'g[filter] .fc-switch-image').waitFor()
+  assert.equal(await track.locator('svg').count(), webkitSwitch ? 0 : 1)
+  assert.equal(await track.locator('.fc-switch-fallback').count(), webkitSwitch ? 1 : 0)
+  await page.waitForFunction(() => document.querySelectorAll('.fc-slider g[filter]').length === 3)
+  await page.waitForFunction(
+    () => document.querySelectorAll('.fc-glass-background g[filter]').length === 3,
+  )
   const formKeys = await page.locator('form').evaluate((el) => Array.from(new FormData(el).keys()))
   assert.deepEqual(formKeys, ['notify', 'volume'], 'Disabled sliders must not submit values')
   await page.evaluate(() =>
@@ -43,7 +51,7 @@ try {
   assert.equal(await page.getByRole('button', { name: 'Solid' }).locator('.fc-optics').count(), 0)
 
   // A supported CSS declaration is no proof that pixels bend. Compare the
-  // same controls with only the filter disabled. Keep highlights and art.
+  // same controls without magnification. Keep the highlights and artwork.
   const settle = () =>
     page.evaluate(async () => {
       await document.fonts.ready
@@ -52,7 +60,9 @@ try {
   await settle()
   const shots = async () => (await page.screenshot()).toString('base64')
   const filtered = await shots()
-  const style = await page.addStyleTag({ content: '.fc-optics g { filter:none !important }' })
+  const style = await page.addStyleTag({
+    content: '.fc-optics g { filter:none !important } .fc-switch-fallback { visibility:hidden }',
+  })
   await settle()
   const flat = await shots()
   await style.evaluate((el) => el.remove())
@@ -71,8 +81,8 @@ try {
       }
       const a = await read(filtered),
         b = await read(flat)
-      return Array.from(document.querySelectorAll('form .fc-optics g[filter]'), (g, i) => {
-        const { x, y, width, height } = g.ownerSVGElement.getBoundingClientRect()
+      return Array.from(document.querySelectorAll('form .fc-optics'), (lens, i) => {
+        const { x, y, width, height } = lens.getBoundingClientRect()
         const data = [a, b].map((ctx) => ctx.getImageData(x, y, width, height).data)
         const region = [
           { total: 0, changed: 0 },
@@ -132,8 +142,19 @@ try {
           : img.closest('.fc-glass-background').querySelector('.fc-art')
         const a = source.getBoundingClientRect()
         const b = img.getBoundingClientRect()
-        for (const field of ['left', 'top', 'right', 'bottom'])
-          errors.push(Math.abs(a[field] - b[field]))
+        // During a drag, the glass stretches around its center. Measure
+        // alignment in the stationary Radix wrapper's coordinate space.
+        const lens = img.ownerSVGElement.getBoundingClientRect()
+        const anchor = slider
+          ? img.closest('.fc-thumb').parentElement.getBoundingClientRect()
+          : lens
+        for (const field of ['left', 'top', 'right', 'bottom']) {
+          const horizontal = field === 'left' || field === 'right'
+          const start = horizontal ? 'left' : 'top'
+          const size = horizontal ? 'width' : 'height'
+          const position = anchor[start] + ((b[field] - lens[start]) * anchor[size]) / lens[size]
+          errors.push(Math.abs(a[field] - position))
+        }
       }
       return Math.max(...errors)
     })
@@ -150,12 +171,48 @@ try {
   await page.mouse.down()
   await settle()
   await page.mouse.move(start.x + 70, start.y + 13, { steps: 5 })
-  await settle()
+  await align()
   await page.mouse.up()
   assert.ok(Number(await slider.getAttribute('aria-valuenow')) > 30)
   await align()
-  await page.emulateMedia({ reducedMotion: 'reduce' })
+  // Sample the magnified band above the real rail during travel. A stale
+  // layer can look correct at both endpoints while holding the old color.
   const sw = page.getByRole('switch', { name: 'Notify' })
+  const timing = await page.addStyleTag({
+    content: '.fc-track { --facet-glide: 1s; --facet-move: 1s; --facet-ease: linear }',
+  })
+  await sw.evaluate((el) => {
+    el.click()
+    for (const a of el.parentElement.getAnimations({ subtree: true })) a.pause()
+  })
+  const samples = []
+  for (const time of [200, 500, 800]) {
+    await track.evaluate((el, ms) => {
+      for (const a of el.getAnimations({ subtree: true })) a.currentTime = ms
+    }, time)
+    await settle()
+    const thumb = await track.locator('.fc-optics').boundingBox()
+    const rail = await track.boundingBox()
+    assert.ok(Math.abs(thumb.x - rail.x - 22 * (1 - time / 1000)) < 1, 'Thumb travel')
+    const png = await page.screenshot({ clip: thumb })
+    const red = await page.evaluate(async (data) => {
+      const img = new Image()
+      img.src = 'data:image/png;base64,' + data
+      await img.decode()
+      const ctx = document.createElement('canvas').getContext('2d')
+      ctx.drawImage(img, 0, 0)
+      return [5, 14].map((y) => ctx.getImageData(14, y, 1, 1).data[0])
+    }, png.toString('base64'))
+    assert.ok(Math.abs(red[0] - red[1]) < 40, 'Lens and track diverged: ' + red)
+    samples.push(red[0])
+  }
+  assert.ok(samples[0] + 50 < samples[1] && samples[1] < samples[2], 'Stale lens: ' + samples)
+  await track.evaluate((el) => {
+    for (const a of el.getAnimations({ subtree: true })) a.finish()
+  })
+  await timing.evaluate((el) => el.remove())
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await sw.click()
   const offset = () =>
     page
       .locator('.fc-track')
@@ -174,7 +231,9 @@ try {
   await sw.click()
   assert.equal(await sw.isChecked(), true)
   assert.equal(await offset(), 0)
+  const previous = await button.locator('filter').getAttribute('id')
   await page.setViewportSize({ width: 328, height: 480 })
+  await button.locator(`filter:not([id="${previous}"])`).waitFor({ state: 'attached' })
   await page.getByRole('slider', { name: 'Volume' }).press('End')
   await page.getByRole('slider', { name: 'Start' }).press('ArrowRight')
   await align()
