@@ -136,25 +136,30 @@
 .fc-button > .fc-optics {
   z-index: -1;
 }
+/* Keep the lower reflections 5px in from each side. Let the rounded
+   background clip them so the button itself can still overflow. */
 .fc-button[data-variant='primary']::before {
   content: '';
   pointer-events: none;
   position: absolute;
-  inset: auto 5px -5px;
-  height: 10px;
+  inset: 0;
+  border-radius: inherit;
   z-index: -2;
   transition: opacity var(--facet-quick);
   background:
     radial-gradient(
-      ellipse 32% 5px at 26% 50%,
+      ellipse 32% 5px at 26% 100%,
       color-mix(in oklab, var(--facet-tint-start) 36%, transparent),
       transparent 90%
     ),
     radial-gradient(
-      ellipse 33% 5px at 73% 50%,
+      ellipse 33% 5px at 73% 100%,
       color-mix(in oklab, var(--facet-tint-end) 40%, transparent),
       transparent 94%
     );
+  background-size: calc(100% - 10px) 5px;
+  background-position: center bottom;
+  background-repeat: no-repeat;
 }
 .fc-button[data-variant='primary']:enabled:active::before {
   opacity: 0;

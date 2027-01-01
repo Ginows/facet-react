@@ -45,6 +45,18 @@ try {
     })
   assert.notEqual(panel.color, 'rgba(0, 0, 0, 0)', 'Missing reading surface')
   assert.match(panel.gradient, /radial-gradient/, 'Missing panel reflections')
+  // Clipping button contents should leave every pixel outside the border
+  // box unchanged. The button's own shadow and outline stay in both shots.
+  const surroundings = (style) =>
+    page.screenshot({
+      fullPage: true,
+      mask: [page.locator('.fc-button')],
+      style,
+    })
+  const normal = await surroundings()
+  const clipped = await surroundings('.fc-button { overflow: hidden }')
+  assert.ok(normal.equals(clipped), 'Button styles escaped their bounds')
+
   const button = await page.locator('[data-preset="Lagoon light"] .fc-button').first().boundingBox()
   // Read the foreground before hiding only the glyphs. Actual composited pixels
   // underneath the labels include tints, refraction, shadows and the host surface.

@@ -1,5 +1,14 @@
 import { createRoot } from 'react-dom/client'
-import { Theme, Surface, Button, SegmentedControl, Badge, palettes, Toggle } from '../src'
+import {
+  Theme,
+  Surface,
+  Button,
+  IconButton,
+  SegmentedControl,
+  Badge,
+  palettes,
+  Toggle,
+} from '../src'
 import { presets } from '../stories/BrandControls'
 import type { ReactNode } from 'react'
 const probe = (name: string, text: string) => <span data-probe={name}>{text}</span>
@@ -24,14 +33,17 @@ function Matrix() {
                   gap: 10,
                 }}
               >
-                <Button size="lg" style={{ justifyContent: 'space-between' }}>
+                <Button size="lg" fullWidth style={{ justifyContent: 'space-between' }}>
                   {probe('primary', 'Create')}
                   {probe('primary', 'Project')}
                   {probe('primary', 'Save')}
                 </Button>
-                <div style={{ display: 'flex', gap: 12 }}>
+                <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
                   <Button size="sm">{probe('small', 'Send')}</Button>
                   <Button variant="solid">{probe('solid', 'Submit')}</Button>
+                  <IconButton size="sm" variant="glass" aria-label="Add">
+                    +
+                  </IconButton>
                   <Toggle defaultPressed>{probe('toggle', 'Edit')}</Toggle>
                 </div>
                 {['one', 'two'].map((value) => (
